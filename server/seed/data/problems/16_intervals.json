@@ -1,0 +1,3183 @@
+[
+  {
+    "problemId": "insert-new-interval",
+    "order": 221,
+    "leetcodeNumber": 57,
+    "title": "Insert Interval",
+    "slug": "insert-new-interval",
+    "category": "Intervals",
+    "difficulty": "Medium",
+    "originalUrl": "https://leetcode.com/problems/insert-interval/",
+    "neetcodeUrl": "https://neetcode.io/problems/insert-new-interval?list=neetcode250",
+    "summary": "Given a list of non-overlapping intervals sorted in ascending order by start time and a `newInterval = [start, end]`, insert `newInterval` into `intervals` such that the result remains sorted and non-overlapping (merging overlapping intervals if needed).",
+    "inputOutput": {
+      "input": "intervals = [[1,3],[6,9]], newInterval = [2,5]",
+      "output": "[[1,5],[6,9]]"
+    },
+    "constraints": [
+      "0 <= len(intervals) <= 10^4",
+      "intervals is ALREADY sorted ascending by start and non-overlapping",
+      "0 <= start <= end <= 10^5"
+    ],
+    "movieReference": "Ante Sundaraniki",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Sundara Prasad (Sundar)",
+      "supporting": [
+        "Leela Thomas"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Sundar & Leela Fitting One New Wedding Ceremony Window Into an Already Sorted Dual-Family Schedule",
+      "location": "Hyderabad Dual-Family Planning Table",
+      "sceneBackground": "Sundar and Leela already organized both families' non-overlapping rituals in strict time order, when one sudden ceremony `newInterval` must be slipped into the calendar.",
+      "opening": "Because the existing schedule is ALREADY sorted and conflict-free, every block lands cleanly into one of three zones relative to `newInterval`!",
+      "mission": "Insert `newInterval` and return a sorted, merged, non-overlapping interval list in O(n) time.",
+      "conflict": "Appending `newInterval` and calling `sort()` wastes O(n log n) time when the list is already sorted!",
+      "stakes": "Touch-boundary intervals like `[1, 3]` and `[3, 5]` share endpoint `3` and MUST merge into `[1, 5]`.",
+      "complication": "What if `newInterval` overlaps MULTIPLE consecutive intervals in the middle (`[3,5], [6,7], [8,10]`) or falls completely before/after everything?",
+      "criticalDecision": "Split the single O(n) pass into 3 clean phases: (1) copy all intervals ending STRICTLY BEFORE `newInterval` (`iv[1] < new[0]`); (2) merge ALL overlapping intervals (`iv[0] <= new[1]`) directly into `newInterval = [min(start), max(end)]`; (3) append `newInterval` once, then copy all remaining intervals starting STRICTLY AFTER `newInterval`!",
+      "twist": "Handling Phase 2 by mutating a local working `[ns, ne]` pair and appending it RIGHT AFTER Phase 2 automatically covers empty `intervals`, leading insertion, trailing insertion, and multi-interval fusion in one unified flow!",
+      "resolution": "Sundar and Leela slot the ceremony smoothly in strict O(n) time without re-sorting!",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario starring Ante Sundaraniki's couple: partitioning sorted intervals into strictly-before, overlapping-merge, and strictly-after phases models Insert Interval.",
+      "memoryTrigger": "Ante Sundaraniki: 3 phases on already-sorted intervals — (1) Before (`e < ns`), (2) Overlap (`s <= ne`) merge into `[ns, ne]`, (3) Append `[ns, ne]` + Rest!",
+      "trigger": {
+        "characters": "Sundar & Leela Thomas",
+        "mission": "Insert and merge one new interval into sorted non-overlapping list",
+        "criticalDecision": "Three-phase linear sweep: copy left (`end < newStart`), fuse overlaps (`start <= newEnd`), append new, copy right",
+        "pattern": "Three-Phase Linear Insertion & Merge"
+      },
+      "mapping": [
+        {
+          "storyElement": "Morning rituals ending before new ceremony",
+          "dsaConcept": "while iv[1] < new[0]: append(iv)",
+          "justification": "Zero overlap possible when existing end < newStart."
+        },
+        {
+          "storyElement": "Clashing middle events absorbed together",
+          "dsaConcept": "while iv[0] <= new[1]: ns = min(...), ne = max(...)",
+          "justification": "Sorted order ensures every overlapping interval arrives contiguously."
+        },
+        {
+          "storyElement": "Afternoon rituals safely afterward",
+          "dsaConcept": "append([ns, ne]); append remaining",
+          "justification": "Everything left has start > ne so zero further overlaps exist."
+        }
+      ],
+      "whereAnalogyWorks": "Leverages pre-sorted input to drop O(n log n) sorting down to O(n) linear scan.",
+      "whereAnalogyStops": "Assumes input `intervals` is ALREADY sorted and non-overlapping; unsorted inputs require Merge Intervals instead."
+    },
+    "criticalClue": "Because `intervals` is ALREADY sorted and disjoint, you don't need to sort! Simply emit all intervals ending before `newStart`, fuse all intervals starting `<= newEnd` into `newInterval`, emit `newInterval`, and emit the rest.",
+    "pattern": "Intervals",
+    "patternSlug": "intervals",
+    "patternVariation": "Three-Phase Linear Insertion & Merge",
+    "patternReasoning": {
+      "whyItApplies": "Pre-sorted disjoint intervals induce a crisp 3-way partition around `[newStart, newEnd]`, eliminating O(n log n) sorting.",
+      "clues": [
+        "Input intervals are ALREADY sorted and non-overlapping.",
+        "Single `newInterval` to insert and merge.",
+        "O(n) optimal scan."
+      ],
+      "requiredConditions": [
+        "Sorted non-overlapping input array."
+      ],
+      "invariant": "All intervals placed into `res` before `newInterval` have `end < newStart` and are strictly disjoint.",
+      "alternativePatterns": [
+        "Append + Sort + Merge Intervals (`O(n log n)`)"
+      ],
+      "whyAlternativesLessSuitable": "Re-sorting an already-sorted array wastes O(n log n) work instead of O(n).",
+      "whenToAvoid": [
+        "When intervals arrive unsorted or dynamically in streams (use TreeMap / balanced BST or Merge Intervals)."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "Single O(n) pass building the merged output interval list."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Append `newInterval` to `intervals`, sort the combined list by start time, and run standard Merge Intervals.",
+      "dryRun": [
+        "Sorting n+1 elements takes O(n log n) even though n elements were already sorted."
+      ],
+      "complexity": "O(n log n) time, O(n) space.",
+      "limitations": "Ignores the given pre-sorted property."
+    },
+    "optimizedApproach": {
+      "intuition": "Run three sequential `while` loops using index `i`: copy `intervals[i]` while `intervals[i][1] < ns`; merge into `[ns, ne]` while `intervals[i][0] <= ne`; append `[ns, ne]` and copy the tail.",
+      "steps": [
+        "Set `res = []`, `i = 0`, `n = len(intervals)`, `ns, ne = newInterval`.",
+        "Phase 1: while `i < n and intervals[i][1] < ns`, append `intervals[i]` and `i += 1`.",
+        "Phase 2: while `i < n and intervals[i][0] <= ne`, set `ns = min(ns, intervals[i][0])`, `ne = max(ne, intervals[i][1])`, `i += 1`.",
+        "Append `[ns, ne]` to `res`.",
+        "Phase 3: while `i < n`, append `intervals[i]` and `i += 1`. Return `res`."
+      ],
+      "whyItWorks": "Sorted order guarantees all overlapping intervals occur consecutively right after Phase 1."
+    },
+    "bruteForcePseudocode": "PROCEDURE InsertBrute(intervals, newInterval):\n  APPEND newInterval TO copy OF intervals\n  SORT copy BY start ASCENDING\n  RETURN MergeIntervals(copy)\nEND PROCEDURE",
+    "optimizedPseudocode": "PROCEDURE InsertInterval(intervals, newInterval):\n  SET res <- [], i <- 0, n <- length(intervals)\n  SET ns <- newInterval[0], ne <- newInterval[1]\n  WHILE i < n AND intervals[i][1] < ns DO\n    APPEND intervals[i] TO res\n    i <- i + 1\n  END WHILE\n  WHILE i < n AND intervals[i][0] <= ne DO\n    ns <- MIN(ns, intervals[i][0])\n    ne <- MAX(ne, intervals[i][1])\n    i <- i + 1\n  END WHILE\n  APPEND [ns, ne] TO res\n  WHILE i < n DO\n    APPEND intervals[i] TO res\n    i <- i + 1\n  END WHILE\n  RETURN res\nEND PROCEDURE",
+    "bruteForcePython": "class Solution:\n    def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:\n        arr = sorted(intervals + [newInterval], key=lambda x: x[0])\n        merged = [arr[0]]\n        for s, e in arr[1:]:\n            if s <= merged[-1][1]:\n                merged[-1][1] = max(merged[-1][1], e)\n            else:\n                merged.append([s, e])\n        return merged",
+    "optimizedPython": "class Solution:\n    def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:\n        res = []\n        i, n = 0, len(intervals)\n        ns, ne = newInterval\n        while i < n and intervals[i][1] < ns:\n            res.append(intervals[i])\n            i += 1\n        while i < n and intervals[i][0] <= ne:\n            ns = min(ns, intervals[i][0])\n            ne = max(ne, intervals[i][1])\n            i += 1\n        res.append([ns, ne])\n        while i < n:\n            res.append(intervals[i])\n            i += 1\n        return res",
+    "starterPython": "class Solution:\n    def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "3-5",
+        "code": "res = []; i, n = 0, len(intervals); ns, ne = newInterval",
+        "explanation": "Unpack newInterval locally so caller input isn't mutated."
+      },
+      {
+        "lines": "6-8",
+        "code": "while i < n and intervals[i][1] < ns: res.append(intervals[i]); i += 1",
+        "explanation": "Phase 1: copy all intervals strictly left of newInterval."
+      },
+      {
+        "lines": "9-13",
+        "code": "while i < n and intervals[i][0] <= ne: ... res.append([ns, ne])",
+        "explanation": "Phase 2: fuse every overlapping interval and append the merged block."
+      },
+      {
+        "lines": "14-17",
+        "code": "while i < n: res.append(intervals[i]); i += 1",
+        "explanation": "Phase 3: copy remaining disjoint intervals strictly to the right."
+      }
+    ],
+    "optimizedDryRun": [
+      "intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]], newInterval = [4,8]",
+      "Phase 1: [1,2] has 2 < 4 -> res=[[1,2]]",
+      "Phase 2: [3,5] (3<=8) -> [3,8]; [6,7] (6<=8) -> [3,8]; [8,10] (8<=8) -> [3,10]",
+      "Append [3,10] -> res=[[1,2],[3,10]]",
+      "Phase 3: [12,16] (12 > 8) -> res=[[1,2],[3,10],[12,16]]!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "Sorted Intervals + newInterval",
+      "presets": [
+        {
+          "name": "Multi-Merge + [4,8]",
+          "input": {
+            "nums": [
+              "[1,2]",
+              "[3,5]",
+              "[6,7]",
+              "[8,10]",
+              "[12,16]"
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "[1,2]",
+                  "[3,5]",
+                  "[6,7]",
+                  "[8,10]",
+                  "[12,16]"
+                ],
+                "pointers": [
+                  {
+                    "index": 0,
+                    "label": "i",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [],
+                  "active": [
+                    0
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "new": "[4,8]",
+                  "phase": "1: Left"
+                },
+                "decisionBadge": "PHASE 1: BEFORE",
+                "why": "newInterval = [4,8]. [1,2] ends at 2 < 4 -> copy directly!"
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[1,2]",
+                  "[3,5]",
+                  "[6,7]",
+                  "[8,10]",
+                  "[12,16]"
+                ],
+                "pointers": [
+                  {
+                    "index": 1,
+                    "label": "i",
+                    "color": "amber"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0
+                  ],
+                  "active": [
+                    1
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "mergedNew": "[3,8]",
+                  "phase": "2: Overlap"
+                },
+                "decisionBadge": "MERGE [3,5]",
+                "why": "3 <= 8 overlaps! Expand merged block to [min(4,3), max(8,5)] = [3,8]."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[1,2]",
+                  "[3,5]",
+                  "[6,7]",
+                  "[8,10]",
+                  "[12,16]"
+                ],
+                "pointers": [
+                  {
+                    "index": 2,
+                    "label": "i",
+                    "color": "amber"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0
+                  ],
+                  "active": [
+                    1,
+                    2
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "mergedNew": "[3,8]",
+                  "phase": "2: Overlap"
+                },
+                "decisionBadge": "ABSORB [6,7]",
+                "why": "6 <= 8 overlaps completely inside [3,8]."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[1,2]",
+                  "[3,5]",
+                  "[6,7]",
+                  "[8,10]",
+                  "[12,16]"
+                ],
+                "pointers": [
+                  {
+                    "index": 3,
+                    "label": "i",
+                    "color": "amber"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0
+                  ],
+                  "active": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "mergedNew": "[3,10]",
+                  "phase": "2: Overlap"
+                },
+                "decisionBadge": "MERGE [8,10]",
+                "why": "Endpoint touch 8 <= 8 overlaps! Expand merged block to [3, 10]."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[1,2]",
+                  "[3,5]",
+                  "[6,7]",
+                  "[8,10]",
+                  "[12,16]"
+                ],
+                "pointers": [
+                  {
+                    "index": 4,
+                    "label": "i",
+                    "color": "emerald"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    4
+                  ],
+                  "active": [
+                    4
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "result": "[[1,2],[3,10],[12,16]]",
+                  "phase": "3: Right"
+                },
+                "decisionBadge": "PHASE 3 -> DONE",
+                "why": "12 > 10 so append [3,10], then copy [12,16]!"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Empty List + [5,7]",
+          "input": {
+            "nums": [
+              "[5,7]"
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "[5,7]"
+                ],
+                "pointers": [
+                  {
+                    "index": 0,
+                    "label": "NEW",
+                    "color": "emerald"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0
+                  ],
+                  "active": [
+                    0
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "result": "[[5,7]]"
+                },
+                "decisionBadge": "INSERT DIRECTLY",
+                "why": "When intervals == [], Phases 1 & 2 skip and append [[5,7]]."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(n)",
+      "bruteTime": "O(n log n)",
+      "bruteSpace": "O(n)"
+    },
+    "edgeCases": [
+      "Empty `intervals = []` -> returns `[newInterval]`.",
+      "`newInterval` sits strictly before all (`[0,0]`) or strictly after all (`[100,110]`).",
+      "Touching boundaries `[1, 3]` and `[3, 5]` -> `3 <= 3` merges them into `[1, 5]`."
+    ],
+    "commonMistakes": [
+      "Using strict `<` instead of `<=` in `intervals[i][0] <= ne` (fails on touching endpoints like `[1,3]` and `[3,5]`).",
+      "Mutating `newInterval` directly when caller reuses input."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Merge Intervals (LC #56)",
+        "description": "Same overlap fusion rule when input intervals arrive unsorted.",
+        "sharedPatternReasoning": "Overlap test `a_start <= b_end` when sorted by start."
+      },
+      {
+        "scenarioTitle": "Range Module (LC #715)",
+        "description": "Dynamic interval insertions & deletions with queries.",
+        "sharedPatternReasoning": "Maintains disjoint sorted intervals with binary-search bounds."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Ante Sundaraniki — Partition sorted intervals into 3 phases: strictly before `ns`, overlapping `<= ne`, and strictly after.",
+      "hints": [
+        "Hint 1 (Scene): Sundar & Leela slot one new ceremony into sorted family plans.",
+        "Hint 2 (Phases): Copy `end < ns`, merge `start <= ne`, append merged, copy tail.",
+        "Hint 3 (Boundary): Use `<=` for touching intervals."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which movie and couple anchor Insert Interval?",
+          "expectedKeywords": [
+            "ante",
+            "sundar",
+            "leela"
+          ],
+          "modelAnswer": "Ante Sundaraniki — Sundar & Leela Thomas."
+        },
+        {
+          "id": "q2",
+          "question": "Why does the optimal solution avoid sorting?",
+          "expectedKeywords": [
+            "already",
+            "sorted",
+            "o(n)"
+          ],
+          "modelAnswer": "Because `intervals` is already sorted and non-overlapping, allowing a single O(n) 3-phase pass."
+        },
+        {
+          "id": "q3",
+          "question": "What exact condition tests whether `intervals[i]` overlaps with `[ns, ne]` in Phase 2?",
+          "expectedKeywords": [
+            "<= ne",
+            "intervals[i][0]"
+          ],
+          "modelAnswer": "`intervals[i][0] <= ne` (since Phase 1 already cleared all `intervals[i][1] < ns`)."
+        },
+        {
+          "id": "q4",
+          "question": "What happens if `intervals` is empty `[]`?",
+          "expectedKeywords": [
+            "[newinterval]"
+          ],
+          "modelAnswer": "Phases 1 and 2 exit immediately and Phase 2's trailing append outputs `[newInterval]`."
+        },
+        {
+          "id": "q5",
+          "question": "What time and space complexity does the 3-phase pass achieve?",
+          "expectedKeywords": [
+            "o(n)",
+            "o(n)"
+          ],
+          "modelAnswer": "O(n) time and O(n) output space."
+        },
+        {
+          "id": "q6",
+          "question": "Do `[1, 4]` and `[4, 5]` merge?",
+          "expectedKeywords": [
+            "yes",
+            "[1, 5]"
+          ],
+          "modelAnswer": "Yes, `4 <= 4` triggers merging into `[1, 5]`."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "merge-intervals",
+    "order": 222,
+    "leetcodeNumber": 56,
+    "title": "Merge Intervals",
+    "slug": "merge-intervals",
+    "category": "Intervals",
+    "difficulty": "Medium",
+    "originalUrl": "https://leetcode.com/problems/merge-intervals/",
+    "neetcodeUrl": "https://neetcode.io/problems/merge-intervals?list=neetcode250",
+    "summary": "Given an array of intervals `intervals[i] = [start_i, end_i]` in arbitrary order, merge all overlapping intervals and return an array of the non-overlapping intervals covering all input ranges.",
+    "inputOutput": {
+      "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+      "output": "[[1,6],[8,10],[15,18]]"
+    },
+    "constraints": [
+      "1 <= len(intervals) <= 10^4",
+      "intervals[i] has length 2 with 0 <= start_i <= end_i <= 10^4",
+      "Touching endpoints [1,4] and [4,5] count as overlapping"
+    ],
+    "movieReference": "Ee Nagaraniki Emaindi",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Vivek",
+      "supporting": [
+        "Karthik",
+        "Kaushik",
+        "Uppi"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Vivek, Karthik, Kaushik & Uppi Consolidating Chaotic Goa Studio Bookings Into Clean Blocks",
+      "location": "Goa Short-Film Festival Editing Studio",
+      "sceneBackground": "Editing, sound mixing, acting, and scheduling slots from Vivek, Karthik, Kaushik, and Uppi arrive jumbled out of order with overlapping hours.",
+      "opening": "Karthik stares at unsorted `[start, end]` sticky notes covering the studio whiteboard.",
+      "mission": "Consolidate every overlapping booking `[s, e]` into minimal disjoint blocks.",
+      "conflict": "Comparing every pair of bookings against each other wastes O(n^2) effort, and unsorted notes hide indirect chain overlaps (`[1,4], [5,8], [3,6]`)!",
+      "stakes": "If `[1, 4]` swallows `[2, 3]` completely, blindly assigning `end = cur[1]` shrinks `[1, 4]` down to `[1, 3]`!",
+      "complication": "Wait too long before sorting and every merge creates new overlaps elsewhere.",
+      "criticalDecision": "SORT `intervals` ascending by `start` first! Seed `merged = [intervals[0][:]]`, then sweep: if `s <= merged[-1][1]`, extend `merged[-1][1] = max(merged[-1][1], e)`; else append `[s, e]`!",
+      "twist": "Once sorted by `start`, any interval capable of overlapping `merged[-1]` MUST appear consecutively next—never three items later!",
+      "resolution": "Sort + one linear sweep consolidates the entire festival schedule in O(n log n) time!",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario starring Ee Nagaraniki Emaindi's filmmaking buddies: sort-by-start + greedy right-end extension models Merge Intervals.",
+      "memoryTrigger": "Ee Nagaraniki Emaindi: Sort by `start` -> if `s <= merged[-1][1]`, set `merged[-1][1] = max(..., e)` (NOT just `e`!) -> else append!",
+      "trigger": {
+        "characters": "Vivek, Karthik, Kaushik & Uppi",
+        "mission": "Merge all overlapping `[start, end]` intervals",
+        "criticalDecision": "Sort by start; extend merged[-1][1] = max(merged[-1][1], e) whenever s <= merged[-1][1]",
+        "pattern": "Sort-by-Start Linear Sweep Merge"
+      },
+      "mapping": [
+        {
+          "storyElement": "Organizing scrambled studio sticky notes chronologically",
+          "dsaConcept": "intervals.sort(key=lambda x: x[0])",
+          "justification": "Forces overlapping intervals to sit adjacently."
+        },
+        {
+          "storyElement": "Detecting overlapping booking",
+          "dsaConcept": "if s <= merged[-1][1]",
+          "justification": "Since s >= merged[-1][0] by sort order, s <= last_end is necessary and sufficient for overlap."
+        },
+        {
+          "storyElement": "Protecting wider earlier bookings from shrinking",
+          "dsaConcept": "merged[-1][1] = max(merged[-1][1], e)",
+          "justification": "Handles containment like [1, 10] absorbing [2, 5]."
+        }
+      ],
+      "whereAnalogyWorks": "Shows why sorting collapses 2D interval overlap checks into adjacent O(1) checks.",
+      "whereAnalogyStops": "Remember to copy `intervals[0][:]` so extending `merged[-1][1]` doesn't mutate the caller's nested sub-list."
+    },
+    "criticalClue": "Sorting intervals by `start` ensures any interval overlapping the active block `merged[-1]` must satisfy `s <= merged[-1][1]`. Always extend using `max(merged[-1][1], e)` so contained intervals like `[2, 3]` inside `[1, 5]` never shrink the merged span!",
+    "pattern": "Intervals",
+    "patternSlug": "intervals",
+    "patternVariation": "Sort-by-Start Linear Sweep Merge",
+    "patternReasoning": {
+      "whyItApplies": "After sorting by `start`, overlap reduces to a single comparison `cur_start <= prev_end` because `cur_start >= prev_start` is already guaranteed.",
+      "clues": [
+        "Arbitrary unsorted `[start, end]` intervals.",
+        "Combine all overlapping or touching intervals.",
+        "Return minimal disjoint sorted cover."
+      ],
+      "requiredConditions": [
+        "Sorting by `start` ascending (`key=lambda x: x[0]`)."
+      ],
+      "invariant": "`merged` always holds the finalized non-overlapping merged cover of all intervals processed so far in ascending order.",
+      "alternativePatterns": [
+        "Connected Components Graph of Overlaps (`O(n^2)`)"
+      ],
+      "whyAlternativesLessSuitable": "Building an overlap graph takes O(n^2) time and space vs O(n log n) sorting.",
+      "whenToAvoid": [
+        "When input is already sorted and you only insert one new interval (Insert Interval does it in O(n) without sorting!)."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "Sorted list and merged result stack of intervals."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Build a graph connecting every pair of intervals `(i, j)` that overlap, then find connected components and output `[min_start, max_end]` per component.",
+      "dryRun": [
+        "Pairwise check across n intervals takes O(n^2) comparisons and O(n^2) edges."
+      ],
+      "complexity": "O(n^2) time and space.",
+      "limitations": "Blows up for n = 10^4."
+    },
+    "optimizedApproach": {
+      "intuition": "Sort `intervals` by start time. Initialize `merged = [intervals[0][:]]`. For each `[s, e]`, if `s <= merged[-1][1]`, set `merged[-1][1] = max(merged[-1][1], e)`; otherwise append `[s, e]`.",
+      "steps": [
+        "Sort `intervals` by `iv[0]`.",
+        "Initialize `merged = [[intervals[0][0], intervals[0][1]]]`.",
+        "Iterate `[s, e]` over `intervals[1:]`:",
+        "If `s <= merged[-1][1]`: update `merged[-1][1] = max(merged[-1][1], e)`.",
+        "Else: append `[s, e]` to `merged`. Return `merged`."
+      ],
+      "whyItWorks": "Sorting guarantees all intervals starting before `merged[-1][1]` arrive consecutively before any disjoint interval."
+    },
+    "bruteForcePseudocode": "PROCEDURE MergeIntervalsBrute(intervals):\n  BUILD undirected overlap graph OVER indices 0..n-1\n  FOR EACH connected component C DO\n    EMIT [MIN(start IN C), MAX(end IN C)]\n  END FOR\n  SORT emitted intervals BY start\nEND PROCEDURE",
+    "optimizedPseudocode": "PROCEDURE MergeIntervals(intervals):\n  SORT intervals BY start ASCENDING\n  SET merged <- [COPY(intervals[0])]\n  FOR EACH [s, e] IN intervals[1..] DO\n    IF s <= merged[last][1] THEN\n      merged[last][1] <- MAX(merged[last][1], e)\n    ELSE\n      APPEND [s, e] TO merged\n    END IF\n  END FOR\n  RETURN merged\nEND PROCEDURE",
+    "bruteForcePython": "class Solution:\n    def merge(self, intervals: list[list[int]]) -> list[list[int]]:\n        n = len(intervals)\n        adj = [[] for _ in range(n)]\n        for i in range(n):\n            for j in range(i + 1, n):\n                if intervals[i][0] <= intervals[j][1] and intervals[j][0] <= intervals[i][1]:\n                    adj[i].append(j)\n                    adj[j].append(i)\n        seen = [False] * n\n        res = []\n        for i in range(n):\n            if seen[i]:\n                continue\n            stack = [i]\n            seen[i] = True\n            lo, hi = intervals[i]\n            while stack:\n                u = stack.pop()\n                lo = min(lo, intervals[u][0])\n                hi = max(hi, intervals[u][1])\n                for v in adj[u]:\n                    if not seen[v]:\n                        seen[v] = True\n                        stack.append(v)\n            res.append([lo, hi])\n        return sorted(res)",
+    "optimizedPython": "class Solution:\n    def merge(self, intervals: list[list[int]]) -> list[list[int]]:\n        intervals.sort(key=lambda iv: iv[0])\n        merged = [intervals[0][:]]\n        for s, e in intervals[1:]:\n            if s <= merged[-1][1]:\n                merged[-1][1] = max(merged[-1][1], e)\n            else:\n                merged.append([s, e])\n        return merged",
+    "starterPython": "class Solution:\n    def merge(self, intervals: list[list[int]]) -> list[list[int]]:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "3",
+        "code": "intervals.sort(key=lambda iv: iv[0])",
+        "explanation": "Order all intervals ascending by start coordinate."
+      },
+      {
+        "lines": "4",
+        "code": "merged = [intervals[0][:]]",
+        "explanation": "Seed result with a copy of the earliest interval."
+      },
+      {
+        "lines": "6-7",
+        "code": "if s <= merged[-1][1]: merged[-1][1] = max(merged[-1][1], e)",
+        "explanation": "Overlap detected (including touching): widen end via max()."
+      },
+      {
+        "lines": "8-9",
+        "code": "else: merged.append([s, e])",
+        "explanation": "Disjoint interval opens a brand-new merged block."
+      }
+    ],
+    "optimizedDryRun": [
+      "intervals = [[1,3],[8,10],[2,6],[15,18]]",
+      "After sort: [[1,3],[2,6],[8,10],[15,18]], merged=[[1,3]]",
+      "[2,6]: 2 <= 3 -> merged[-1][1] = max(3,6) = 6 -> [[1,6]]",
+      "[8,10]: 8 > 6 -> append -> [[1,6],[8,10]]",
+      "[15,18]: 15 > 10 -> append -> [[1,6],[8,10],[15,18]]!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "Sorted Intervals",
+      "presets": [
+        {
+          "name": "Overlap [[1,3],[2,6],[8,10],[15,18]]",
+          "input": {
+            "nums": [
+              "[1,3]",
+              "[2,6]",
+              "[8,10]",
+              "[15,18]"
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "[1,3]",
+                  "[2,6]",
+                  "[8,10]",
+                  "[15,18]"
+                ],
+                "pointers": [
+                  {
+                    "index": 0,
+                    "label": "LAST",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0
+                  ],
+                  "active": [
+                    0
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "merged": "[[1,3]]"
+                },
+                "decisionBadge": "SORT & SEED",
+                "why": "Sort by start. Seed merged = [[1,3]]."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[1,3]",
+                  "[2,6]",
+                  "[8,10]",
+                  "[15,18]"
+                ],
+                "pointers": [
+                  {
+                    "index": 1,
+                    "label": "CUR",
+                    "color": "amber"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1
+                  ],
+                  "active": [
+                    1
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "merged": "[[1,6]]"
+                },
+                "decisionBadge": "MERGE (2 <= 3)",
+                "why": "2 <= 3 overlaps! Extend end to max(3, 6) = 6 -> [[1,6]]."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[1,3]",
+                  "[2,6]",
+                  "[8,10]",
+                  "[15,18]"
+                ],
+                "pointers": [
+                  {
+                    "index": 2,
+                    "label": "CUR",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "active": [
+                    2
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "merged": "[[1,6],[8,10]]"
+                },
+                "decisionBadge": "DISJOINT (8 > 6)",
+                "why": "8 > 6 starts cleanly after [1,6]. Append [8,10]."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[1,3]",
+                  "[2,6]",
+                  "[8,10]",
+                  "[15,18]"
+                ],
+                "pointers": [
+                  {
+                    "index": 3,
+                    "label": "CUR",
+                    "color": "emerald"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  "active": [
+                    3
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "merged": "[[1,6],[8,10],[15,18]]"
+                },
+                "decisionBadge": "DONE (3 BLOCKS)",
+                "why": "15 > 10 -> append [15,18]. Final: [[1,6],[8,10],[15,18]]."
+              }
+            ]
+          }
+        },
+        {
+          "name": "Containment [[1,10],[2,3]]",
+          "input": {
+            "nums": [
+              "[1,10]",
+              "[2,3]"
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "[1,10]",
+                  "[2,3]"
+                ],
+                "pointers": [
+                  {
+                    "index": 1,
+                    "label": "CUR",
+                    "color": "emerald"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1
+                  ],
+                  "active": [
+                    1
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "merged": "[[1,10]]"
+                },
+                "decisionBadge": "MAX PRESERVES 10",
+                "why": "2 <= 10 overlaps; max(10, 3) = 10 prevents shrinking!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "bruteTime": "O(n^2)",
+      "bruteSpace": "O(n^2)"
+    },
+    "edgeCases": [
+      "Contained interval `[[1, 4], [2, 3]]` -> must return `[[1, 4]]` (requires `max`).",
+      "Touching endpoints `[[1, 4], [4, 5]]` -> merges into `[[1, 5]]`.",
+      "Single interval `[[2, 5]]` -> returns `[[2, 5]]`."
+    ],
+    "commonMistakes": [
+      "Writing `merged[-1][1] = e` instead of `max(merged[-1][1], e)` (breaks on contained intervals like `[1,4],[2,3]`).",
+      "Sorting by `end` instead of `start` (causes non-adjacent intervals like `[1,2], [5,6], [0,7]` to miss merges!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Partition Labels (LC #763)",
+        "description": "Character `[first, last]` spans merge identically into disjoint contiguous segments.",
+        "sharedPatternReasoning": "Merging overlapping interval spans after ordering by start."
+      },
+      {
+        "scenarioTitle": "Insert Interval (LC #57)",
+        "description": "Already-sorted single insertion variant.",
+        "sharedPatternReasoning": "Same `s <= end` merge logic without needing upfront sort."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Ee Nagaraniki Emaindi — Sort bookings by `start`, then fuse `s <= merged[-1][1]` using `max(merged[-1][1], e)`.",
+      "hints": [
+        "Hint 1 (Scene): Goa studio buddies sort sticky notes chronologically.",
+        "Hint 2 (Rule): If `s <= merged[-1][1]`, extend via `max`.",
+        "Hint 3 (Pitfall): Never write `merged[-1][1] = e` blindly (containment!)."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which film and friends inspire Merge Intervals?",
+          "expectedKeywords": [
+            "nagaraniki",
+            "vivek",
+            "karthik"
+          ],
+          "modelAnswer": "Ee Nagaraniki Emaindi — Vivek, Karthik, Kaushik & Uppi."
+        },
+        {
+          "id": "q2",
+          "question": "Why must we sort by `start` rather than `end`?",
+          "expectedKeywords": [
+            "start",
+            "adjacent",
+            "contain"
+          ],
+          "modelAnswer": "Sorting by `start` ensures any interval overlapping `merged[-1]` starts before `merged[-1][1]` and appears immediately next."
+        },
+        {
+          "id": "q3",
+          "question": "Why does `merged[-1][1] = max(merged[-1][1], e)` matter for `[[1, 4], [2, 3]]`?",
+          "expectedKeywords": [
+            "shrink",
+            "max",
+            "4"
+          ],
+          "modelAnswer": "Without `max`, `[2, 3]` would overwrite `4` down to `3`."
+        },
+        {
+          "id": "q4",
+          "question": "Does `[1, 4]` and `[4, 5]` merge?",
+          "expectedKeywords": [
+            "yes",
+            "<="
+          ],
+          "modelAnswer": "Yes, `s <= merged[-1][1]` (`4 <= 4`) merges touching endpoints."
+        },
+        {
+          "id": "q5",
+          "question": "What time and space complexity does this achieve?",
+          "expectedKeywords": [
+            "o(n log n)",
+            "o(n)"
+          ],
+          "modelAnswer": "O(n log n) time (sorting) and O(n) output space."
+        },
+        {
+          "id": "q6",
+          "question": "What happens when `s > merged[-1][1]`?",
+          "expectedKeywords": [
+            "append",
+            "new"
+          ],
+          "modelAnswer": "No overlap is possible with any future interval either, so append `[s, e]` as a new block."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "non-overlapping-intervals",
+    "order": 223,
+    "leetcodeNumber": 435,
+    "title": "Non Overlapping Intervals",
+    "slug": "non-overlapping-intervals",
+    "category": "Intervals",
+    "difficulty": "Medium",
+    "originalUrl": "https://leetcode.com/problems/non-overlapping-intervals/",
+    "neetcodeUrl": "https://neetcode.io/problems/non-overlapping-intervals?list=neetcode250",
+    "summary": "Given an array of intervals `intervals[i] = [start_i, end_i]`, return the minimum number of intervals you need to remove to make the rest of the intervals non-overlapping. Touching intervals `[1,2]` and `[2,3]` do NOT overlap.",
+    "inputOutput": {
+      "input": "intervals = [[1,2],[2,3],[3,4],[1,3]]",
+      "output": "1 (remove [1,3])"
+    },
+    "constraints": [
+      "1 <= len(intervals) <= 10^5",
+      "-5 * 10^4 <= start_i < end_i <= 5 * 10^4",
+      "Touching endpoints [a, b] and [b, c] are non-overlapping"
+    ],
+    "movieReference": "Attarintiki Daredi",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Gautham Nanda (Siddhu)",
+      "supporting": [
+        "Sunanda",
+        "Raghunandan"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Siddhu Dropping the Longest-Lingering Errand Whenever Sunanda's Mansion Appointments Clash",
+      "location": "Sunanda's Mansion Driveway & Daily Schedule Book",
+      "sceneBackground": "Working incognito as driver Siddhu, Gautham Nanda juggles Sunanda's conflicting household errands `[start, end]`, trying to drop as FEW tasks as possible while keeping the schedule clash-free.",
+      "opening": "Sorted by start time, two appointments clash whenever the next one starts strictly BEFORE the previous one ends (`s < prev_end`).",
+      "mission": "Return the minimum number of intervals to erase so no two remaining intervals overlap.",
+      "conflict": "When `[1, 10]` clashes with `[2, 3]`, dropping `[2, 3]` keeps `[1, 10]` blocking `[3, 5]`, `[6, 8]`, and `[8, 9]`—losing 3 tasks instead of 1!",
+      "stakes": "Touch-boundary errands `[1, 2]` and `[2, 3]` do NOT clash—Siddhu can drop off Sunanda at 2 and immediately start the next drive at 2!",
+      "complication": "How do you decide instantaneously which of two overlapping intervals to delete without checking future collisions?",
+      "criticalDecision": "Sort by `start` (or `end`), track `prev_end`: whenever a clash occurs (`s < prev_end`), increment `removals += 1` and GREEDILY KEEP THE ONE ENDING EARLIER (`prev_end = min(prev_end, e)`)—discarding whichever drags on longer!",
+      "twist": "Keeping the smaller `end` leaves strictly MORE open room for every remaining future interval (`[min_end .. infinity)`)—classic Activity Selection exchange proof!",
+      "resolution": "Siddhu keeps the maximum non-overlapping tasks with minimal deletions in O(n log n) time and O(1) extra space!",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario starring Attarintiki Daredi's Siddhu: keeping `min(prev_end, e)` on conflict models Non-Overlapping Intervals.",
+      "memoryTrigger": "Attarintiki Daredi: Sort by `start`; on clash (`s < prev_end`), `removals += 1` and keep `prev_end = min(prev_end, e)` (drop the longer tail!)!",
+      "trigger": {
+        "characters": "Gautham Nanda (Siddhu) & Sunanda",
+        "mission": "Minimize removed intervals to eliminate all overlaps",
+        "criticalDecision": "On s < prev_end, count 1 removal and keep smaller end: prev_end = min(prev_end, e)",
+        "pattern": "Greedy Earliest-End Overlap Eviction"
+      },
+      "mapping": [
+        {
+          "storyElement": "Chronological errand order",
+          "dsaConcept": "intervals.sort(key=lambda x: x[0])",
+          "justification": "Exposes overlaps adjacently via s < prev_end."
+        },
+        {
+          "storyElement": "Strict clash vs touching handoff",
+          "dsaConcept": "if s < prev_end (NOT <=)",
+          "justification": "[1,2] and [2,3] are valid together."
+        },
+        {
+          "storyElement": "Evicting the longer-blocking appointment",
+          "dsaConcept": "prev_end = min(prev_end, e)",
+          "justification": "Smaller end leaves strictly more future room."
+        }
+      ],
+      "whereAnalogyWorks": "Dual to Activity Selection (max non-overlapping intervals = `n - removals`).",
+      "whereAnalogyStops": "Do NOT confuse `<` (here `[1,2]` and `[2,3]` are safe) with `<=` in Merge Intervals!"
+    },
+    "criticalClue": "When two sorted intervals clash (`s < prev_end`), you MUST remove one of them (`removals += 1`). Always keep the one with the SMALLER `end` (`prev_end = min(prev_end, e)`) because it blocks the fewest future intervals!",
+    "pattern": "Intervals",
+    "patternSlug": "intervals",
+    "patternVariation": "Greedy Earliest-End Overlap Eviction",
+    "patternReasoning": {
+      "whyItApplies": "Equivalent to Classic Activity Selection: maximizing kept disjoint intervals via earliest finish time directly minimizes `n - kept` removals.",
+      "clues": [
+        "Minimum intervals to remove for zero overlap.",
+        "Touching endpoints `[a, b]` and `[b, c]` allowed.",
+        "Equal weights (every interval counts as 1)."
+      ],
+      "requiredConditions": [
+        "Unweighted intervals (weighted intervals require DP + Binary Search!)."
+      ],
+      "invariant": "`prev_end` is the smallest possible end time achievable after keeping the maximum valid non-overlapping subset up to index `i`.",
+      "alternativePatterns": [
+        "Sort by `end` Ascending (Activity Selection)",
+        "Longest Increasing Subsequence DP"
+      ],
+      "whyAlternativesLessSuitable": "Sorting by `end` directly is equally O(n log n), while DP costs O(n^2).",
+      "whenToAvoid": [
+        "When intervals have PROFITS/WEIGHTS to maximize (Weighted Job Scheduling requires DP + Binary Search, NOT greedy!)."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "In-place sort by start/end followed by single O(n) pass in O(1) space."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Sort intervals, then use DP `dp[i]` = max non-overlapping intervals ending at `i` by checking all `j < i` with `intervals[j][1] <= intervals[i][0]`.",
+      "dryRun": [
+        "Checking all j < i takes O(n^2) comparisons."
+      ],
+      "complexity": "O(n^2) time, O(n) space.",
+      "limitations": "Times out for n = 10^5."
+    },
+    "optimizedApproach": {
+      "intuition": "Sort by `start`. Set `removals = 0` and `prev_end = intervals[0][1]`. For each `[s, e]`, if `s < prev_end`, increment `removals` and set `prev_end = min(prev_end, e)`; else set `prev_end = e`.",
+      "steps": [
+        "Sort `intervals` by start `iv[0]`.",
+        "Set `removals = 0`, `prev_end = intervals[0][1]`.",
+        "For `s, e` in `intervals[1:]`:",
+        "If `s < prev_end`: `removals += 1` and `prev_end = min(prev_end, e)` (evict the one ending later).",
+        "Else: `prev_end = e`. Return `removals`."
+      ],
+      "whyItWorks": "Keeping the smaller end dominates keeping the larger end for every future interval."
+    },
+    "bruteForcePseudocode": "PROCEDURE EraseOverlapBrute(intervals):\n  SORT intervals BY start\n  CREATE dp[0..n-1] filled with 1\n  FOR i FROM 0 TO n - 1 DO\n    FOR j FROM 0 TO i - 1 DO\n      IF intervals[j][1] <= intervals[i][0] THEN dp[i] <- MAX(dp[i], dp[j] + 1) END IF\n    END FOR\n  END FOR\n  RETURN n - MAX(dp)\nEND PROCEDURE",
+    "optimizedPseudocode": "PROCEDURE EraseOverlapIntervals(intervals):\n  SORT intervals BY start ASCENDING\n  SET removals <- 0, prevEnd <- intervals[0][1]\n  FOR EACH [s, e] IN intervals[1..] DO\n    IF s < prevEnd THEN\n      removals <- removals + 1\n      prevEnd <- MIN(prevEnd, e)\n    ELSE\n      prevEnd <- e\n    END IF\n  END FOR\n  RETURN removals\nEND PROCEDURE",
+    "bruteForcePython": "class Solution:\n    def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int:\n        intervals.sort()\n        n = len(intervals)\n        dp = [1] * n\n        for i in range(n):\n            for j in range(i):\n                if intervals[j][1] <= intervals[i][0]:\n                    dp[i] = max(dp[i], dp[j] + 1)\n        return n - max(dp)",
+    "optimizedPython": "class Solution:\n    def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int:\n        intervals.sort(key=lambda iv: iv[0])\n        removals = 0\n        prev_end = intervals[0][1]\n        for s, e in intervals[1:]:\n            if s < prev_end:\n                removals += 1\n                prev_end = min(prev_end, e)\n            else:\n                prev_end = e\n        return removals",
+    "starterPython": "class Solution:\n    def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "3-5",
+        "code": "intervals.sort(key=lambda iv: iv[0]); removals = 0; prev_end = intervals[0][1]",
+        "explanation": "Sort by start time and track the end time of the active kept interval."
+      },
+      {
+        "lines": "7-9",
+        "code": "if s < prev_end: removals += 1; prev_end = min(prev_end, e)",
+        "explanation": "Overlap detected: drop one interval and keep the smaller end time."
+      },
+      {
+        "lines": "10-11",
+        "code": "else: prev_end = e",
+        "explanation": "No clash (even if s == prev_end): keep interval and update prev_end."
+      }
+    ],
+    "optimizedDryRun": [
+      "intervals = [[1,2],[2,3],[3,4],[1,3]] -> sorted: [[1,2],[1,3],[2,3],[3,4]]",
+      "Start: prev_end = 2, removals = 0",
+      "[1,3]: 1 < 2 -> clash! removals = 1, prev_end = min(2, 3) = 2 (drop [1,3])",
+      "[2,3]: 2 >= 2 -> safe! prev_end = 3",
+      "[3,4]: 3 >= 3 -> safe! prev_end = 4 -> return 1!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "Sorted Intervals",
+      "presets": [
+        {
+          "name": "Remove [1,3] -> 1",
+          "input": {
+            "nums": [
+              "[1,2]",
+              "[1,3]",
+              "[2,3]",
+              "[3,4]"
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "[1,2]",
+                  "[1,3]",
+                  "[2,3]",
+                  "[3,4]"
+                ],
+                "pointers": [
+                  {
+                    "index": 0,
+                    "label": "KEEP",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0
+                  ],
+                  "active": [
+                    0
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "prevEnd": 2,
+                  "removals": 0
+                },
+                "decisionBadge": "SORT & SEED [1,2]",
+                "why": "Sort by start. Keep [1,2] -> prevEnd = 2."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[1,2]",
+                  "[1,3]",
+                  "[2,3]",
+                  "[3,4]"
+                ],
+                "pointers": [
+                  {
+                    "index": 1,
+                    "label": "CLASH",
+                    "color": "rose"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0
+                  ],
+                  "active": [],
+                  "skipped": [],
+                  "conflict": [
+                    1
+                  ]
+                },
+                "metrics": {
+                  "prevEnd": 2,
+                  "removals": 1
+                },
+                "decisionBadge": "1 < 2 -> DROP [1,3]",
+                "why": "1 < prevEnd(2)! Clash -> removals=1 and keep min(2, 3)=2 (evict [1,3])."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[1,2]",
+                  "[1,3]",
+                  "[2,3]",
+                  "[3,4]"
+                ],
+                "pointers": [
+                  {
+                    "index": 2,
+                    "label": "KEEP",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    2
+                  ],
+                  "active": [
+                    2
+                  ],
+                  "skipped": [
+                    1
+                  ],
+                  "conflict": []
+                },
+                "metrics": {
+                  "prevEnd": 3,
+                  "removals": 1
+                },
+                "decisionBadge": "2 >= 2 -> KEEP [2,3]",
+                "why": "Touching 2 == prevEnd(2) is safe! Update prevEnd = 3."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[1,2]",
+                  "[1,3]",
+                  "[2,3]",
+                  "[3,4]"
+                ],
+                "pointers": [
+                  {
+                    "index": 3,
+                    "label": "KEEP",
+                    "color": "emerald"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    2,
+                    3
+                  ],
+                  "active": [
+                    3
+                  ],
+                  "skipped": [
+                    1
+                  ],
+                  "conflict": []
+                },
+                "metrics": {
+                  "prevEnd": 4,
+                  "removals": 1
+                },
+                "decisionBadge": "DONE -> 1 REMOVAL",
+                "why": "3 >= 3 -> keep [3,4]. Minimum removals = 1!"
+              }
+            ]
+          }
+        },
+        {
+          "name": "All Identical [[1,2],[1,2],[1,2]] -> 2",
+          "input": {
+            "nums": [
+              "[1,2]",
+              "[1,2]",
+              "[1,2]"
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "[1,2]",
+                  "[1,2]",
+                  "[1,2]"
+                ],
+                "pointers": [
+                  {
+                    "index": 0,
+                    "label": "KEEP",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0
+                  ],
+                  "active": [],
+                  "skipped": [],
+                  "conflict": [
+                    1,
+                    2
+                  ]
+                },
+                "metrics": {
+                  "prevEnd": 2,
+                  "removals": 2
+                },
+                "decisionBadge": "DROP 2 COPIES",
+                "why": "Keep first [1,2], drop the two overlapping duplicates -> removals = 2."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(n log n)",
+      "space": "O(1)",
+      "bruteTime": "O(n^2)",
+      "bruteSpace": "O(n)"
+    },
+    "edgeCases": [
+      "All intervals identical `[[1,2],[1,2],[1,2]]` -> `len(intervals) - 1 = 2`.",
+      "Already disjoint `[[1,2],[2,3]]` -> `0` removals.",
+      "Negative coordinates `[-50000, -10]` -> handled identically."
+    ],
+    "commonMistakes": [
+      "Using `s <= prev_end` instead of `s < prev_end` (treats touching intervals as overlapping!).",
+      "Updating `prev_end = e` blindly on overlap instead of `min(prev_end, e)` (keeps a giant interval `[1, 100]` over `[2, 3]`!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Minimum Number of Arrows to Burst Balloons (LC #452)",
+        "description": "Find max disjoint clusters where touching counts as overlapping.",
+        "sharedPatternReasoning": "Identical earliest-end greedy sweep (`prev_end = min(prev_end, e)`), except touching counts as overlap (`<=`)."
+      },
+      {
+        "scenarioTitle": "Maximum Length of Pair Chain (LC #646)",
+        "description": "Sort pairs by second element and greedily pick non-overlapping chain.",
+        "sharedPatternReasoning": "Direct Activity Selection equivalent."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Attarintiki Daredi — On overlap (`s < prev_end`), Siddhu increments `removals` and keeps `min(prev_end, e)`.",
+      "hints": [
+        "Hint 1 (Scene): Siddhu drops longer-clashing errands from Sunanda's schedule.",
+        "Hint 2 (Rule): Clash iff `s < prev_end` (strict `<`).",
+        "Hint 3 (Greedy): Keep `prev_end = min(prev_end, e)`."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which movie and character inspire Non Overlapping Intervals?",
+          "expectedKeywords": [
+            "attarintiki",
+            "siddhu",
+            "gautham"
+          ],
+          "modelAnswer": "Attarintiki Daredi — Gautham Nanda (Siddhu)."
+        },
+        {
+          "id": "q2",
+          "question": "Why must we keep the interval with the SMALLER end time when two clash?",
+          "expectedKeywords": [
+            "room",
+            "future",
+            "blocks"
+          ],
+          "modelAnswer": "An earlier end time leaves strictly more room for subsequent intervals."
+        },
+        {
+          "id": "q3",
+          "question": "Do `[1, 2]` and `[2, 3]` overlap here?",
+          "expectedKeywords": [
+            "no",
+            "<"
+          ],
+          "modelAnswer": "No, touching endpoints do not overlap, so we test strict `s < prev_end`."
+        },
+        {
+          "id": "q4",
+          "question": "How does Non Overlapping Intervals relate to Activity Selection?",
+          "expectedKeywords": [
+            "n -",
+            "kept"
+          ],
+          "modelAnswer": "Minimum removals equals `n` minus the maximum number of non-overlapping intervals."
+        },
+        {
+          "id": "q5",
+          "question": "What time and space complexity does this achieve?",
+          "expectedKeywords": [
+            "o(n log n)",
+            "o(1)"
+          ],
+          "modelAnswer": "O(n log n) time (sorting) and O(1) extra space."
+        },
+        {
+          "id": "q6",
+          "question": "What happens for `[[1,100], [2,3], [4,5]]`?",
+          "expectedKeywords": [
+            "1",
+            "[1,100]"
+          ],
+          "modelAnswer": "Only `[1, 100]` is dropped (`1` removal), leaving `[2, 3]` and `[4, 5]`."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "meeting-schedule",
+    "order": 224,
+    "leetcodeNumber": 252,
+    "title": "Meeting Rooms",
+    "slug": "meeting-schedule",
+    "category": "Intervals",
+    "difficulty": "Easy",
+    "originalUrl": "https://leetcode.com/problems/meeting-rooms/",
+    "neetcodeUrl": "https://neetcode.io/problems/meeting-schedule?list=neetcode250",
+    "summary": "Given an array of meeting time intervals `intervals[i] = [start_i, end_i]`, determine if a single person could attend ALL meetings without any overlap. Touching boundaries `[0, 8]` and `[8, 10]` are allowed.",
+    "inputOutput": {
+      "input": "intervals = [[0,30],[5,10],[15,20]]",
+      "output": "False"
+    },
+    "constraints": [
+      "0 <= len(intervals) <= 10^4",
+      "0 <= start_i < end_i <= 10^6",
+      "Empty list returns True"
+    ],
+    "movieReference": "Drushyam",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Rambabu",
+      "supporting": [
+        "Jyothi",
+        "Geetha Prabhakar"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Rambabu Auditing His Single-Person Oct 2–3 Alibi Timeline for Any Impossible Overlap",
+      "location": "Rajavaram Cable Office & IG Interrogation Table",
+      "sceneBackground": "IG Geetha Prabhakar lines up every ticket, temple visit, and restaurant bill from Rambabu's October 2nd–3rd alibi to verify one person could physically attend them all.",
+      "opening": "Sorted chronologically by start time, two consecutive events collide iff the next one starts BEFORE the previous one ends.",
+      "mission": "Return `True` if zero overlaps exist across all intervals, and `False` on the very first conflict.",
+      "conflict": "Checking every `(i, j)` pair across `10^4` timestamps wastes O(n^2) time.",
+      "stakes": "An empty timeline or single meeting is trivially conflict-free (`True`), and back-to-back handoffs like `[0,8]` then `[8,10]` are completely valid!",
+      "complication": "Wait—if unsorted timestamps arrive out of order, comparing adjacent unsorted elements misses collisions!",
+      "criticalDecision": "Sort `intervals` ascending by `start` (`intervals.sort(key=lambda iv: iv[0])`), then check adjacent pairs `1 .. n-1`: if `intervals[i][0] < intervals[i-1][1]`, return `False` immediately!",
+      "twist": "If every adjacent sorted pair obeys `prev_end <= cur_start`, transitivity guarantees `intervals[j][1] <= intervals[i][0]` for EVERY `j < i` automatically!",
+      "resolution": "Rambabu's chronological timeline verifies cleanly in O(n log n) time and O(1) extra space!",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario echoing Drushyam's alibi audit: sort-by-start + adjacent `cur_start < prev_end` check models Meeting Rooms.",
+      "memoryTrigger": "Drushyam: Sort by `start` -> check `if intervals[i][0] < intervals[i - 1][1]: return False` (strict `<` lets touching `[0,8], [8,10]` pass!)!",
+      "trigger": {
+        "characters": "Rambabu & Geetha Prabhakar",
+        "mission": "Check if zero meetings overlap",
+        "criticalDecision": "Sort by start; return False if any intervals[i][0] < intervals[i-1][1]",
+        "pattern": "Sort-by-Start Adjacent Collision Check"
+      },
+      "mapping": [
+        {
+          "storyElement": "Chronological alibi ordering",
+          "dsaConcept": "intervals.sort(key=lambda iv: iv[0])",
+          "justification": "Orders events by start time."
+        },
+        {
+          "storyElement": "Same-minute handoff between bus & temple",
+          "dsaConcept": "intervals[i][0] == intervals[i-1][1] -> allowed",
+          "justification": "Strict < allows seamless back-to-back attendance."
+        },
+        {
+          "storyElement": "Impossible simultaneous presence",
+          "dsaConcept": "if intervals[i][0] < intervals[i-1][1]: return False",
+          "justification": "Adjacent check suffices once sorted."
+        }
+      ],
+      "whereAnalogyWorks": "Cleanest possible entry point to all interval sorting problems.",
+      "whereAnalogyStops": "Remember `<` vs `<=`: if a problem treats touching meetings as a clash, change `<` to `<=`."
+    },
+    "criticalClue": "Sort meetings by `start`. If there's ANY overlap among all meetings, at least one overlap MUST occur between two adjacent sorted intervals (`intervals[i][0] < intervals[i-1][1]`).",
+    "pattern": "Intervals",
+    "patternSlug": "intervals",
+    "patternVariation": "Sort-by-Start Adjacent Collision Check",
+    "patternReasoning": {
+      "whyItApplies": "Sorting orders intervals monotonically by start, so comparing adjacent intervals detects all overlaps without nested checks.",
+      "clues": [
+        "Boolean feasibility of attending all `[start, end]` intervals.",
+        "Single room / single person capacity.",
+        "Touching endpoints permitted."
+      ],
+      "requiredConditions": [
+        "Intervals have `start < end`."
+      ],
+      "invariant": "All intervals `0 .. i-1` are mutually non-overlapping whenever the loop reaches index `i`.",
+      "alternativePatterns": [
+        "Brute-Force Pairwise Comparison (`O(n^2)`)"
+      ],
+      "whyAlternativesLessSuitable": "Pairwise scanning takes O(n^2) instead of O(n log n) sort + O(n) pass.",
+      "whenToAvoid": [
+        "When multiple rooms are available (Meeting Rooms II / III)."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "Sorted intervals scanned linearly in O(1) extra space."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Check every pair `(i, j)` for `min(end_i, end_j) > max(start_i, start_j)`.",
+      "dryRun": [
+        "Pairwise compare `(0,1), (0,2), ..., (n-2,n-1)` in O(n^2)."
+      ],
+      "complexity": "O(n^2) time, O(1) space.",
+      "limitations": "Quadratic comparisons on long schedules."
+    },
+    "optimizedApproach": {
+      "intuition": "Sort `intervals` by start time. Iterate `i` from `1` to `len(intervals) - 1`; if `intervals[i][0] < intervals[i - 1][1]`, return `False`. Return `True` if loop completes.",
+      "steps": [
+        "Sort `intervals` by `iv[0]`.",
+        "Loop `i` from `1` to `len(intervals) - 1`:",
+        "If `intervals[i][0] < intervals[i - 1][1]`: return `False`.",
+        "Return `True`."
+      ],
+      "whyItWorks": "Because `intervals[j][0] <= intervals[i-1][0]`, if `intervals[j]` overlapped `intervals[i]`, then `intervals[j]` and `intervals[i-1]` or `intervals[i-1]` and `intervals[i]` would already overlap adjacently."
+    },
+    "bruteForcePseudocode": "PROCEDURE CanAttendBrute(intervals):\n  FOR i FROM 0 TO length(intervals) - 2 DO\n    FOR j FROM i + 1 TO length(intervals) - 1 DO\n      IF intervals[i][0] < intervals[j][1] AND intervals[j][0] < intervals[i][1] THEN\n        RETURN false\n      END IF\n    END FOR\n  END FOR\n  RETURN true\nEND PROCEDURE",
+    "optimizedPseudocode": "PROCEDURE CanAttendMeetings(intervals):\n  SORT intervals BY start ASCENDING\n  FOR i FROM 1 TO length(intervals) - 1 DO\n    IF intervals[i][0] < intervals[i - 1][1] THEN\n      RETURN false\n    END IF\n  END FOR\n  RETURN true\nEND PROCEDURE",
+    "bruteForcePython": "class Solution:\n    def canAttendMeetings(self, intervals: list[list[int]]) -> bool:\n        n = len(intervals)\n        for i in range(n):\n            for j in range(i + 1, n):\n                if intervals[i][0] < intervals[j][1] and intervals[j][0] < intervals[i][1]:\n                    return False\n        return True",
+    "optimizedPython": "class Solution:\n    def canAttendMeetings(self, intervals: list[list[int]]) -> bool:\n        intervals.sort(key=lambda iv: iv[0])\n        for i in range(1, len(intervals)):\n            if intervals[i][0] < intervals[i - 1][1]:\n                return False\n        return True",
+    "starterPython": "class Solution:\n    def canAttendMeetings(self, intervals: list[list[int]]) -> bool:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "3",
+        "code": "intervals.sort(key=lambda iv: iv[0])",
+        "explanation": "Sort chronologically by start time."
+      },
+      {
+        "lines": "4-6",
+        "code": "for i in range(1, len(intervals)): if intervals[i][0] < intervals[i - 1][1]: return False",
+        "explanation": "Return False immediately if any meeting starts before the prior one ends."
+      },
+      {
+        "lines": "7",
+        "code": "return True",
+        "explanation": "All adjacent pairs are disjoint (or touching), so every meeting fits."
+      }
+    ],
+    "optimizedDryRun": [
+      "intervals = [[0,30],[5,10],[15,20]]",
+      "Sorted: [[0,30],[5,10],[15,20]]",
+      "i=1: 5 < 30 -> overlap! Return False immediately."
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "Sorted Meeting Intervals",
+      "presets": [
+        {
+          "name": "Overlap [[0,30],[5,10],[15,20]] -> False",
+          "input": {
+            "nums": [
+              "[0,30]",
+              "[5,10]",
+              "[15,20]"
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "[0,30]",
+                  "[5,10]",
+                  "[15,20]"
+                ],
+                "pointers": [
+                  {
+                    "index": 0,
+                    "label": "PREV",
+                    "color": "teal"
+                  },
+                  {
+                    "index": 1,
+                    "label": "CUR",
+                    "color": "rose"
+                  }
+                ],
+                "highlights": {
+                  "settled": [],
+                  "active": [],
+                  "skipped": [],
+                  "conflict": [
+                    0,
+                    1
+                  ]
+                },
+                "metrics": {
+                  "5 < 30": "OVERLAP!",
+                  "Result": "False"
+                },
+                "decisionBadge": "CLASH -> FALSE",
+                "why": "Meeting 1 starts at 5 < prior end 30! Return False immediately."
+              }
+            ]
+          }
+        },
+        {
+          "name": "Valid [[5,8],[8,15]] -> True",
+          "input": {
+            "nums": [
+              "[5,8]",
+              "[8,15]"
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "[5,8]",
+                  "[8,15]"
+                ],
+                "pointers": [
+                  {
+                    "index": 0,
+                    "label": "PREV",
+                    "color": "teal"
+                  },
+                  {
+                    "index": 1,
+                    "label": "CUR",
+                    "color": "emerald"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1
+                  ],
+                  "active": [
+                    1
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "8 < 8": "False (safe)",
+                  "Result": "True"
+                },
+                "decisionBadge": "TOUCHING SAFE -> TRUE",
+                "why": "Next meeting starts at 8 == previous end 8. No clash -> True!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(n log n)",
+      "space": "O(1)",
+      "bruteTime": "O(n^2)",
+      "bruteSpace": "O(1)"
+    },
+    "edgeCases": [
+      "Empty `[]` or single meeting `[[1, 5]]` -> `True`.",
+      "Touching boundaries `[[0, 8], [8, 10]]` -> `True`.",
+      "Duplicate intervals `[[1, 5], [1, 5]]` -> `False`."
+    ],
+    "commonMistakes": [
+      "Using `<=` instead of `<` when checking adjacent collision.",
+      "Checking only adjacent elements WITHOUT sorting first."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Meeting Rooms II (LC #253)",
+        "description": "Instead of boolean False on overlap, count minimum rooms needed simultaneously.",
+        "sharedPatternReasoning": "Extends single-room conflict check to peak concurrent overlap count via Min-Heap."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Drushyam — Sort timeline by `start` and verify `intervals[i][0] >= intervals[i-1][1]` for every adjacent pair.",
+      "hints": [
+        "Hint 1 (Scene): Rambabu's timeline tolerates zero overlapping commitments.",
+        "Hint 2 (Decision): Sort by start; fail if `cur_start < prev_end`.",
+        "Hint 3 (Boundary): Exact equality `cur_start == prev_end` is allowed."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which film and characters anchor Meeting Rooms?",
+          "expectedKeywords": [
+            "drushyam",
+            "rambabu"
+          ],
+          "modelAnswer": "Drushyam — Rambabu, Jyothi & Geetha Prabhakar."
+        },
+        {
+          "id": "q2",
+          "question": "Why is checking adjacent sorted intervals sufficient?",
+          "expectedKeywords": [
+            "sorted",
+            "start",
+            "transitive"
+          ],
+          "modelAnswer": "Once sorted by start, if any earlier interval overlaps `i`, `i - 1` or an adjacent pair already overlaps."
+        },
+        {
+          "id": "q3",
+          "question": "Can one person attend `[[0, 8], [8, 10]]`?",
+          "expectedKeywords": [
+            "yes",
+            "true"
+          ],
+          "modelAnswer": "Yes, `8 < 8` is False, so touching endpoints do not overlap."
+        },
+        {
+          "id": "q4",
+          "question": "What does `[]` return?",
+          "expectedKeywords": [
+            "true"
+          ],
+          "modelAnswer": "True (zero conflicts)."
+        },
+        {
+          "id": "q5",
+          "question": "What time and space complexity does this achieve?",
+          "expectedKeywords": [
+            "o(n log n)",
+            "o(1)"
+          ],
+          "modelAnswer": "O(n log n) time (sorting) and O(1) extra space."
+        },
+        {
+          "id": "q6",
+          "question": "Why does sorting by `start` beat pairwise checks?",
+          "expectedKeywords": [
+            "n^2",
+            "n log n"
+          ],
+          "modelAnswer": "Reduces O(n^2) pairwise overlap tests down to O(n log n) sort + O(n) scan."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "meeting-schedule-ii",
+    "order": 225,
+    "leetcodeNumber": 253,
+    "title": "Meeting Rooms II",
+    "slug": "meeting-schedule-ii",
+    "category": "Intervals",
+    "difficulty": "Medium",
+    "originalUrl": "https://leetcode.com/problems/meeting-rooms-ii/",
+    "neetcodeUrl": "https://neetcode.io/problems/meeting-schedule-ii?list=neetcode250",
+    "summary": "Given an array of meeting time intervals `intervals[i] = [start_i, end_i]`, return the minimum number of conference rooms required so all meetings can run simultaneously without conflict.",
+    "inputOutput": {
+      "input": "intervals = [[0,30],[5,10],[15,20]]",
+      "output": "2"
+    },
+    "constraints": [
+      "0 <= len(intervals) <= 10^4",
+      "0 <= start_i < end_i <= 10^6",
+      "A room freed at time t can immediately host a meeting starting at t"
+    ],
+    "movieReference": "Tillu Square",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Tillu",
+      "supporting": [
+        "Lilly"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Tillu & Lilly Recycling the Earliest-Finishing Secret Hotel Suite via a Min-Heap",
+      "location": "Hyderabad Luxury Hotel Conference Suites",
+      "sceneBackground": "Tillu books private hotel suites for chaotic overlapping briefings while Lilly's undercover crew runs simultaneous debriefs throughout the evening.",
+      "opening": "Sorted by start time, each new meeting arrives at `start` needing either an already-finished room or a brand-new room.",
+      "mission": "Find the minimum number of rooms needed to host every meeting in `intervals`.",
+      "conflict": "Scanning all currently active rooms linearly to find one that ended `<= start` costs O(n^2) total.",
+      "stakes": "Allocating a new room when an older meeting already wrapped up at `<= start` wastes rooms unnecessarily!",
+      "complication": "How do you locate the EARLIEST finishing active room in O(1) peek and recycle it cleanly?",
+      "criticalDecision": "Sort `intervals` by `start`, and keep a **Min-Heap** `ends` storing the end times of all currently occupied rooms! When `[s, e]` starts, check ONLY `ends[0]` (the earliest-ending active room!): if `ends[0] <= s`, pop it (reuse that room!); then push `e`. The max/final size `len(ends)` is the exact room count!",
+      "twist": "If even the EARLIEST finishing room `ends[0]` is still busy (`ends[0] > s`), then EVERY active room is busy, proving you MUST open a new room (`len(ends)` grows by 1)!",
+      "resolution": "Note that because we pop at most ONE room per push, `len(ends)` never shrinks and equals the exact peak concurrent room count in O(n log n) time!",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario starring Tillu and Lilly (Tillu Square): recycling `ends[0] <= start` with a Min-Heap models Meeting Rooms II.",
+      "memoryTrigger": "Tillu Square: Sort by `start` + Min-Heap of active `end` times -> if `heap[0] <= s`: reuse (`heappop`), then `heappush(e)`; return `len(heap)`!",
+      "trigger": {
+        "characters": "Tillu & Lilly",
+        "mission": "Find minimum conference rooms for overlapping meetings",
+        "criticalDecision": "Sort by start; maintain Min-Heap of end times; pop iff heap[0] <= start before pushing end",
+        "pattern": "Sorted Sweep + Earliest-End Min-Heap"
+      },
+      "mapping": [
+        {
+          "storyElement": "Chronological briefing arrivals",
+          "dsaConcept": "intervals.sort(key=lambda iv: iv[0])",
+          "justification": "Processes meetings in exact start order."
+        },
+        {
+          "storyElement": "Fastest-clearing hotel suite on top",
+          "dsaConcept": "Min-Heap `ends` (`ends[0]` = min end)",
+          "justification": "Only the earliest-ending active room can possibly clear first."
+        },
+        {
+          "storyElement": "Reusing cleared room vs opening extra suite",
+          "dsaConcept": "if ends and ends[0] <= s: heappop(ends); heappush(ends, e)",
+          "justification": "1-for-1 pop+push reuses a room; push without pop opens a new room."
+        }
+      ],
+      "whereAnalogyWorks": "Extends smoothly straight into Meeting Rooms III (which tracks room IDs & delays too!).",
+      "whereAnalogyStops": "Remember `len(ends)` stays equal to the peak concurrency ONLY when popping at most once per push—do NOT pop in a `while` loop if returning `len(ends)` at the end (a `while` loop shrinks `len(ends)` unless you track `max_rooms = max(...)`!)."
+    },
+    "criticalClue": "After sorting by `start`, store active rooms' `end` times in a **Min-Heap**. When `[s, e]` arrives, inspect `heap[0]`: if `heap[0] <= s`, reuse that room (`heappop`); then `heappush(heap, e)`. Because at most one room pops per meeting, `len(heap)` at the end equals the exact peak room count!",
+    "pattern": "Intervals",
+    "patternSlug": "intervals",
+    "patternVariation": "Sorted Sweep + Earliest-End Min-Heap",
+    "patternReasoning": {
+      "whyItApplies": "To decide whether a new room is required at time `s`, you only need to know whether ANY active room has ended `<= s`—which is equivalent to checking `min(active_ends) <= s` in O(1) via Min-Heap.",
+      "clues": [
+        "Minimum number of parallel rooms / platforms / resources.",
+        "Equal to maximum simultaneous overlapping intervals.",
+        "Rooms can be reused immediately at `end == next_start`."
+      ],
+      "requiredConditions": [
+        "Meetings start at their scheduled `[start, end]` with unlimited room availability."
+      ],
+      "invariant": "At every step `i`, `len(ends)` equals the maximum concurrent rooms needed over `intervals[0..i]` because `ends` pops at most once per push.",
+      "alternativePatterns": [
+        "Two-Pointer Chronological `starts` vs `ends` Sweep"
+      ],
+      "whyAlternativesLessSuitable": "Separate sorted `starts` & `ends` pointers also take O(n log n), while the Min-Heap approach directly generalizes to Meeting Rooms III.",
+      "whenToAvoid": [
+        "When rooms are capped at fixed `n` and meetings must delay (Meeting Rooms III!)."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "priority-queue",
+        "name": "Priority Queue",
+        "whyNeeded": "Maintains earliest-finishing active room at `ends[0]` in O(log n) update."
+      },
+      {
+        "slug": "heap",
+        "name": "Heap",
+        "whyNeeded": "Min-heap stores occupied room end timestamps."
+      },
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "Stores sorted input intervals."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Maintain a plain list of room end-times; for each meeting scan the entire list linearly to reuse any room with `end <= start`, or append a new room.",
+      "dryRun": [
+        "Scanning up to n rooms per meeting costs O(n^2) worst case."
+      ],
+      "complexity": "O(n^2) time, O(n) space.",
+      "limitations": "Linear room lookup is O(n) instead of O(log n)."
+    },
+    "optimizedApproach": {
+      "intuition": "Sort `intervals` by `start`. Maintain a Min-Heap `ends` of active end times. For each `[s, e]`, if `ends` is non-empty and `ends[0] <= s`, `heappop(ends)`; then `heappush(ends, e)`. Return `len(ends)`.",
+      "steps": [
+        "If `not intervals`: return `0`.",
+        "Sort `intervals` by `iv[0]`.",
+        "Initialize `ends = []` (Min-Heap).",
+        "For `s, e` in `intervals`: if `ends and ends[0] <= s`: `heapq.heappop(ends)`; `heapq.heappush(ends, e)`.",
+        "Return `len(ends)`."
+      ],
+      "whyItWorks": "Whenever a room can be freed (`ends[0] <= s`), reusing one keeps `len(ends)` unchanged; only when every active room is busy (`ends[0] > s`) does `len(ends)` grow."
+    },
+    "bruteForcePseudocode": "PROCEDURE MinRoomsBrute(intervals):\n  SORT intervals BY start ASCENDING\n  SET roomEnds <- []\n  FOR EACH [s, e] IN intervals DO\n    SET reused <- false\n    FOR i FROM 0 TO length(roomEnds) - 1 DO\n      IF roomEnds[i] <= s THEN\n        roomEnds[i] <- e; reused <- true; BREAK\n      END IF\n    END FOR\n    IF NOT reused THEN APPEND e TO roomEnds END IF\n  END FOR\n  RETURN length(roomEnds)\nEND PROCEDURE",
+    "optimizedPseudocode": "PROCEDURE MinMeetingRooms(intervals):\n  IF length(intervals) == 0 THEN RETURN 0 END IF\n  SORT intervals BY start ASCENDING\n  CREATE empty minHeap ends\n  FOR EACH [s, e] IN intervals DO\n    IF ends NOT EMPTY AND PEEK_MIN(ends) <= s THEN\n      POP_MIN(ends)\n    END IF\n    PUSH e INTO ends\n  END FOR\n  RETURN size(ends)\nEND PROCEDURE",
+    "bruteForcePython": "class Solution:\n    def minMeetingRooms(self, intervals: list[list[int]]) -> int:\n        intervals.sort(key=lambda iv: iv[0])\n        rooms = []\n        for s, e in intervals:\n            for i in range(len(rooms)):\n                if rooms[i] <= s:\n                    rooms[i] = e\n                    break\n            else:\n                rooms.append(e)\n        return len(rooms)",
+    "optimizedPython": "import heapq\n\nclass Solution:\n    def minMeetingRooms(self, intervals: list[list[int]]) -> int:\n        if not intervals:\n            return 0\n        intervals.sort(key=lambda iv: iv[0])\n        ends = []\n        for s, e in intervals:\n            if ends and ends[0] <= s:\n                heapq.heappop(ends)\n            heapq.heappush(ends, e)\n        return len(ends)",
+    "starterPython": "class Solution:\n    def minMeetingRooms(self, intervals: list[list[int]]) -> int:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "7-8",
+        "code": "intervals.sort(key=lambda iv: iv[0]); ends = []",
+        "explanation": "Sort meetings by start time and initialize active-room Min-Heap."
+      },
+      {
+        "lines": "10-11",
+        "code": "if ends and ends[0] <= s: heapq.heappop(ends)",
+        "explanation": "Earliest finishing room ended at or before s, so pop and reuse it."
+      },
+      {
+        "lines": "12-13",
+        "code": "heapq.heappush(ends, e); return len(ends)",
+        "explanation": "Assign current meeting end time and return total rooms allocated."
+      }
+    ],
+    "optimizedDryRun": [
+      "intervals = [[0,30],[5,10],[15,20]]",
+      "[0,30]: ends empty -> push 30 -> ends=[30] (1 room)",
+      "[5,10]: ends[0]=30 > 5 -> push 10 -> ends=[10, 30] (2 rooms)",
+      "[15,20]: ends[0]=10 <= 15 -> pop 10, push 20 -> ends=[20, 30] -> return 2!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "Sorted Meetings",
+      "presets": [
+        {
+          "name": "Need 2 Rooms [[0,30],[5,10],[15,20]]",
+          "input": {
+            "nums": [
+              "[0,30]",
+              "[5,10]",
+              "[15,20]"
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "[0,30]",
+                  "[5,10]",
+                  "[15,20]"
+                ],
+                "pointers": [
+                  {
+                    "index": 0,
+                    "label": "CUR",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0
+                  ],
+                  "active": [
+                    0
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "minHeap": "[30]",
+                  "rooms": 1
+                },
+                "decisionBadge": "BOOK ROOM #1",
+                "why": "Heap empty -> push end=30. Active rooms: 1."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[0,30]",
+                  "[5,10]",
+                  "[15,20]"
+                ],
+                "pointers": [
+                  {
+                    "index": 1,
+                    "label": "CUR",
+                    "color": "amber"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1
+                  ],
+                  "active": [
+                    1
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "minHeap": "[10, 30]",
+                  "rooms": 2
+                },
+                "decisionBadge": "30 > 5 -> NEW ROOM #2",
+                "why": "Earliest end 30 > start 5 -> no room free! Push 10. Heap=[10, 30] (2 rooms)."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[0,30]",
+                  "[5,10]",
+                  "[15,20]"
+                ],
+                "pointers": [
+                  {
+                    "index": 2,
+                    "label": "CUR",
+                    "color": "emerald"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "active": [
+                    2
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "minHeap": "[20, 30]",
+                  "rooms": 2
+                },
+                "decisionBadge": "10 <= 15 -> REUSE ROOM!",
+                "why": "Earliest end 10 <= start 15! Pop 10 and push 20 -> Heap=[20, 30]. Return len = 2!"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Sequential [[7,10],[10,14]] -> 1",
+          "input": {
+            "nums": [
+              "[7,10]",
+              "[10,14]"
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "[7,10]",
+                  "[10,14]"
+                ],
+                "pointers": [
+                  {
+                    "index": 0,
+                    "label": "CUR",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0
+                  ],
+                  "active": [
+                    0
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "minHeap": "[10]",
+                  "rooms": 1
+                },
+                "decisionBadge": "BOOK ROOM #1",
+                "why": "Start with heap=[10]."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[7,10]",
+                  "[10,14]"
+                ],
+                "pointers": [
+                  {
+                    "index": 1,
+                    "label": "CUR",
+                    "color": "emerald"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1
+                  ],
+                  "active": [
+                    1
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "minHeap": "[14]",
+                  "rooms": 1
+                },
+                "decisionBadge": "10 <= 10 -> REUSE (1)",
+                "why": "Room freed at 10 <= 10, so reuse it! Return 1."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "bruteTime": "O(n^2)",
+      "bruteSpace": "O(n)"
+    },
+    "edgeCases": [
+      "Empty `[]` -> returns `0`.",
+      "Touching meetings `[[1, 5], [5, 10]]` -> `5 <= 5` reuses 1 room (`1`).",
+      "All meetings overlap simultaneously -> returns `len(intervals)`."
+    ],
+    "commonMistakes": [
+      "Using `while ends and ends[0] <= s: heappop(ends)` AND returning `len(ends)` at the end (if multiple earlier rooms finish before a quiet final meeting, `len(ends)` shrinks below peak!).",
+      "Checking `< s` instead of `<= s` (fails to reuse a room that finished right at `s`)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Meeting Rooms III (LC #2402)",
+        "description": "Fixed `n` numbered rooms where meetings delay if all rooms are full.",
+        "sharedPatternReasoning": "Splits active rooms into `free` room-ID heap and `busy` `(end, room)` heap."
+      },
+      {
+        "scenarioTitle": "Minimum Platforms / Car Pooling",
+        "description": "Find maximum simultaneous overlap count along a timeline.",
+        "sharedPatternReasoning": "Peak heap size equals peak overlapping sweep events."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Tillu Square — Sort by `start`, reuse `heap[0] <= s`, push `e`, and return `len(heap)`.",
+      "hints": [
+        "Hint 1 (Scene): Tillu & Lilly recycle the earliest-finishing hotel room.",
+        "Hint 2 (Decision): Check `if ends and ends[0] <= s: heappop(ends)`.",
+        "Hint 3 (Pitfall): Pop at most ONCE per meeting (`if`, not `while`) if returning `len(ends)`!"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which movie and characters anchor Meeting Rooms II?",
+          "expectedKeywords": [
+            "tillu",
+            "lilly"
+          ],
+          "modelAnswer": "Tillu Square — Tillu & Lilly."
+        },
+        {
+          "id": "q2",
+          "question": "What does the Min-Heap store in Meeting Rooms II?",
+          "expectedKeywords": [
+            "end",
+            "active"
+          ],
+          "modelAnswer": "The end times of all currently active/occupied rooms."
+        },
+        {
+          "id": "q3",
+          "question": "Why must we use `if` (pop at most once) instead of `while` if we return `len(ends)` directly?",
+          "expectedKeywords": [
+            "shrink",
+            "peak"
+          ],
+          "modelAnswer": "A `while` loop can drop `len(ends)` below an earlier peak concurrency; popping at most once keeps `len(ends)` equal to the peak."
+        },
+        {
+          "id": "q4",
+          "question": "When is a room eligible for reuse?",
+          "expectedKeywords": [
+            "<=",
+            "ends[0]"
+          ],
+          "modelAnswer": "Whenever `ends[0] <= s` (the earliest-ending room finishes at or before the new meeting starts)."
+        },
+        {
+          "id": "q5",
+          "question": "What time and space complexity does sorting + Min-Heap achieve?",
+          "expectedKeywords": [
+            "o(n log n)",
+            "o(n)"
+          ],
+          "modelAnswer": "O(n log n) time and O(n) space."
+        },
+        {
+          "id": "q6",
+          "question": "What is the minimum rooms for `[[0,30],[5,10],[15,20]]`?",
+          "expectedKeywords": [
+            "2"
+          ],
+          "modelAnswer": "2 rooms."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "meeting-rooms-iii",
+    "order": 226,
+    "leetcodeNumber": 2402,
+    "title": "Meeting Rooms III",
+    "slug": "meeting-rooms-iii",
+    "category": "Intervals",
+    "difficulty": "Hard",
+    "originalUrl": "https://leetcode.com/problems/meeting-rooms-iii",
+    "neetcodeUrl": "https://neetcode.io/problems/meeting-rooms-iii?list=neetcode250",
+    "summary": "You have `n` rooms numbered `0` to `n - 1` and `meetings[i] = [start_i, end_i]` with unique start times. Assign each meeting to the lowest-numbered free room; if none are free, delay the meeting until the earliest room frees up (preserving its original duration, breaking end-time ties by lowest room ID). Return the room number that hosted the most meetings (smallest ID on tie).",
+    "inputOutput": {
+      "input": "n = 2, meetings = [[0,10],[1,5],[2,7],[3,4]]",
+      "output": "0 (room 0 hosts 2, room 1 hosts 2 -> tie picks lowest ID 0)"
+    },
+    "constraints": [
+      "1 <= n <= 100",
+      "1 <= len(meetings) <= 10^5",
+      "All start_i values are unique; 0 <= start_i < end_i <= 5 * 10^5"
+    ],
+    "movieReference": "MAD Square",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Manoj",
+      "supporting": [
+        "Ashok",
+        "Damodhar (DD)",
+        "Laddu"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Manoj, Ashok, DD & Laddu Scheduling Delayed Goa Wedding Banquets Across Two Priority Heaps",
+      "location": "Goa Beach Resort Banquet Halls 0..n-1",
+      "sceneBackground": "Laddu's chaotic wedding features more overlapping family events than `n` halls can hold at once, forcing delayed events to wait for the earliest-clearing hall while always preferring lower-numbered halls first.",
+      "opening": "Manoj sorts all incoming ceremonies by original `start` time and opens rooms `0 .. n - 1` inside a `free` Min-Heap.",
+      "mission": "Simulate exact room assignment (with duration-preserving delays) and return the room hosting the highest count.",
+      "conflict": "Using ONLY a single `(end_time, room)` heap breaks priority rules! Suppose room `0` finishes at `t = 4` and room `1` finishes at `t = 5`, and the next meeting starts at `t = 10`: BOTH rooms are free at `t = 10`—so room `0` MUST win even if room `1` had an earlier historical state or vice versa, and delayed end times need BOTH `(end_time, room)` ordering!",
+      "stakes": "Delayed meetings preserve their DURATION (`end - start`), NOT their old `end` timestamp (`new_end = earliest_end + (end - start)`)!",
+      "complication": "How do you cleanly free ALL finished rooms before `start`, pick lowest room ID when free, and pick `(earliest_end, lowest_room_id)` when full?",
+      "criticalDecision": "Maintain TWO Min-Heaps: `free` storing available `room_id`s (`[0..n-1]`), and `busy` storing `(end_time, room_id)`! Before placing `[start, end]`, `while busy and busy[0][0] <= start`, pop from `busy` and push `room_id` into `free`! Then if `free` is non-empty, pop lowest `room_id`; else pop `(earliest_end, room_id)` from `busy` and push `(earliest_end + (end - start), room_id)`!",
+      "twist": "Moving ALL expired `busy[0][0] <= start` rooms into `free` FIRST guarantees `free[0]` ALWAYS picks the strictly lowest-numbered available hall—fixing the notorious single-heap bug!",
+      "resolution": "Dual heaps process all `M` meetings cleanly in `O(M log M + M log n)` time!",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario starring MAD Square's wedding gang: Dual Min-Heaps (`free` room IDs + `busy` end-times) model Meeting Rooms III.",
+      "memoryTrigger": "MAD Square: Two Min-Heaps (`free` IDs, `busy` `(end, id)`)! First flush `busy[0][0] <= start` into `free`; if `free` empty, delay to `earliest_end + (end - start)`!",
+      "trigger": {
+        "characters": "Manoj, Ashok, DD & Laddu",
+        "mission": "Find most-booked room among n numbered rooms with delays",
+        "criticalDecision": "Flush busy rooms <= start to free heap; pick free[0] or delay on busy[0]",
+        "pattern": "Dual Min-Heap (Free Room IDs + Busy End-Times)"
+      },
+      "mapping": [
+        {
+          "storyElement": "Available banquet halls prioritized by lowest hall number",
+          "dsaConcept": "free = list(range(n)) Min-Heap",
+          "justification": "Ensures lowest room ID always wins whenever >= 1 room is idle."
+        },
+        {
+          "storyElement": "Occupied halls sorted by earliest free time then room ID",
+          "dsaConcept": "busy = Min-Heap of (end_time, room_id)",
+          "justification": "Python tuple ordering breaks exact end-time ties by lowest room_id automatically."
+        },
+        {
+          "storyElement": "Flushing idle rooms before assigning next ceremony",
+          "dsaConcept": "while busy and busy[0][0] <= start: push to free",
+          "justification": "Prevents assigning a busy hall with stale priority over a smaller-ID idle hall."
+        }
+      ],
+      "whereAnalogyWorks": "Demonstrates why 2 coordinated heaps are essential when tie-break keys switch between idle (`room_id`) and busy (`end_time`) regimes.",
+      "whereAnalogyStops": "Do NOT skip flushing ALL `busy[0][0] <= start` entries; flushing only one misses a smaller room ID finishing slightly after another already-finished room."
+    },
+    "criticalClue": "A single `(end_time, room)` heap FAILS when multiple rooms finish BEFORE `start` (e.g., room 1 finishes at 4, room 0 finishes at 5, next starts at 6: room 0 must win, NOT room 1!). Use TWO heaps: flush all `busy[0][0] <= start` into `free` (`room_id` heap), then pick `free[0]` or delay on `busy[0]`.",
+    "pattern": "Heap-Based Patterns",
+    "patternSlug": "heap-based-patterns",
+    "patternVariation": "Dual Min-Heap (Free Room IDs + Busy End-Times)",
+    "patternReasoning": {
+      "whyItApplies": "Room selection switches priority metric depending on state: idle rooms rank purely by `room_id`, while busy rooms rank by `(end_time, room_id)`.",
+      "clues": [
+        "Lowest-numbered available room wins when free.",
+        "Earliest-ending room wins when all full, delaying by exact duration.",
+        "Return room with maximum booking count (tie-break lowest ID)."
+      ],
+      "requiredConditions": [
+        "Meetings sorted ascending by original `start`.",
+        "`busy` flushed into `free` whenever `busy[0][0] <= start`."
+      ],
+      "invariant": "Right before assigning meeting `[start, end]`, `free` holds EVERY room with `end_time <= start`, and `busy` holds EVERY room with `end_time > start`.",
+      "alternativePatterns": [
+        "Linear Scan Over `room_end[0..n-1]` Array (`O(M * n)`)"
+      ],
+      "whyAlternativesLessSuitable": "When `n = 100`, linear scan passes tests, yet breaks down if `n` grows large (`10^4+`); Dual Heaps scale cleanly to `O(M log n)`.",
+      "whenToAvoid": [
+        "When rooms are unlimited (Meeting Rooms II only needs 1 heap of end times!)."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "priority-queue",
+        "name": "Priority Queue",
+        "whyNeeded": "Two priority queues coordinate lowest free ID vs earliest busy release."
+      },
+      {
+        "slug": "heap",
+        "name": "Heap",
+        "whyNeeded": "`free` Min-Heap of integers and `busy` Min-Heap of `(end, room)` tuples."
+      },
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "Sorted meetings list and `counts[0..n-1]` booking tallies."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "For each sorted meeting, scan all `n` room end times linearly: find the first room `<= start` (or the minimum end time room if none are free) and update its availability.",
+      "dryRun": [
+        "For each of M meetings, loop 0..n-1 -> O(M * n) time."
+      ],
+      "complexity": "O(M log M + M * n) time, O(n) space.",
+      "limitations": "Degrades linearly with room count `n`."
+    },
+    "optimizedApproach": {
+      "intuition": "Sort `meetings` by `start`. Initialize `free = [0..n-1]`, `busy = []`, `counts = [0]*n`. For each `[start, end]`, flush all `busy` with `end <= start` to `free`; assign from `free` (end=`end`) or pop `busy[0]` (new_end=`earliest + end - start`), incrementing `counts[room]`.",
+      "steps": [
+        "Sort `meetings` by `m[0]`.",
+        "Initialize `free = list(range(n))`, `heapq.heapify(free)`, `busy = []`, `counts = [0] * n`.",
+        "For `start, end` in `meetings`:",
+        "While `busy and busy[0][0] <= start`: pop `(e, r)` and push `r` into `free`.",
+        "If `free`: pop `r` from `free`, push `(end, r)` into `busy`.",
+        "Else: pop `(earliest, r)` from `busy`, push `(earliest + (end - start), r)` into `busy`.",
+        "Increment `counts[r] += 1`. Finally return the index `r` maximizing `(counts[r], -r)`."
+      ],
+      "whyItWorks": "Flushing guarantees `free` always exposes the true lowest-ID idle room; tuple `(end, room)` breaks busy delays identically by earliest end then lowest ID."
+    },
+    "bruteForcePseudocode": "PROCEDURE MostBookedBrute(n, meetings):\n  SORT meetings BY start ASCENDING\n  CREATE availableAt[0..n-1] filled with 0, count[0..n-1] filled with 0\n  FOR EACH [start, end] IN meetings DO\n    SET chosen <- -1, minRoom <- 0\n    FOR r FROM 0 TO n - 1 DO\n      IF availableAt[r] <= start THEN chosen <- r; BREAK END IF\n      IF availableAt[r] < availableAt[minRoom] THEN minRoom <- r END IF\n    END FOR\n    IF chosen != -1 THEN\n      availableAt[chosen] <- end; count[chosen] <- count[chosen] + 1\n    ELSE\n      availableAt[minRoom] <- availableAt[minRoom] + (end - start)\n      count[minRoom] <- count[minRoom] + 1\n    END IF\n  END FOR\n  RETURN room ID with maximum count (smallest ID on tie)\nEND PROCEDURE",
+    "optimizedPseudocode": "PROCEDURE MostBookedDualHeap(n, meetings):\n  SORT meetings BY start ASCENDING\n  CREATE minHeap free <- [0, 1, ..., n - 1]\n  CREATE minHeap busy <- empty\n  CREATE counts[0..n-1] filled with 0\n  FOR EACH [start, end] IN meetings DO\n    WHILE busy NOT EMPTY AND busy[0].end <= start DO\n      POP (_, room) FROM busy\n      PUSH room INTO free\n    END WHILE\n    IF free NOT EMPTY THEN\n      room <- POP_MIN(free)\n      PUSH (end, room) INTO busy\n    ELSE\n      (earliest, room) <- POP_MIN(busy)\n      PUSH (earliest + end - start, room) INTO busy\n    END IF\n    counts[room] <- counts[room] + 1\n  END FOR\n  RETURN index of max in counts (smallest index on tie)\nEND PROCEDURE",
+    "bruteForcePython": "class Solution:\n    def mostBooked(self, n: int, meetings: list[list[int]]) -> int:\n        meetings.sort(key=lambda m: m[0])\n        avail = [0] * n\n        counts = [0] * n\n        for s, e in meetings:\n            best_r = 0\n            found = False\n            for r in range(n):\n                if avail[r] <= s:\n                    avail[r] = e\n                    counts[r] += 1\n                    found = True\n                    break\n                if avail[r] < avail[best_r]:\n                    best_r = r\n            if not found:\n                avail[best_r] += e - s\n                counts[best_r] += 1\n        return max(range(n), key=lambda r: (counts[r], -r))",
+    "optimizedPython": "import heapq\n\nclass Solution:\n    def mostBooked(self, n: int, meetings: list[list[int]]) -> int:\n        meetings.sort(key=lambda m: m[0])\n        free = list(range(n))\n        heapq.heapify(free)\n        busy = []\n        counts = [0] * n\n        for start, end in meetings:\n            while busy and busy[0][0] <= start:\n                _, room = heapq.heappop(busy)\n                heapq.heappush(free, room)\n            if free:\n                room = heapq.heappop(free)\n                heapq.heappush(busy, (end, room))\n            else:\n                earliest, room = heapq.heappop(busy)\n                heapq.heappush(busy, (earliest + (end - start), room))\n            counts[room] += 1\n        return max(range(n), key=lambda r: (counts[r], -r))",
+    "starterPython": "class Solution:\n    def mostBooked(self, n: int, meetings: list[list[int]]) -> int:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "5-9",
+        "code": "meetings.sort(...); free = list(range(n)); busy = []; counts = [0]*n",
+        "explanation": "Sort arrivals and separate free room IDs from busy `(end, room)` tuples."
+      },
+      {
+        "lines": "11-13",
+        "code": "while busy and busy[0][0] <= start: ... heappush(free, room)",
+        "explanation": "Release all rooms finished by `start` so lowest room ID wins fairly."
+      },
+      {
+        "lines": "14-20",
+        "code": "if free: ... else: earliest, room = heappop(busy); heappush(busy, (earliest + end - start, room))",
+        "explanation": "Use lowest free room or delay onto earliest finishing room keeping duration."
+      },
+      {
+        "lines": "21",
+        "code": "return max(range(n), key=lambda r: (counts[r], -r))",
+        "explanation": "Return highest count, breaking ties in favor of smaller room index."
+      }
+    ],
+    "optimizedDryRun": [
+      "n = 2, meetings = [[0,10],[1,5],[2,7],[3,4]]",
+      "[0,10]: free=[0,1] -> room 0 busy(10,0), counts=[1,0]",
+      "[1,5]: free=[1] -> room 1 busy(5,1), counts=[1,1]",
+      "[2,7]: free=[] -> delay on busy[0]=(5,1) -> new end 5+(7-2)=10! counts=[1,2]",
+      "[3,4]: free=[] -> delay on busy[0]=(10,0) -> new end 10+(4-3)=11! counts=[2,2] -> tie -> return 0!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "Sorted Meetings (n = 2 rooms)",
+      "presets": [
+        {
+          "name": "n=2 Tie-Break [[0,10],[1,5],[2,7],[3,4]]",
+          "input": {
+            "nums": [
+              "[0,10]",
+              "[1,5]",
+              "[2,7]",
+              "[3,4]"
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "[0,10]",
+                  "[1,5]",
+                  "[2,7]",
+                  "[3,4]"
+                ],
+                "pointers": [
+                  {
+                    "index": 0,
+                    "label": "m0",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0
+                  ],
+                  "active": [
+                    0
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "free": "[1]",
+                  "busy": "[(10,0)]",
+                  "counts": "[1,0]"
+                },
+                "decisionBadge": "ASSIGN ROOM 0",
+                "why": "Room 0 free -> occupies [0,10]. counts=[1,0]."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[0,10]",
+                  "[1,5]",
+                  "[2,7]",
+                  "[3,4]"
+                ],
+                "pointers": [
+                  {
+                    "index": 1,
+                    "label": "m1",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1
+                  ],
+                  "active": [
+                    1
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "free": "[]",
+                  "busy": "[(5,1),(10,0)]",
+                  "counts": "[1,1]"
+                },
+                "decisionBadge": "ASSIGN ROOM 1",
+                "why": "Room 1 free -> occupies [1,5]. busy top is (5,1)."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[0,10]",
+                  "[1,5]",
+                  "[2,7]",
+                  "[3,4]"
+                ],
+                "pointers": [
+                  {
+                    "index": 2,
+                    "label": "m2",
+                    "color": "amber"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "active": [
+                    2
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "free": "[]",
+                  "busy": "[(10,0),(10,1)]",
+                  "counts": "[1,2]"
+                },
+                "decisionBadge": "DELAY -> ROOM 1 (END 10)",
+                "why": "Both busy at t=2! Earliest free is (5,1); delay [2,7] (dur 5) -> [5,10]. counts=[1,2]."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[0,10]",
+                  "[1,5]",
+                  "[2,7]",
+                  "[3,4]"
+                ],
+                "pointers": [
+                  {
+                    "index": 3,
+                    "label": "m3",
+                    "color": "emerald"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  "active": [
+                    3
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "busy": "[(10,1),(11,0)]",
+                  "counts": "[2,2]",
+                  "Result": 0
+                },
+                "decisionBadge": "TIE -> LOWEST ID 0",
+                "why": "Both busy end at 10 -> tuple (10,0) < (10,1) picks Room 0! counts=[2,2] -> Room 0 wins tie!"
+              }
+            ]
+          }
+        },
+        {
+          "name": "n=3 Flush [[1,20],[2,10],[3,5],[4,9],[6,8]]",
+          "input": {
+            "nums": [
+              "[1,20]",
+              "[2,10]",
+              "[3,5]",
+              "[4,9]",
+              "[6,8]"
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "[1,20]",
+                  "[2,10]",
+                  "[3,5]",
+                  "[4,9]",
+                  "[6,8]"
+                ],
+                "pointers": [
+                  {
+                    "index": 2,
+                    "label": "m2",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "active": [
+                    2
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "busy": "[(5,2),(10,1),(20,0)]"
+                },
+                "decisionBadge": "ALL 3 BUSY AT t=3",
+                "why": "Rooms 0, 1, 2 hold ends 20, 10, 5."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[1,20]",
+                  "[2,10]",
+                  "[3,5]",
+                  "[4,9]",
+                  "[6,8]"
+                ],
+                "pointers": [
+                  {
+                    "index": 3,
+                    "label": "m3",
+                    "color": "amber"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  "active": [
+                    3
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "counts": "[1,1,2]"
+                },
+                "decisionBadge": "DELAY -> ROOM 2",
+                "why": "[4,9] delays on room 2 (end 5 -> 5+5=10)."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "[1,20]",
+                  "[2,10]",
+                  "[3,5]",
+                  "[4,9]",
+                  "[6,8]"
+                ],
+                "pointers": [
+                  {
+                    "index": 4,
+                    "label": "m4",
+                    "color": "emerald"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "active": [
+                    4
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "counts": "[1,2,2]",
+                  "Result": 1
+                },
+                "decisionBadge": "TIE -> ROOM 1 WINS",
+                "why": "[6,8] delays on room 1 (end 10 -> 10+2=12). counts=[1,2,2] -> Room 1!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(M log M + M log n)",
+      "space": "O(M + n)",
+      "bruteTime": "O(M log M + M * n)",
+      "bruteSpace": "O(n)"
+    },
+    "edgeCases": [
+      "Tie in `counts` -> MUST return the smallest room index (`-r` tie-breaker).",
+      "Multiple rooms finish BEFORE next `start` -> `while busy and busy[0][0] <= start` flushes ALL of them so smallest ID in `free` wins.",
+      "`n = 1` -> all meetings queue onto room `0` sequentially."
+    ],
+    "commonMistakes": [
+      "Using only ONE heap `(end, room)` without separating `free` (wrongly picks room 1 finishing at t=4 over room 0 finishing at t=5 when next meeting starts at t=10!).",
+      "Updating delayed end to `end` instead of `earliest + (end - start)` (forgets duration preservation!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Process Tasks Using Servers (LC #1882)",
+        "description": "Dual Min-Heaps for free servers `(weight, idx)` and busy servers `(free_time, weight, idx)`.",
+        "sharedPatternReasoning": "Identical Dual Min-Heap flush-before-assign pattern."
+      },
+      {
+        "scenarioTitle": "Meeting Rooms II (LC #253)",
+        "description": "Unbounded rooms without fixed room IDs or delays.",
+        "sharedPatternReasoning": "Single heap suffices when rooms are interchangeable and unbounded."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "MAD Square — Flush `busy[0][0] <= start` into `free` room-ID heap, then pick `free[0]` or delay on `busy[0]`.",
+      "hints": [
+        "Hint 1 (Scene): Goa resort events split across `free` and `busy` heaps.",
+        "Hint 2 (Flush): Move all `busy` rooms with `end <= start` to `free` first.",
+        "Hint 3 (Delay): New end = `earliest + (end - start)`."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which movie and crew inspire Meeting Rooms III?",
+          "expectedKeywords": [
+            "mad",
+            "square",
+            "manoj"
+          ],
+          "modelAnswer": "MAD Square — Manoj, Ashok, DD & Laddu."
+        },
+        {
+          "id": "q2",
+          "question": "Why does a single Min-Heap `(end, room)` fail without a separate `free` heap?",
+          "expectedKeywords": [
+            "id",
+            "multiple",
+            "finish"
+          ],
+          "modelAnswer": "If room 1 finishes at 4 and room 0 finishes at 5 while the next meeting starts at 10, both are free at 10 so room 0 must win, not room 1."
+        },
+        {
+          "id": "q3",
+          "question": "How is a delayed meeting's new end time calculated?",
+          "expectedKeywords": [
+            "earliest",
+            "end - start"
+          ],
+          "modelAnswer": "`earliest_end + (end - start)` (preserving original meeting duration)."
+        },
+        {
+          "id": "q4",
+          "question": "If rooms 0 and 1 tie for maximum meeting count, which room is returned?",
+          "expectedKeywords": [
+            "0",
+            "smallest"
+          ],
+          "modelAnswer": "Room 0 (smallest room number)."
+        },
+        {
+          "id": "q5",
+          "question": "What time complexity do Dual Min-Heaps achieve for M meetings and n rooms?",
+          "expectedKeywords": [
+            "m log m",
+            "m log n"
+          ],
+          "modelAnswer": "O(M log M + M log n) time and O(M + n) space."
+        },
+        {
+          "id": "q6",
+          "question": "Why must the flush step use a `while` loop instead of an `if`?",
+          "expectedKeywords": [
+            "all",
+            "free"
+          ],
+          "modelAnswer": "Because multiple busy rooms may have ended `<= start`, and all of them must enter `free` so the smallest ID rises to `free[0]`."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "minimum-interval-including-query",
+    "order": 227,
+    "leetcodeNumber": 1851,
+    "title": "Minimum Interval to Include Each Query",
+    "slug": "minimum-interval-including-query",
+    "category": "Intervals",
+    "difficulty": "Hard",
+    "originalUrl": "https://leetcode.com/problems/minimum-interval-to-include-each-query/",
+    "neetcodeUrl": "https://neetcode.io/problems/minimum-interval-including-query?list=neetcode250",
+    "summary": "Given `intervals[i] = [left_i, right_i]` and an integer array `queries`, for each query `q = queries[j]`, find the size (`right_i - left_i + 1`) of the smallest interval containing `q` (`left_i <= q <= right_i`), or `-1` if none exists.",
+    "inputOutput": {
+      "input": "intervals = [[1,4],[2,4],[3,6],[4,4]], queries = [2,3,4,5]",
+      "output": "[3, 3, 1, 4]"
+    },
+    "constraints": [
+      "1 <= len(intervals), len(queries) <= 10^5",
+      "1 <= left_i <= right_i <= 10^7",
+      "1 <= queries[j] <= 10^7"
+    ],
+    "movieReference": "Mathu Vadalara",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Babu Mohan",
+      "supporting": [
+        "Yesu Das",
+        "Abhi"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Babu Mohan Offline-Sorting Delivery Windows and Queries With Lazy Min-Heap Expiry",
+      "location": "Hyderabad Delivery Hub Dispatch Desk",
+      "sceneBackground": "Yesu Das drops unsorted delivery windows `[L, R]` and panicking customer check-in timestamps `queries` across Babu Mohan's desk.",
+      "opening": "For each query timestamp `q`, Babu must report the shortest active delivery window covering `q`, while preserving the original `queries` output order.",
+      "mission": "Return an array answering every query with the minimum enclosing interval length `R - L + 1` (or `-1`).",
+      "conflict": "Checking all `10^5` intervals per query takes `10^10` steps (`O(n * q)`), and answers cannot simply return in sorted query order!",
+      "stakes": "An interval pushed earlier into our heap because `L <= q1` may expire (`R < q2`) when a later query arrives!",
+      "complication": "Removing arbitrary expired intervals from the middle of a heap costs O(n)—so how do we keep expiry fast?",
+      "criticalDecision": "Process OFFLINE! Sort `intervals` by `L` and iterate `sorted(queries)` ascending with a Min-Heap storing `(length, R)`. For each `q`: (1) push ALL intervals with `L <= q` (`(R - L + 1, R)`); (2) LAZILY POP from top ONLY while `heap[0][1] < q` (expired!); (3) peek `heap[0][0]` (or `-1` if empty) into `ans[q]`, then map back `[ans[q] for q in queries]`!",
+      "twist": "Lazy deletion NEVER removes a buried expired interval until it actually surfaces to `heap[0]`—meaning every interval is pushed once and popped at most once in `O((n + q) log n)` total!",
+      "resolution": "Babu answers every timestamp in exact original order in `O(n log n + q log q)` time!",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario starring Mathu Vadalara's delivery crew: offline sorted sweep + `(length, R)` Min-Heap with lazy expiry models Minimum Interval to Include Each Query.",
+      "memoryTrigger": "Mathu Vadalara: Sort intervals & queries (`ans[q]`) -> push `(R-L+1, R)` while `L <= q` -> lazy-pop `heap[0][1] < q` -> peek `heap[0][0]`!",
+      "trigger": {
+        "characters": "Babu Mohan & Yesu Das",
+        "mission": "Find smallest enclosing interval length for each query",
+        "criticalDecision": "Offline sort + push (len, R) for L <= q + lazy pop while heap[0][1] < q",
+        "pattern": "Offline Sort + Min-Heap Lazy Expiry"
+      },
+      "mapping": [
+        {
+          "storyElement": "Reordering unsorted timestamps while caching answers by q",
+          "dsaConcept": "for q in sorted(queries): ans[q] = ...",
+          "justification": "Monotonic q lets intervals enter and expire once."
+        },
+        {
+          "storyElement": "Prioritizing shortest active window on top",
+          "dsaConcept": "heappush(min_heap, (r - l + 1, r))",
+          "justification": "Shortest covering length sits at heap[0], breaking ties by smaller R."
+        },
+        {
+          "storyElement": "Lazy disposal of outdated top windows",
+          "dsaConcept": "while min_heap and min_heap[0][1] < q: heappop(min_heap)",
+          "justification": "Buried expired windows stay harmless until reaching the top."
+        }
+      ],
+      "whereAnalogyWorks": "Classic textbook showcase of Offline Query Sorting + Lazy Deletion Min-Heap.",
+      "whereAnalogyStops": "Remember queries CAN repeat (`[2, 2, 4]`), so storing `ans[q]` in a dictionary cleanly serves duplicates without reprocessing!"
+    },
+    "criticalClue": "Sort BOTH `intervals` (by `L`) and `queries` (saving `ans[q]` to restore original order). Push `(R - L + 1, R)` into a Min-Heap for all `L <= q`, lazily pop `heap[0]` while `heap[0][1] < q`, and read `heap[0][0]`!",
+    "pattern": "Heap-Based Patterns",
+    "patternSlug": "heap-based-patterns",
+    "patternVariation": "Offline Sort + Min-Heap Lazy Expiry",
+    "patternReasoning": {
+      "whyItApplies": "Offline sorting creates monotonic query time `q`, enabling a sweep-line heap where shortest interval length is exposed at `heap[0]` and expired intervals pop lazily.",
+      "clues": [
+        "Independent static intervals + batch of offline queries.",
+        "Minimum length (`R - L + 1`) containing `q`.",
+        "n, q <= 10^5 forbids O(n * q)."
+      ],
+      "requiredConditions": [
+        "All queries known upfront (offline processing allowed)."
+      ],
+      "invariant": "Right after the two `while` loops for `q`, every interval in `intervals` with `L <= q <= R` is inside `min_heap`, and `min_heap[0]` (if non-empty) has `R >= q` and minimum `R - L + 1`!",
+      "alternativePatterns": [
+        "Sort Intervals by Length + Union-Find / Next-Query Skip"
+      ],
+      "whyAlternativesLessSuitable": "Offline sweep + Min-Heap is far cleaner to code and explain in interviews.",
+      "whenToAvoid": [
+        "If queries must be answered strictly online one-by-one interleaved with interval updates (requires Dynamic Segment Tree / Interval Tree)."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "priority-queue",
+        "name": "Priority Queue",
+        "whyNeeded": "Ranks active enclosing intervals by shortest length `(R - L + 1, R)`."
+      },
+      {
+        "slug": "heap",
+        "name": "Heap",
+        "whyNeeded": "Supports O(log n) insertion and lazy-top eviction."
+      },
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "Holds sorted intervals and maps `ans[q]` back to original query order."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "For every query `q`, loop over all `n` intervals checking `l <= q <= r` and keeping minimum `r - l + 1`.",
+      "dryRun": [
+        "For q in queries: scan all intervals -> O(n * q) comparisons."
+      ],
+      "complexity": "O(n * q) time, O(1) extra space.",
+      "limitations": "10^10 operations TLE on large inputs."
+    },
+    "optimizedApproach": {
+      "intuition": "Sort `intervals` by `L`. Sweep `q` in `sorted(queries)`: push `(r - l + 1, r)` while `intervals[i][0] <= q`; pop while `min_heap[0][1] < q`; set `ans[q] = min_heap[0][0]` (or `-1`). Reconstruct `[ans[q] for q in queries]`.",
+      "steps": [
+        "Sort `intervals` by left endpoint `iv[0]`.",
+        "Initialize `min_heap = []`, `ans = {}`, `i = 0`, `n = len(intervals)`.",
+        "For `q` in `sorted(queries)`:",
+        "While `i < n and intervals[i][0] <= q`: push `(r - l + 1, r)` to `min_heap`, `i += 1`.",
+        "While `min_heap and min_heap[0][1] < q`: pop `min_heap`.",
+        "Set `ans[q] = min_heap[0][0] if min_heap else -1`. Return `[ans[q] for q in queries]`."
+      ],
+      "whyItWorks": "Monotonic queries ensure each interval is pushed once and popped at most once; buried expired entries never affect `heap[0]` unless they surface and get evicted immediately."
+    },
+    "bruteForcePseudocode": "PROCEDURE MinIntervalBrute(intervals, queries):\n  SET res <- []\n  FOR EACH q IN queries DO\n    SET best <- INFINITY\n    FOR EACH [l, r] IN intervals DO\n      IF l <= q AND q <= r THEN best <- MIN(best, r - l + 1) END IF\n    END FOR\n    APPEND (-1 IF best == INFINITY ELSE best) TO res\n  END FOR\n  RETURN res\nEND PROCEDURE",
+    "optimizedPseudocode": "PROCEDURE MinInterval(intervals, queries):\n  SORT intervals BY left ASCENDING\n  CREATE minHeap <- empty, ans <- empty map, i <- 0\n  FOR EACH q IN SORTED_COPY(queries) DO\n    WHILE i < length(intervals) AND intervals[i][0] <= q DO\n      SET [l, r] <- intervals[i]\n      PUSH (r - l + 1, r) INTO minHeap\n      i <- i + 1\n    END WHILE\n    WHILE minHeap NOT EMPTY AND minHeap[0].right < q DO\n      POP_MIN(minHeap)\n    END WHILE\n    ans[q] <- minHeap[0].size IF minHeap NOT EMPTY ELSE -1\n  END FOR\n  RETURN [ans[q] FOR EACH q IN queries]\nEND PROCEDURE",
+    "bruteForcePython": "class Solution:\n    def minInterval(self, intervals: list[list[int]], queries: list[int]) -> list[int]:\n        res = []\n        for q in queries:\n            best = float('inf')\n            for l, r in intervals:\n                if l <= q <= r:\n                    best = min(best, r - l + 1)\n            res.append(-1 if best == float('inf') else best)\n        return res",
+    "optimizedPython": "import heapq\n\nclass Solution:\n    def minInterval(self, intervals: list[list[int]], queries: list[int]) -> list[int]:\n        intervals.sort(key=lambda iv: iv[0])\n        min_heap = []\n        ans = {}\n        i, n = 0, len(intervals)\n        for q in sorted(queries):\n            while i < n and intervals[i][0] <= q:\n                l, r = intervals[i]\n                heapq.heappush(min_heap, (r - l + 1, r))\n                i += 1\n            while min_heap and min_heap[0][1] < q:\n                heapq.heappop(min_heap)\n            ans[q] = min_heap[0][0] if min_heap else -1\n        return [ans[q] for q in queries]",
+    "starterPython": "class Solution:\n    def minInterval(self, intervals: list[list[int]], queries: list[int]) -> list[int]:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "5-9",
+        "code": "intervals.sort(...); for q in sorted(queries):",
+        "explanation": "Sort intervals by left bound and process queries monotonically offline."
+      },
+      {
+        "lines": "10-13",
+        "code": "while i < n and intervals[i][0] <= q: ... heappush(min_heap, (r - l + 1, r))",
+        "explanation": "Push every interval starting at or before q keyed by interval length."
+      },
+      {
+        "lines": "14-16",
+        "code": "while min_heap and min_heap[0][1] < q: heappop(min_heap); ans[q] = ...",
+        "explanation": "Pop expired intervals from top and record shortest valid size (or -1)."
+      },
+      {
+        "lines": "17",
+        "code": "return [ans[q] for q in queries]",
+        "explanation": "Restore original unsorted query ordering."
+      }
+    ],
+    "optimizedDryRun": [
+      "intervals = [[1,4],[2,4],[3,6],[4,4]], queries = [2,3,4,5]",
+      "q=2: push [1,4](len 4), [2,4](len 3). Top=(3, 4) -> ans[2]=3",
+      "q=3: push [3,6](len 4). Top=(3, 4) still covers 3 -> ans[3]=3",
+      "q=4: push [4,4](len 1). Top=(1, 4) -> ans[4]=1!",
+      "q=5: pop expired (1,4), (3,4), (4,4) with R=4<5 -> Top=(4, 6) -> ans[5]=4! Result: [3,3,1,4]."
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "Queries [2, 3, 4, 5]",
+      "presets": [
+        {
+          "name": "Queries [2,3,4,5] -> [3,3,1,4]",
+          "input": {
+            "nums": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "pointers": [
+                  {
+                    "index": 0,
+                    "label": "q=2",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0
+                  ],
+                  "active": [
+                    0
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "heapTop": "(3, R=4)",
+                  "ans[2]": 3
+                },
+                "decisionBadge": "q=2 -> LEN 3",
+                "why": "Intervals [1,4](4) & [2,4](3) enter heap. Shortest valid = 3."
+              },
+              {
+                "type": "array",
+                "array": [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "pointers": [
+                  {
+                    "index": 1,
+                    "label": "q=3",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1
+                  ],
+                  "active": [
+                    1
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "heapTop": "(3, R=4)",
+                  "ans[3]": 3
+                },
+                "decisionBadge": "q=3 -> LEN 3",
+                "why": "[3,6](4) enters heap. [2,4](3) still covers 3 -> ans[3] = 3."
+              },
+              {
+                "type": "array",
+                "array": [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "pointers": [
+                  {
+                    "index": 2,
+                    "label": "q=4",
+                    "color": "teal"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "active": [
+                    2
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "heapTop": "(1, R=4)",
+                  "ans[4]": 1
+                },
+                "decisionBadge": "q=4 -> POINT [4,4] (1)",
+                "why": "Point interval [4,4] (len 1) enters and jumps straight to top -> ans[4] = 1!"
+              },
+              {
+                "type": "array",
+                "array": [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "pointers": [
+                  {
+                    "index": 3,
+                    "label": "q=5",
+                    "color": "emerald"
+                  }
+                ],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  "active": [
+                    3
+                  ],
+                  "skipped": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "heapTop": "(4, R=6)",
+                  "ans[5]": 4,
+                  "Result": "[3,3,1,4]"
+                },
+                "decisionBadge": "EVICT R<5 -> LEN 4",
+                "why": "All R=4 intervals (< 5) lazily pop off heap top! [3,6](4) survives -> [3,3,1,4]!"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Miss Query [10] -> [-1]",
+          "input": {
+            "nums": [
+              10
+            ],
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  10
+                ],
+                "pointers": [
+                  {
+                    "index": 0,
+                    "label": "q=10",
+                    "color": "rose"
+                  }
+                ],
+                "highlights": {
+                  "settled": [],
+                  "active": [],
+                  "skipped": [],
+                  "conflict": [
+                    0
+                  ]
+                },
+                "metrics": {
+                  "heap": "[]",
+                  "Result": "[-1]"
+                },
+                "decisionBadge": "EMPTY HEAP -> -1",
+                "why": "All prior intervals had R < 10 and popped; heap empty -> -1."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(n log n + q log q)",
+      "space": "O(n + q)",
+      "bruteTime": "O(n * q)",
+      "bruteSpace": "O(1)"
+    },
+    "edgeCases": [
+      "Query misses all intervals -> heap empties out -> `-1`.",
+      "Duplicate query values in `queries` (`[3, 3, 5]`) -> `ans[q]` handles repeated queries smoothly.",
+      "Unsorted `queries` (`[5, 2, 4, 3]`) -> returned in original order via `[ans[q] for q in queries]`."
+    ],
+    "commonMistakes": [
+      "Sorting `queries` in-place and returning answers in sorted order instead of mapping back to original query indices.",
+      "Using `heap[0][1] <= q` instead of `< q` when popping expired intervals (misses point intervals `[q, q]`!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "The Skyline Problem (LC #218)",
+        "description": "Sweep critical x-coordinates with a lazy-deletion Max-Heap of active building heights.",
+        "sharedPatternReasoning": "Offline coordinate sweep + lazy-deletion heap of `(metric, end_x)`."
+      },
+      {
+        "scenarioTitle": "Maximum Number of Events That Can Be Attended (LC #1353)",
+        "description": "Push newly started events into Min-Heap of end days and evict expired `end < day`.",
+        "sharedPatternReasoning": "Same monotonic push + lazy expiry heap pattern."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Mathu Vadalara — Offline-sort intervals and queries, push `(R-L+1, R)` for `L <= q`, and lazily pop `R < q`.",
+      "hints": [
+        "Hint 1 (Scene): Babu answers unsorted queries offline and maps back via `ans[q]`.",
+        "Hint 2 (Heap): Key heap entries by `(R - L + 1, R)`.",
+        "Hint 3 (Expiry): Pop `min_heap` while `min_heap[0][1] < q`."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which movie and duo anchor Minimum Interval to Include Each Query?",
+          "expectedKeywords": [
+            "mathu",
+            "vadalara",
+            "babu"
+          ],
+          "modelAnswer": "Mathu Vadalara — Babu Mohan, Yesu Das & Abhi."
+        },
+        {
+          "id": "q2",
+          "question": "Why is sorting `queries` called an 'offline' optimization?",
+          "expectedKeywords": [
+            "order",
+            "map",
+            "together"
+          ],
+          "modelAnswer": "We reorder queries globally to sweep once, then reconstruct the original order afterward via `ans[q]`."
+        },
+        {
+          "id": "q3",
+          "question": "What tuple is pushed into the Min-Heap for each interval `[l, r]`?",
+          "expectedKeywords": [
+            "r - l + 1",
+            "r"
+          ],
+          "modelAnswer": "`(r - l + 1, r)` — interval size first, right endpoint second for expiry checks."
+        },
+        {
+          "id": "q4",
+          "question": "Why is lazy deletion (`while heap[0][1] < q`) safe even if expired intervals sit deeper in the heap?",
+          "expectedKeywords": [
+            "top",
+            "min",
+            "affect"
+          ],
+          "modelAnswer": "An interval deeper in the heap is larger than `heap[0]`; it can never become the answer unless it rises to `heap[0]`, where it immediately pops."
+        },
+        {
+          "id": "q5",
+          "question": "What time and space complexity does this achieve?",
+          "expectedKeywords": [
+            "n log n",
+            "q log q"
+          ],
+          "modelAnswer": "O(n log n + q log q) time and O(n + q) space."
+        },
+        {
+          "id": "q6",
+          "question": "Why must we check `min_heap[0][1] < q` rather than `<= q`?",
+          "expectedKeywords": [
+            "point",
+            "inclusive",
+            "[q, q]"
+          ],
+          "modelAnswer": "Intervals include endpoints (`L <= q <= R`), so an interval ending at `R == q` is still valid for query `q`."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  }
+]

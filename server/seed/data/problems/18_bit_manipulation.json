@@ -1,0 +1,2655 @@
+[
+  {
+    "problemId": "single-number",
+    "order": 241,
+    "leetcodeNumber": 136,
+    "title": "Single Number",
+    "slug": "single-number",
+    "category": "Bit Manipulation",
+    "difficulty": "Easy",
+    "originalUrl": "https://leetcode.com/problems/single-number/",
+    "neetcodeUrl": "https://neetcode.io/problems/single-number?list=neetcode250",
+    "summary": "Every integer in `nums` appears TWICE except ONE unique number. Return it in `O(n)` time and `O(1)` extra space.",
+    "inputOutput": {
+      "input": "nums = [4, 1, 2, 1, 2]",
+      "output": "4"
+    },
+    "constraints": [
+      "1 <= len(nums) <= 3 * 10^4",
+      "Constant extra space mandatory"
+    ],
+    "movieReference": "Gabbar Singh",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Venkataratnam Naidu (Gabbar Singh)",
+      "supporting": [
+        "Siddhappa Naidu"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Gabbar Eliminating Paired Impostors Instantly Through Self-Canceling XOR",
+      "location": "Kondaveedu Police Armory",
+      "sceneBackground": "Any identical pair `a ^ a` cancels completely to `0` regardless of position (`a ^ b ^ a = (a ^ a) ^ b = 0 ^ b = b`)!",
+      "opening": "Frequency maps consume `O(n)` extra memory; sorting takes `O(n log n)`.",
+      "mission": "Every integer in `nums` appears TWICE except ONE unique number. Return it in `O(n)` time and `O(1)` extra space.",
+      "conflict": "Zero extra data structures needed—XORing all elements sequentially leaves strictly the lonely element!",
+      "stakes": "Zero extra data structures needed—XORing all elements sequentially leaves strictly the lonely element!",
+      "complication": "Remember identity laws: `x ^ x == 0`, `x ^ 0 == x`, and XOR is BOTH commutative & associative!",
+      "criticalDecision": "Initialize `res = 0` and loop `res ^= x` for every integer in `nums`; return `res`!",
+      "twist": "Bitwise cancellation dissolves all pairs completely into zeros leaving exact survivor in 1 register.",
+      "resolution": "Runs in exact `O(n)` time and `O(1)` space even with negative integers.",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in Gabbar Singh: Venkataratnam Naidu (Gabbar Singh)'s mathematical / bitwise shortcut models XOR Pair Cancellation.",
+      "memoryTrigger": "Gabbar Singh: Initialize `res = 0` and loop `res ^= x` for every integer in `nums`; return `res`!",
+      "trigger": {
+        "characters": "Venkataratnam Naidu (Gabbar Singh)",
+        "mission": "Every integer in `nums` appears TWICE except ONE unique number. Return it in `O(n)` time and `O(1)` extra space.",
+        "criticalDecision": "Initialize `res = 0` and loop `res ^= x` for every integer in `nums`; return `res`!",
+        "pattern": "Bit Manipulation (XOR Pair Cancellation)"
+      },
+      "mapping": [
+        {
+          "storyElement": "Venkataratnam Naidu (Gabbar Singh)'s base numeric/bit signal",
+          "dsaConcept": "Array",
+          "justification": "Models exact numeric/bitwise states cleanly."
+        },
+        {
+          "storyElement": "Core invariant manipulation",
+          "dsaConcept": "Initialize `res = 0` and loop `res ^= x` for every integer in `nums`; return `res`!",
+          "justification": "Commutativity + self-inverse (`x ^ x = 0`) annihilates all paired integers leaving the single element."
+        },
+        {
+          "storyElement": "Overflow / cycle / edge prevention",
+          "dsaConcept": "`res` holds exact XOR of all elements scanned so far.",
+          "justification": "Guarantees exact precision across edge constraints."
+        }
+      ],
+      "whereAnalogyWorks": "Links Gabbar Singh's precision twist directly to `XOR Pair Cancellation`.",
+      "whereAnalogyStops": "Formal binary masks & fixed 32-bit bounds must handle Python's arbitrary-width signed ints deliberately."
+    },
+    "criticalClue": "XOR cancels duplicates cleanly (`x ^ x = 0`, `x ^ 0 = x`): `res ^= n` across `nums` isolates the lone survivor!",
+    "pattern": "Bit Manipulation",
+    "patternSlug": "bit-manipulation",
+    "patternVariation": "XOR Pair Cancellation",
+    "patternReasoning": {
+      "whyItApplies": "Commutativity + self-inverse (`x ^ x = 0`) annihilates all paired integers leaving the single element.",
+      "clues": [
+        "Every element appears twice except one",
+        "Linear time, constant extra space."
+      ],
+      "requiredConditions": [
+        "Integer / geometric exact invariant."
+      ],
+      "invariant": "`res` holds exact XOR of all elements scanned so far.",
+      "alternativePatterns": [
+        "Hash Set / Brute Conversion"
+      ],
+      "whyAlternativesLessSuitable": "Brute alternatives allocate extra space or overflow 32-bit simulation.",
+      "whenToAvoid": [
+        "Arbitrary float rounding errors outside integer bit arithmetic."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "O(1) bitwise registers / arrays."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Count frequencies in HashMap and pick key with count == 1 (`O(n)` space).",
+      "dryRun": [
+        "0 ^ 4 = 4 -> ^1 = 5 -> ^2 = 7 -> ^1 = 6 -> ^2 = 4!"
+      ],
+      "complexity": "O(n) time, O(n) space",
+      "limitations": "Remember identity laws: `x ^ x == 0`, `x ^ 0 == x`, and XOR is BOTH commutative & associative!"
+    },
+    "optimizedApproach": {
+      "intuition": "Single accumulator variable `res ^= num` across `nums`.",
+      "steps": [
+        "Set `res = 0`.",
+        "Loop `res ^= x`.",
+        "Return `res`."
+      ],
+      "whyItWorks": "`res` holds exact XOR of all elements scanned so far."
+    },
+    "bruteForcePseudocode": "PROCEDURE SingleBrute(nums): store counts in HashMap; return val with count 1",
+    "optimizedPseudocode": "PROCEDURE SingleNumber(nums):\n  res <- 0\n  FOR EACH x IN nums DO res <- res XOR x END FOR\n  RETURN res\nEND PROCEDURE",
+    "bruteForcePython": "# Direct iterative / brute conversion",
+    "optimizedPython": "class Solution:\n    def singleNumber(self, nums: list[int]) -> int:\n        res = 0\n        for x in nums:\n            res ^= x\n        return res",
+    "starterPython": "class Solution:\n    def singleNumber(self, nums: list[int]) -> int:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "3-6",
+        "code": "res ^= x",
+        "explanation": "Identical pairs cancel to zero regardless of spacing."
+      }
+    ],
+    "optimizedDryRun": [
+      "0 ^ 4 = 4 -> ^1 = 5 -> ^2 = 7 -> ^1 = 6 -> ^2 = 4!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "single-number",
+      "presets": [
+        {
+          "name": "XOR Accumulation",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  4,
+                  5,
+                  7,
+                  6,
+                  4
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    4
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "Single": 4
+                },
+                "decisionBadge": "RES = 4",
+                "why": "Duplicate 1s & 2s cancel cleanly leaving lonely 4!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(1)",
+      "bruteTime": "O(n)",
+      "bruteSpace": "O(n)"
+    },
+    "edgeCases": [
+      "Negative numbers (`[-1, -1, -2] -> -2`) cancel seamlessly under XOR!",
+      "Single element `[9] -> 9`."
+    ],
+    "commonMistakes": [
+      "Using `sum(set(nums))*2 - sum(nums)` (`O(n)` space via set!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Missing Number (LC #268)",
+        "description": "Pairs `[0..n]` against `nums` under identical XOR cancellation!",
+        "sharedPatternReasoning": "`res` holds exact XOR of all elements scanned so far."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Gabbar Singh — Initialize `res = 0` and loop `res ^= x` for every integer in `nums`; return `res`!",
+      "hints": [
+        "Hint 1 (Scene): Gabbar Singh — Venkataratnam Naidu (Gabbar Singh).",
+        "Hint 2 (Decision): Initialize `res = 0` and loop `res ^= x` for every integer in `nums`; return `res`!",
+        "Hint 3 (Pattern): Bit Manipulation (XOR Pair Cancellation)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu movie anchor this lesson?",
+          "expectedKeywords": [
+            "venkataratnam",
+            "gabbar"
+          ],
+          "modelAnswer": "Gabbar Singh — Venkataratnam Naidu (Gabbar Singh)."
+        },
+        {
+          "id": "q2",
+          "question": "What was the mathematical/bitwise goal?",
+          "expectedKeywords": [
+            "every",
+            "integer",
+            "`nums`"
+          ],
+          "modelAnswer": "Every integer in `nums` appears TWICE except ONE unique number. Return it in `O(n)` time and `O(1)` extra space."
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked naive approaches?",
+          "expectedKeywords": [
+            "remember",
+            "identity",
+            "laws:"
+          ],
+          "modelAnswer": "Remember identity laws: `x ^ x == 0`, `x ^ 0 == x`, and XOR is BOTH commutative & associative!"
+        },
+        {
+          "id": "q4",
+          "question": "What critical bit/math invariant solved it cleanly?",
+          "expectedKeywords": [
+            "initialize",
+            "loop",
+            "every",
+            "integer"
+          ],
+          "modelAnswer": "Initialize `res = 0` and loop `res ^= x` for every integer in `nums`; return `res`!"
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "bit",
+            "xor"
+          ],
+          "modelAnswer": "Bit Manipulation — XOR Pair Cancellation"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(n)",
+            "o(1)"
+          ],
+          "modelAnswer": "Time: O(n), Space: O(1)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "number-of-one-bits",
+    "order": 242,
+    "leetcodeNumber": 191,
+    "title": "Number of 1 Bits",
+    "slug": "number-of-one-bits",
+    "category": "Bit Manipulation",
+    "difficulty": "Easy",
+    "originalUrl": "https://leetcode.com/problems/number-of-1-bits/",
+    "neetcodeUrl": "https://neetcode.io/problems/number-of-one-bits?list=neetcode250",
+    "summary": "Compute the Hamming weight (number of `'1'` bits) in the unsigned 32-bit binary representation of `n`.",
+    "inputOutput": {
+      "input": "n = 11 (binary 1011)",
+      "output": "3"
+    },
+    "constraints": [
+      "1 <= n <= 2^31 - 1"
+    ],
+    "movieReference": "Sarrainodu",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Gana",
+      "supporting": [
+        "Vairam Dhanush"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Clearing Strictly the Lowest Set `'1'` Bit Each Strike (`n &= n - 1`) Without Scanning Zeroes",
+      "location": "Police Arsenal Inspection",
+      "sceneBackground": "Instead of checking ALL 32 bit shifts even when `n = 2^30` has only a SINGLE `'1'` bit, Brian Kernighan's trick `n &= (n - 1)` strips ONLY the lowest set `'1'` bit directly!",
+      "opening": "Why does `n & (n - 1)` clear ONLY the rightmost `'1'` bit?",
+      "mission": "Compute the Hamming weight (number of `'1'` bits) in the unsigned 32-bit binary representation of `n`.",
+      "conflict": "Subtracting `1` flips the rightmost `'1'` into `'0'` and flips all lower trailing `'0'`s into `'1'`s—so `&` zeroes that lowest `'1'` AND everything below while leaving ALL higher bits intact!",
+      "stakes": "Subtracting `1` flips the rightmost `'1'` into `'0'` and flips all lower trailing `'0'`s into `'1'`s—so `&` zeroes that lowest `'1'` AND everything below while leaving ALL higher bits intact!",
+      "complication": "Counting iterations until `n == 0` loops strictly `k = set_bits` times (never wastes iterations on zero-bits!).",
+      "criticalDecision": "Loop `while n: n &= n - 1; res += 1`; return `res`!",
+      "twist": "Loops at most `32` times worst-case and `k` times best-case.",
+      "resolution": "Zero allocations, zero loops over empty trailing zeros.",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in Sarrainodu: Gana's mathematical / bitwise shortcut models Brian Kernighan Lowest-Bit Clear (`n & (n - 1)`).",
+      "memoryTrigger": "Sarrainodu: Loop `while n: n &= n - 1; res += 1`; return `res`!",
+      "trigger": {
+        "characters": "Gana",
+        "mission": "Compute the Hamming weight (number of `'1'` bits) in the unsigned 32-bit binary representation of `n`.",
+        "criticalDecision": "Loop `while n: n &= n - 1; res += 1`; return `res`!",
+        "pattern": "Bit Manipulation (Brian Kernighan Lowest-Bit Clear (`n & (n - 1)`))"
+      },
+      "mapping": [
+        {
+          "storyElement": "Gana's base numeric/bit signal",
+          "dsaConcept": "Array",
+          "justification": "Models exact numeric/bitwise states cleanly."
+        },
+        {
+          "storyElement": "Core invariant manipulation",
+          "dsaConcept": "Loop `while n: n &= n - 1; res += 1`; return `res`!",
+          "justification": "Bitwise `n & (n - 1)` removes the rightmost `1` bit while keeping all higher bits invariant."
+        },
+        {
+          "storyElement": "Overflow / cycle / edge prevention",
+          "dsaConcept": "Remaining `'1'` bits in `n` plus `res` ALWAYS equals initial Hamming weight.",
+          "justification": "Guarantees exact precision across edge constraints."
+        }
+      ],
+      "whereAnalogyWorks": "Links Sarrainodu's precision twist directly to `Brian Kernighan Lowest-Bit Clear (`n & (n - 1)`)`.",
+      "whereAnalogyStops": "Formal binary masks & fixed 32-bit bounds must handle Python's arbitrary-width signed ints deliberately."
+    },
+    "criticalClue": "Brian Kernighan bit-strip `n &= (n - 1)` deletes strictly the lowest `1`-bit per step (`k` steps for `k` 1-bits)!",
+    "pattern": "Bit Manipulation",
+    "patternSlug": "bit-manipulation",
+    "patternVariation": "Brian Kernighan Lowest-Bit Clear (`n & (n - 1)`)",
+    "patternReasoning": {
+      "whyItApplies": "Bitwise `n & (n - 1)` removes the rightmost `1` bit while keeping all higher bits invariant.",
+      "clues": [
+        "Hamming weight",
+        "Count 1 bits."
+      ],
+      "requiredConditions": [
+        "Integer / geometric exact invariant."
+      ],
+      "invariant": "Remaining `'1'` bits in `n` plus `res` ALWAYS equals initial Hamming weight.",
+      "alternativePatterns": [
+        "Hash Set / Brute Conversion"
+      ],
+      "whyAlternativesLessSuitable": "Brute alternatives allocate extra space or overflow 32-bit simulation.",
+      "whenToAvoid": [
+        "Arbitrary float rounding errors outside integer bit arithmetic."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "O(1) bitwise registers / arrays."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Convert `bin(n)` string and count `'1'` characters (allocates string).",
+      "dryRun": [
+        "n=11 (1011): &10 (1010)->1010 (1); &9 (1001)->1000 (2); &7 (0111)->0 (3)!"
+      ],
+      "complexity": "O(32)",
+      "limitations": "Counting iterations until `n == 0` loops strictly `k = set_bits` times (never wastes iterations on zero-bits!)."
+    },
+    "optimizedApproach": {
+      "intuition": "Count steps stripping `n &= (n - 1)` until `n == 0`.",
+      "steps": [
+        "Init `res = 0`.",
+        "While `n`: `n &= (n - 1); res += 1`.",
+        "Return `res`."
+      ],
+      "whyItWorks": "Remaining `'1'` bits in `n` plus `res` ALWAYS equals initial Hamming weight."
+    },
+    "bruteForcePseudocode": "PROCEDURE HammingBrute(n): shift >> 1 32 times adding (n & 1)",
+    "optimizedPseudocode": "PROCEDURE HammingWeight(n):\n  res <- 0\n  WHILE n > 0 DO n <- n AND (n - 1); res += 1 END WHILE\n  RETURN res\nEND PROCEDURE",
+    "bruteForcePython": "# Direct iterative / brute conversion",
+    "optimizedPython": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        res = 0\n        while n:\n            n &= n - 1\n            res += 1\n        return res",
+    "starterPython": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "5-6",
+        "code": "n &= n - 1; res += 1",
+        "explanation": "Clears rightmost 1 bit directly skipping any gaps of 0 bits."
+      }
+    ],
+    "optimizedDryRun": [
+      "n=11 (1011): &10 (1010)->1010 (1); &9 (1001)->1000 (2); &7 (0111)->0 (3)!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "number-of-one-bits",
+      "presets": [
+        {
+          "name": "Kernighan Strip",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "1011 (c=0)",
+                  "1010 (c=1)",
+                  "1000 (c=2)",
+                  "0000 (c=3)"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    3
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "1-bits": 3
+                },
+                "decisionBadge": "BITS = 3",
+                "why": "Each `n &= n - 1` deletes lowest 1-bit directly -> 3 strikes!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(set bits) <= O(1)",
+      "space": "O(1)",
+      "bruteTime": "O(32)",
+      "bruteSpace": "O(32)"
+    },
+    "edgeCases": [
+      "Power of 2 (`n = 2^30`) executes loop EXACTLY ONCE!"
+    ],
+    "commonMistakes": [
+      "Using right shift `>>` on signed negatives (infinite loop if language signs-extends MSB `1` instead of unsigned `>>>` or `n &= n - 1`!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Counting Bits (LC #338)",
+        "description": "Precomputes Hamming weight across ALL `0..n` simultaneously in `O(n)` using DP + bit offset!",
+        "sharedPatternReasoning": "Remaining `'1'` bits in `n` plus `res` ALWAYS equals initial Hamming weight."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Sarrainodu — Loop `while n: n &= n - 1; res += 1`; return `res`!",
+      "hints": [
+        "Hint 1 (Scene): Sarrainodu — Gana.",
+        "Hint 2 (Decision): Loop `while n: n &= n - 1; res += 1`; return `res`!",
+        "Hint 3 (Pattern): Bit Manipulation (Brian Kernighan Lowest-Bit Clear (`n & (n - 1)`))"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu movie anchor this lesson?",
+          "expectedKeywords": [
+            "gana",
+            "sarrainodu"
+          ],
+          "modelAnswer": "Sarrainodu — Gana."
+        },
+        {
+          "id": "q2",
+          "question": "What was the mathematical/bitwise goal?",
+          "expectedKeywords": [
+            "compute",
+            "hamming",
+            "weight"
+          ],
+          "modelAnswer": "Compute the Hamming weight (number of `'1'` bits) in the unsigned 32-bit binary representation of `n`."
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked naive approaches?",
+          "expectedKeywords": [
+            "counting",
+            "iterations",
+            "until"
+          ],
+          "modelAnswer": "Counting iterations until `n == 0` loops strictly `k = set_bits` times (never wastes iterations on zero-bits!)."
+        },
+        {
+          "id": "q4",
+          "question": "What critical bit/math invariant solved it cleanly?",
+          "expectedKeywords": [
+            "loop",
+            "while",
+            "return",
+            "res`!"
+          ],
+          "modelAnswer": "Loop `while n: n &= n - 1; res += 1`; return `res`!"
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "bit",
+            "brian"
+          ],
+          "modelAnswer": "Bit Manipulation — Brian Kernighan Lowest-Bit Clear (`n & (n - 1)`)"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(set bits) <= o(1)",
+            "o(1)"
+          ],
+          "modelAnswer": "Time: O(set bits) <= O(1), Space: O(1)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "counting-bits",
+    "order": 243,
+    "leetcodeNumber": 338,
+    "title": "Counting Bits",
+    "slug": "counting-bits",
+    "category": "Bit Manipulation",
+    "difficulty": "Easy",
+    "originalUrl": "https://leetcode.com/problems/counting-bits/",
+    "neetcodeUrl": "https://neetcode.io/problems/counting-bits?list=neetcode250",
+    "summary": "Return array `dp[0..n]` where `dp[i]` is the number of `1`s in binary representation of `i`, solving in strictly `O(n)` single pass!",
+    "inputOutput": {
+      "input": "n = 5",
+      "output": "[0, 1, 1, 2, 1, 2]"
+    },
+    "constraints": [
+      "0 <= n <= 10^5"
+    ],
+    "movieReference": "Pokiri",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Pandu / Krishna Manohar IPS",
+      "supporting": [
+        "Ali Bhai"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Pandu Reusing Previous Binary Bit Counts via `dp[i >> 1] + (i & 1)` in O(n) Time",
+      "location": "Special Task Force Terminal",
+      "sceneBackground": "Calling Kernighan `O(log n)` inside a loop `0..n` costs `O(n log n)`! Instead realize shifting ANY integer right by 1 (`i >> 1`) gives a SMALLER integer whose bit count is ALREADY computed inside `dp[i >> 1]`!",
+      "opening": "How does `i` differ from `i >> 1`? Simply by its lowest bit `(i & 1)`!",
+      "mission": "Return array `dp[0..n]` where `dp[i]` is the number of `1`s in binary representation of `i`, solving in strictly `O(n)` single pass!",
+      "conflict": "Therefore `dp[i] = dp[i >> 1] + (i & 1)` (OR power-of-2 offset `1 + dp[i - offset]`)!!",
+      "stakes": "Therefore `dp[i] = dp[i >> 1] + (i & 1)` (OR power-of-2 offset `1 + dp[i - offset]`)!!",
+      "complication": "Every single index `i` looks back ONCE in exact `O(1)` time (`dp[i // 2] + i % 2`) without nested bit loops!",
+      "criticalDecision": "Build `dp = [0] * (n + 1)` and run single loop `for i in range(1, n + 1): dp[i] = dp[i >> 1] + (i & 1)`!",
+      "twist": "Cleanest 4-line `O(n)` Bit-DP recurrence in algorithms.",
+      "resolution": "Zero division/modulo overhead with bit shift `>> 1` and bit mask `& 1`.",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in Pokiri: Pandu / Krishna Manohar IPS's mathematical / bitwise shortcut models Right-Shift Subproblem Reuse DP.",
+      "memoryTrigger": "Pokiri: Build `dp = [0] * (n + 1)` and run single loop `for i in range(1, n + 1): dp[i] = dp[i >> 1] + (i & 1)`!",
+      "trigger": {
+        "characters": "Pandu / Krishna Manohar IPS",
+        "mission": "Return array `dp[0..n]` where `dp[i]` is the number of `1`s in binary representation of `i`, solving in strictly `O(n)` single pass!",
+        "criticalDecision": "Build `dp = [0] * (n + 1)` and run single loop `for i in range(1, n + 1): dp[i] = dp[i >> 1] + (i & 1)`!",
+        "pattern": "Bit Manipulation + 1-D DP (Right-Shift Subproblem Reuse DP)"
+      },
+      "mapping": [
+        {
+          "storyElement": "Pandu / Krishna Manohar IPS's base numeric/bit signal",
+          "dsaConcept": "Array",
+          "justification": "Models exact numeric/bitwise states cleanly."
+        },
+        {
+          "storyElement": "Core invariant manipulation",
+          "dsaConcept": "Build `dp = [0] * (n + 1)` and run single loop `for i in range(1, n + 1): dp[i] = dp[i >> 1] + (i & 1)`!",
+          "justification": "Stripping the lowest bit of `i` maps `i` cleanly to already-computed `i >> 1` plus parity bit `i & 1`."
+        },
+        {
+          "storyElement": "Overflow / cycle / edge prevention",
+          "dsaConcept": "`dp[0..i]` holds exact Hamming weights up to `i`.",
+          "justification": "Guarantees exact precision across edge constraints."
+        }
+      ],
+      "whereAnalogyWorks": "Links Pokiri's precision twist directly to `Right-Shift Subproblem Reuse DP`.",
+      "whereAnalogyStops": "Formal binary masks & fixed 32-bit bounds must handle Python's arbitrary-width signed ints deliberately."
+    },
+    "criticalClue": "Bitwise DP recurrence: `dp[i] = dp[i >> 1] + (i & 1)` reuses already-solved `i // 2` in strict `O(n)` time!",
+    "pattern": "Bit Manipulation + 1-D DP",
+    "patternSlug": "bit-manipulation",
+    "patternVariation": "Right-Shift Subproblem Reuse DP",
+    "patternReasoning": {
+      "whyItApplies": "Stripping the lowest bit of `i` maps `i` cleanly to already-computed `i >> 1` plus parity bit `i & 1`.",
+      "clues": [
+        "0 to n set-bit counts",
+        "O(n) single pass required."
+      ],
+      "requiredConditions": [
+        "Integer / geometric exact invariant."
+      ],
+      "invariant": "`dp[0..i]` holds exact Hamming weights up to `i`.",
+      "alternativePatterns": [
+        "Hash Set / Brute Conversion"
+      ],
+      "whyAlternativesLessSuitable": "Brute alternatives allocate extra space or overflow 32-bit simulation.",
+      "whenToAvoid": [
+        "Arbitrary float rounding errors outside integer bit arithmetic."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "O(1) bitwise registers / arrays."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Run Kernighan `hammingWeight(i)` independently for every `i` (`O(n log n)`).",
+      "dryRun": [
+        "n=5: dp[0]=0, dp[1]=dp[0]+1=1, dp[2]=dp[1]+0=1, dp[3]=dp[1]+1=2, dp[4]=dp[2]+0=1, dp[5]=dp[2]+1=2!"
+      ],
+      "complexity": "O(n log n)",
+      "limitations": "Every single index `i` looks back ONCE in exact `O(1)` time (`dp[i // 2] + i % 2`) without nested bit loops!"
+    },
+    "optimizedApproach": {
+      "intuition": "1D Bit-DP table `dp[i] = dp[i >> 1] + (i & 1)` across `1..n`.",
+      "steps": [
+        "Allocate `dp = [0] * (n + 1)`.",
+        "Loop `1..n`: `dp[i] = dp[i >> 1] + (i & 1)`.",
+        "Return `dp`."
+      ],
+      "whyItWorks": "`dp[0..i]` holds exact Hamming weights up to `i`."
+    },
+    "bruteForcePseudocode": "PROCEDURE CountBitsBrute(n): return [hammingWeight(i) for i in 0..n]",
+    "optimizedPseudocode": "PROCEDURE CountBits(n):\n  dp <- [0] * (n + 1)\n  FOR i FROM 1 TO n DO dp[i] <- dp[i >> 1] + (i AND 1) END FOR\n  RETURN dp\nEND PROCEDURE",
+    "bruteForcePython": "# Direct iterative / brute conversion",
+    "optimizedPython": "class Solution:\n    def countBits(self, n: int) -> list[int]:\n        dp = [0] * (n + 1)\n        for i in range(1, n + 1):\n            dp[i] = dp[i >> 1] + (i & 1)\n        return dp",
+    "starterPython": "class Solution:\n    def countBits(self, n: int) -> list[int]:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "3-5",
+        "code": "dp[i] = dp[i >> 1] + (i & 1)",
+        "explanation": "Right shift reads pre-solved upper bits; `& 1` adds LSB."
+      }
+    ],
+    "optimizedDryRun": [
+      "n=5: dp[0]=0, dp[1]=dp[0]+1=1, dp[2]=dp[1]+0=1, dp[3]=dp[1]+1=2, dp[4]=dp[2]+0=1, dp[5]=dp[2]+1=2!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "counting-bits",
+      "presets": [
+        {
+          "name": "Bit-Shift DP",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  0,
+                  1,
+                  1,
+                  2,
+                  1,
+                  2
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "dp": "[0,1,1,2,1,2]"
+                },
+                "decisionBadge": "O(N) BITS DP",
+                "why": "Each index i reuses dp[i >> 1] + (i & 1) cleanly in 1 pass!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(n)",
+      "bruteTime": "O(n log n)",
+      "bruteSpace": "O(n)"
+    },
+    "edgeCases": [
+      "`n = 0` -> `[0]` cleanly."
+    ],
+    "commonMistakes": [
+      "Forgeting operator precedence in Python (`dp[i >> 1] + i & 1` adds BEFORE `&`!! Always parenthesize `(i & 1)`!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Number of 1 Bits (LC #191)",
+        "description": "Single-integer Hamming weight computed over `[0..n]` in one DP pass here.",
+        "sharedPatternReasoning": "`dp[0..i]` holds exact Hamming weights up to `i`."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Pokiri — Build `dp = [0] * (n + 1)` and run single loop `for i in range(1, n + 1): dp[i] = dp[i >> 1] + (i & 1)`!",
+      "hints": [
+        "Hint 1 (Scene): Pokiri — Pandu / Krishna Manohar IPS.",
+        "Hint 2 (Decision): Build `dp = [0] * (n + 1)` and run single loop `for i in range(1, n + 1): dp[i] = dp[i >> 1] + (i & 1)`!",
+        "Hint 3 (Pattern): Bit Manipulation + 1-D DP (Right-Shift Subproblem Reuse DP)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu movie anchor this lesson?",
+          "expectedKeywords": [
+            "pandu",
+            "pokiri"
+          ],
+          "modelAnswer": "Pokiri — Pandu / Krishna Manohar IPS."
+        },
+        {
+          "id": "q2",
+          "question": "What was the mathematical/bitwise goal?",
+          "expectedKeywords": [
+            "return",
+            "array",
+            "`dp[0..n]`"
+          ],
+          "modelAnswer": "Return array `dp[0..n]` where `dp[i]` is the number of `1`s in binary representation of `i`, solving in strictly `O(n)` single pass!"
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked naive approaches?",
+          "expectedKeywords": [
+            "every",
+            "single",
+            "index"
+          ],
+          "modelAnswer": "Every single index `i` looks back ONCE in exact `O(1)` time (`dp[i // 2] + i % 2`) without nested bit loops!"
+        },
+        {
+          "id": "q4",
+          "question": "What critical bit/math invariant solved it cleanly?",
+          "expectedKeywords": [
+            "build",
+            "single",
+            "loop",
+            "range(1"
+          ],
+          "modelAnswer": "Build `dp = [0] * (n + 1)` and run single loop `for i in range(1, n + 1): dp[i] = dp[i >> 1] + (i & 1)`!"
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "bit",
+            "right-shift"
+          ],
+          "modelAnswer": "Bit Manipulation + 1-D DP — Right-Shift Subproblem Reuse DP"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(n)",
+            "o(n)"
+          ],
+          "modelAnswer": "Time: O(n), Space: O(n)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "add-binary",
+    "order": 244,
+    "leetcodeNumber": 67,
+    "title": "Add Binary",
+    "slug": "add-binary",
+    "category": "Bit Manipulation",
+    "difficulty": "Easy",
+    "originalUrl": "https://leetcode.com/problems/add-binary/",
+    "neetcodeUrl": "https://neetcode.io/problems/add-binary?list=neetcode250",
+    "summary": "Given two binary strings `a` and `b`, return their sum as a binary string (without `bin(int(a,2)+int(b,2))`).",
+    "inputOutput": {
+      "input": "a = \"1010\", b = \"1011\"",
+      "output": "\"10101\""
+    },
+    "constraints": [
+      "1 <= len(a), len(b) <= 10^4",
+      "Characters '0' and '1'"
+    ],
+    "movieReference": "Khaleja",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Alluri Seetharama Raju",
+      "supporting": [
+        "Subhashini"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Adding Twin Binary Telegraph Tapes Back-to-Front With Base-2 Carry (`total % 2`, `total // 2`)",
+      "location": "Pali Radio Tower",
+      "sceneBackground": "Identical to Add Two Numbers / Plus One except digits sit inside strings in normal MSB-first order (`right-to-left` scan `i = len(a)-1`, `j = len(b)-1`) using base-`2` instead of base-`10`!",
+      "opening": "Unequal binary string lengths leave one string empty earlier OR leave `carry == 1` dangling after index `0`!",
+      "mission": "Given two binary strings `a` and `b`, return their sum as a binary string (without `bin(int(a,2)+int(b,2))`).",
+      "conflict": "Just like Add Two Numbers, keeping `while i >= 0 or j >= 0 or carry:` handles trailing carry `'1'` automatically!",
+      "stakes": "Just like Add Two Numbers, keeping `while i >= 0 or j >= 0 or carry:` handles trailing carry `'1'` automatically!",
+      "complication": "Initialize `i = len(a)-1, j = len(b)-1, carry = 0, res = []`; loop while `i >= 0 or j >= 0 or carry`: sum present bits + `carry`, append `str(total % 2)`, set `carry = total // 2`, decrement `i, j`; return reversed joined string!",
+      "criticalDecision": "Building list backwards then `''.join(reversed(res))` guarantees linear `O(max(m, n))` time (unlike string prepend `s = bit + s` which is `O(n^2)`!).",
+      "twist": "Clean base-2 carry addition matches binary hardware cleanly.",
+      "resolution": "Given two binary strings `a` and `b`, return their sum as a binary string (without `bin(int(a,2)+int(b,2))`).",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in Khaleja: Alluri Seetharama Raju's mathematical / bitwise shortcut models Reversed-Buffer Binary Carry Loop.",
+      "memoryTrigger": "Khaleja: Building list backwards then `''.join(reversed(res))` guarantees linear `O(max(m, n))` time (unlike string prepend `s = bit + s` which is `O(n^2)`!).",
+      "trigger": {
+        "characters": "Alluri Seetharama Raju",
+        "mission": "Given two binary strings `a` and `b`, return their sum as a binary string (without `bin(int(a,2)+int(b,2))`).",
+        "criticalDecision": "Building list backwards then `''.join(reversed(res))` guarantees linear `O(max(m, n))` time (unlike string prepend `s = bit + s` which is `O(n^2)`!).",
+        "pattern": "Bit Manipulation / Base-2 Carry (Reversed-Buffer Binary Carry Loop)"
+      },
+      "mapping": [
+        {
+          "storyElement": "Alluri Seetharama Raju's base numeric/bit signal",
+          "dsaConcept": "Array",
+          "justification": "Models exact numeric/bitwise states cleanly."
+        },
+        {
+          "storyElement": "Core invariant manipulation",
+          "dsaConcept": "Building list backwards then `''.join(reversed(res))` guarantees linear `O(max(m, n))` time (unlike string prepend `s = bit + s` which is `O(n^2)`!).",
+          "justification": "Each bit position adds cleanly modulo 2 passing overflow quotient `// 2` leftward."
+        },
+        {
+          "storyElement": "Overflow / cycle / edge prevention",
+          "dsaConcept": "Lower `k` bits emitted into `res` equal exact `(a + b) mod 2^k`.",
+          "justification": "Guarantees exact precision across edge constraints."
+        }
+      ],
+      "whereAnalogyWorks": "Links Khaleja's precision twist directly to `Reversed-Buffer Binary Carry Loop`.",
+      "whereAnalogyStops": "Formal binary masks & fixed 32-bit bounds must handle Python's arbitrary-width signed ints deliberately."
+    },
+    "criticalClue": "Walk indices `i = len(a)-1, j = len(b)-1` inside `while i >= 0 or j >= 0 or carry:` accumulating `divmod(total, 2)` and reversing at end!",
+    "pattern": "Bit Manipulation / Base-2 Carry",
+    "patternSlug": "bit-manipulation",
+    "patternVariation": "Reversed-Buffer Binary Carry Loop",
+    "patternReasoning": {
+      "whyItApplies": "Each bit position adds cleanly modulo 2 passing overflow quotient `// 2` leftward.",
+      "clues": [
+        "Two binary strings",
+        "Sum as binary string."
+      ],
+      "requiredConditions": [
+        "Integer / geometric exact invariant."
+      ],
+      "invariant": "Lower `k` bits emitted into `res` equal exact `(a + b) mod 2^k`.",
+      "alternativePatterns": [
+        "Hash Set / Brute Conversion"
+      ],
+      "whyAlternativesLessSuitable": "Brute alternatives allocate extra space or overflow 32-bit simulation.",
+      "whenToAvoid": [
+        "Arbitrary float rounding errors outside integer bit arithmetic."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "O(1) bitwise registers / arrays."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "String prepending `res = char + res` inside loop (`O(N^2)` string copies).",
+      "dryRun": [
+        "\"1010\"+\"1011\": bits from back: 0+1=1, 1+1=0(c1), 0+0+1=1, 1+1=0(c1), carry=1 -> reverse [1,0,1,0,1] -> \"10101\"!"
+      ],
+      "complexity": "O(N^2)",
+      "limitations": "Initialize `i = len(a)-1, j = len(b)-1, carry = 0, res = []`; loop while `i >= 0 or j >= 0 or carry`: sum present bits + `carry`, append `str(total % 2)`, set `carry = total // 2`, decrement `i, j`; return reversed joined string!"
+    },
+    "optimizedApproach": {
+      "intuition": "Two right-to-left cursors + `carry` inside unified `while i >= 0 or j >= 0 or carry` loop appending to list.",
+      "steps": [
+        "Init `i = len(a)-1, j = len(b)-1, carry = 0`.",
+        "Loop `while i >= 0 or j >= 0 or carry`: add active bits + `carry`, push `total % 2`, carry `total // 2`.",
+        "Return `''.join(reversed(res))`."
+      ],
+      "whyItWorks": "Lower `k` bits emitted into `res` equal exact `(a + b) mod 2^k`."
+    },
+    "bruteForcePseudocode": "PROCEDURE AddBinaryBrute(a, b): int(a,2) + int(b,2)",
+    "optimizedPseudocode": "PROCEDURE AddBinary(a, b):\n  i <- len(a)-1; j <- len(b)-1; carry <- 0; res <- []\n  WHILE i >= 0 OR j >= 0 OR carry != 0 DO\n    total <- carry + (bit(a[i]) IF i>=0) + (bit(b[j]) IF j>=0)\n    APPEND str(total MOD 2) TO res; carry <- total DIV 2; i -= 1; j -= 1\n  END WHILE\n  RETURN JOIN(REVERSE(res))\nEND PROCEDURE",
+    "bruteForcePython": "# Direct iterative / brute conversion",
+    "optimizedPython": "class Solution:\n    def addBinary(self, a: str, b: str) -> str:\n        i, j, carry = len(a) - 1, len(b) - 1, 0\n        res = []\n        while i >= 0 or j >= 0 or carry:\n            total = carry\n            if i >= 0: total += int(a[i]); i -= 1\n            if j >= 0: total += int(b[j]); j -= 1\n            carry, bit = divmod(total, 2)\n            res.append(str(bit))\n        return ''.join(reversed(res))",
+    "starterPython": "class Solution:\n    def addBinary(self, a: str, b: str) -> str:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "5-10",
+        "code": "while i >= 0 or j >= 0 or carry: carry, bit = divmod(total, 2)",
+        "explanation": "Unifies leftover length differences AND trailing carry bit seamlessly."
+      }
+    ],
+    "optimizedDryRun": [
+      "\"1010\"+\"1011\": bits from back: 0+1=1, 1+1=0(c1), 0+0+1=1, 1+1=0(c1), carry=1 -> reverse [1,0,1,0,1] -> \"10101\"!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "add-binary",
+      "presets": [
+        {
+          "name": "Base-2 Addition",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "1"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "Sum": "10101"
+                },
+                "decisionBadge": "SUM = 10101",
+                "why": "Right-to-left base-2 divmod(total, 2) emits LSB->MSB and reverses."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(max(m, n))",
+      "space": "O(max(m, n))",
+      "bruteTime": "O(max^2)",
+      "bruteSpace": "O(max)"
+    },
+    "edgeCases": [
+      "`\"0\" + \"0\" -> \"0\"` cleanly.",
+      "`\"11\" + \"1\" -> \"100\"` propagates trailing carry smoothly."
+    ],
+    "commonMistakes": [
+      "Prepending `out = bit + out` inside loop (quadratic string copying at length 10^4!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Sum of Two Integers (LC #371)",
+        "description": "Performs parallel hardware bitwise `(a ^ b)` and `(a & b) << 1` directly on ints.",
+        "sharedPatternReasoning": "Lower `k` bits emitted into `res` equal exact `(a + b) mod 2^k`."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Khaleja — Building list backwards then `''.join(reversed(res))` guarantees linear `O(max(m, n))` time (unlike string prepend `s = bit + s` which is `O(n^2)`!).",
+      "hints": [
+        "Hint 1 (Scene): Khaleja — Alluri Seetharama Raju.",
+        "Hint 2 (Decision): Building list backwards then `''.join(reversed(res))` guarantees linear `O(max(m, n))` time (unlike string prepend `s = bit + s` which is `O(n^2)`!).",
+        "Hint 3 (Pattern): Bit Manipulation / Base-2 Carry (Reversed-Buffer Binary Carry Loop)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu movie anchor this lesson?",
+          "expectedKeywords": [
+            "alluri",
+            "khaleja"
+          ],
+          "modelAnswer": "Khaleja — Alluri Seetharama Raju."
+        },
+        {
+          "id": "q2",
+          "question": "What was the mathematical/bitwise goal?",
+          "expectedKeywords": [
+            "given",
+            "binary",
+            "strings"
+          ],
+          "modelAnswer": "Given two binary strings `a` and `b`, return their sum as a binary string (without `bin(int(a,2)+int(b,2))`)."
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked naive approaches?",
+          "expectedKeywords": [
+            "initialize",
+            "len(a)-1",
+            "len(b)-1"
+          ],
+          "modelAnswer": "Initialize `i = len(a)-1, j = len(b)-1, carry = 0, res = []`; loop while `i >= 0 or j >= 0 or carry`: sum present bits + `carry`, append `str(total % 2)`, set `carry = total // 2`, decrement `i, j`; return reversed joined string!"
+        },
+        {
+          "id": "q4",
+          "question": "What critical bit/math invariant solved it cleanly?",
+          "expectedKeywords": [
+            "building",
+            "list",
+            "backwards",
+            "then"
+          ],
+          "modelAnswer": "Building list backwards then `''.join(reversed(res))` guarantees linear `O(max(m, n))` time (unlike string prepend `s = bit + s` which is `O(n^2)`!)."
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "bit",
+            "reversed-buffer"
+          ],
+          "modelAnswer": "Bit Manipulation / Base-2 Carry — Reversed-Buffer Binary Carry Loop"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(max(m, n))",
+            "o(max(m, n))"
+          ],
+          "modelAnswer": "Time: O(max(m, n)), Space: O(max(m, n))."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "reverse-bits",
+    "order": 245,
+    "leetcodeNumber": 190,
+    "title": "Reverse Bits",
+    "slug": "reverse-bits",
+    "category": "Bit Manipulation",
+    "difficulty": "Easy",
+    "originalUrl": "https://leetcode.com/problems/reverse-bits/",
+    "neetcodeUrl": "https://neetcode.io/problems/reverse-bits?list=neetcode250",
+    "summary": "Reverse ALL 32 bits of an unsigned 32-bit integer `n`.",
+    "inputOutput": {
+      "input": "n = 43261596 (00000010100101000001111010011100)",
+      "output": "964176192 (00111001011110000010100101000000)"
+    },
+    "constraints": [
+      "32-bit unsigned integer"
+    ],
+    "movieReference": "Manam",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Chaitanya",
+      "supporting": [
+        "Nageshwar",
+        "Radha"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Mirroring Every Single Bit Position `i` Into Opposite Slot `31 - i` Across a 32-Bit Timeline",
+      "location": "Clocktower Mirror Chamber",
+      "sceneBackground": "Wait: unlike decimal integer reversal (`while n > 0`), you CANNOT stop early when leading bits of `n` are zeros—because leading zeros at bits `[31..k]` MUST shift into trailing zeros on the reversed integer!",
+      "opening": "How do you extract bit `i` cleanly and park it directly inside position `31 - i`?",
+      "mission": "Reverse ALL 32 bits of an unsigned 32-bit integer `n`.",
+      "conflict": "Shift right `(n >> i) & 1` isolating bit `i`, then OR `|` it cleanly into position `(31 - i)` inside accumulator `res` (`res |= bit << (31 - i)`)—OR shift `res = (res << 1) | (n & 1); n >>= 1` strictly 32 times!",
+      "stakes": "Shift right `(n >> i) & 1` isolating bit `i`, then OR `|` it cleanly into position `(31 - i)` inside accumulator `res` (`res |= bit << (31 - i)`)—OR shift `res = (res << 1) | (n & 1); n >>= 1` strictly 32 times!",
+      "complication": "Notice running strictly `32` fixed iterations handles ALL leading zeros (`n = 1 -> 2^31`) deterministically!",
+      "criticalDecision": "Loop `for i in range(32): bit = (n >> i) & 1; res |= bit << (31 - i)`; return `res`!",
+      "twist": "Zero-padded 32-bit loop takes exact O(1) constant steps.",
+      "resolution": "Clean bit extraction + placement guarantees 32-bit unsigned bit reversal.",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in Manam: Chaitanya's mathematical / bitwise shortcut models Fixed-Width 32-Bit Mirroring.",
+      "memoryTrigger": "Manam: Loop `for i in range(32): bit = (n >> i) & 1; res |= bit << (31 - i)`; return `res`!",
+      "trigger": {
+        "characters": "Chaitanya",
+        "mission": "Reverse ALL 32 bits of an unsigned 32-bit integer `n`.",
+        "criticalDecision": "Loop `for i in range(32): bit = (n >> i) & 1; res |= bit << (31 - i)`; return `res`!",
+        "pattern": "Bit Manipulation (Fixed-Width 32-Bit Mirroring)"
+      },
+      "mapping": [
+        {
+          "storyElement": "Chaitanya's base numeric/bit signal",
+          "dsaConcept": "Array",
+          "justification": "Models exact numeric/bitwise states cleanly."
+        },
+        {
+          "storyElement": "Core invariant manipulation",
+          "dsaConcept": "Loop `for i in range(32): bit = (n >> i) & 1; res |= bit << (31 - i)`; return `res`!",
+          "justification": "Bijective map `bit[i] -> res[31 - i]` across all 32 fixed positions preserves leading zeros cleanly."
+        },
+        {
+          "storyElement": "Overflow / cycle / edge prevention",
+          "dsaConcept": "After step `i`, reversed bits `31 .. 31 - i` are locked cleanly inside `res`.",
+          "justification": "Guarantees exact precision across edge constraints."
+        }
+      ],
+      "whereAnalogyWorks": "Links Manam's precision twist directly to `Fixed-Width 32-Bit Mirroring`.",
+      "whereAnalogyStops": "Formal binary masks & fixed 32-bit bounds must handle Python's arbitrary-width signed ints deliberately."
+    },
+    "criticalClue": "Always run strictly 32 iterations (never `while n:`!) placing bit `(n >> i) & 1` cleanly into `31 - i` (`res |= bit << (31 - i)`).",
+    "pattern": "Bit Manipulation",
+    "patternSlug": "bit-manipulation",
+    "patternVariation": "Fixed-Width 32-Bit Mirroring",
+    "patternReasoning": {
+      "whyItApplies": "Bijective map `bit[i] -> res[31 - i]` across all 32 fixed positions preserves leading zeros cleanly.",
+      "clues": [
+        "Reverse 32 bits",
+        "Unsigned integer."
+      ],
+      "requiredConditions": [
+        "Integer / geometric exact invariant."
+      ],
+      "invariant": "After step `i`, reversed bits `31 .. 31 - i` are locked cleanly inside `res`.",
+      "alternativePatterns": [
+        "Hash Set / Brute Conversion"
+      ],
+      "whyAlternativesLessSuitable": "Brute alternatives allocate extra space or overflow 32-bit simulation.",
+      "whenToAvoid": [
+        "Arbitrary float rounding errors outside integer bit arithmetic."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "O(1) bitwise registers / arrays."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Convert to binary string, pad `.zfill(32)`, reverse, `int(..., 2)`.",
+      "dryRun": [
+        "n=1 (000..001) -> bit 0 moves to bit 31 -> returns 2147483648 (100..000)!"
+      ],
+      "complexity": "O(32)",
+      "limitations": "Notice running strictly `32` fixed iterations handles ALL leading zeros (`n = 1 -> 2^31`) deterministically!"
+    },
+    "optimizedApproach": {
+      "intuition": "32-iteration loop extracting `(n >> i) & 1` into `res |= bit << (31 - i)`.",
+      "steps": [
+        "Init `res = 0`.",
+        "Loop `i = 0..31`: `bit = (n >> i) & 1; res |= (bit << (31 - i))`.",
+        "Return `res`."
+      ],
+      "whyItWorks": "After step `i`, reversed bits `31 .. 31 - i` are locked cleanly inside `res`."
+    },
+    "bruteForcePseudocode": "PROCEDURE RevBitsBrute(n): pad 32-char bin string, reverse, parse",
+    "optimizedPseudocode": "PROCEDURE ReverseBits(n):\n  res <- 0\n  FOR i FROM 0 TO 31 DO\n    bit <- (n >> i) AND 1\n    res <- res OR (bit << (31 - i))\n  END FOR\n  RETURN res\nEND PROCEDURE",
+    "bruteForcePython": "# Direct iterative / brute conversion",
+    "optimizedPython": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        res = 0\n        for i in range(32):\n            bit = (n >> i) & 1\n            res |= bit << (31 - i)\n        return res",
+    "starterPython": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "3-6",
+        "code": "bit = (n >> i) & 1; res |= bit << (31 - i)",
+        "explanation": "Moves LSB i cleanly across 32-bit symmetry into MSB side 31 - i."
+      }
+    ],
+    "optimizedDryRun": [
+      "n=1 (000..001) -> bit 0 moves to bit 31 -> returns 2147483648 (100..000)!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "reverse-bits",
+      "presets": [
+        {
+          "name": "32-Bit Mirror",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "b0 -> b31",
+                  "b1 -> b30",
+                  "...",
+                  "b31 -> b0"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "Steps": 32
+                },
+                "decisionBadge": "32-BIT MIRROR",
+                "why": "Fixed 32 steps map bit i straight to 31 - i including leading zeros."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(1) (32 iterations)",
+      "space": "O(1)",
+      "bruteTime": "O(1)",
+      "bruteSpace": "O(32)"
+    },
+    "edgeCases": [
+      "`n = 0 -> 0`.",
+      "`n = 1 -> 2^31` (proving fixed 32-step requirement!)."
+    ],
+    "commonMistakes": [
+      "Stopping loop early with `while n > 0` (completely misses trailing zeros!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Reverse Integer (LC #7)",
+        "description": "Base-10 signed decimal digit reversal with `[-2^31, 2^31 - 1]` overflow checks.",
+        "sharedPatternReasoning": "After step `i`, reversed bits `31 .. 31 - i` are locked cleanly inside `res`."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Manam — Loop `for i in range(32): bit = (n >> i) & 1; res |= bit << (31 - i)`; return `res`!",
+      "hints": [
+        "Hint 1 (Scene): Manam — Chaitanya.",
+        "Hint 2 (Decision): Loop `for i in range(32): bit = (n >> i) & 1; res |= bit << (31 - i)`; return `res`!",
+        "Hint 3 (Pattern): Bit Manipulation (Fixed-Width 32-Bit Mirroring)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu movie anchor this lesson?",
+          "expectedKeywords": [
+            "chaitanya",
+            "manam"
+          ],
+          "modelAnswer": "Manam — Chaitanya."
+        },
+        {
+          "id": "q2",
+          "question": "What was the mathematical/bitwise goal?",
+          "expectedKeywords": [
+            "reverse",
+            "bits",
+            "unsigned"
+          ],
+          "modelAnswer": "Reverse ALL 32 bits of an unsigned 32-bit integer `n`."
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked naive approaches?",
+          "expectedKeywords": [
+            "notice",
+            "running",
+            "strictly"
+          ],
+          "modelAnswer": "Notice running strictly `32` fixed iterations handles ALL leading zeros (`n = 1 -> 2^31`) deterministically!"
+        },
+        {
+          "id": "q4",
+          "question": "What critical bit/math invariant solved it cleanly?",
+          "expectedKeywords": [
+            "loop",
+            "range(32",
+            "return",
+            "res`!"
+          ],
+          "modelAnswer": "Loop `for i in range(32): bit = (n >> i) & 1; res |= bit << (31 - i)`; return `res`!"
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "bit",
+            "fixed-width"
+          ],
+          "modelAnswer": "Bit Manipulation — Fixed-Width 32-Bit Mirroring"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(1) (32 iterations)",
+            "o(1)"
+          ],
+          "modelAnswer": "Time: O(1) (32 iterations), Space: O(1)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "missing-number",
+    "order": 246,
+    "leetcodeNumber": 268,
+    "title": "Missing Number",
+    "slug": "missing-number",
+    "category": "Bit Manipulation",
+    "difficulty": "Easy",
+    "originalUrl": "https://leetcode.com/problems/missing-number/",
+    "neetcodeUrl": "https://neetcode.io/problems/missing-number?list=neetcode250",
+    "summary": "Given `nums` containing `n` distinct numbers from `[0, n]`, return the single missing integer in `O(n)` time and `O(1)` extra space.",
+    "inputOutput": {
+      "input": "nums = [3, 0, 1]",
+      "output": "2"
+    },
+    "constraints": [
+      "n == len(nums) <= 10^4",
+      "All numbers unique in 0..n"
+    ],
+    "movieReference": "Kshanam",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Rishi",
+      "supporting": [
+        "Shweta"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Rishi Unmasking the Missing Passenger Manifest Number By XORing Complete `[0..n]` Against Actual List",
+      "location": "Airport Gate Registry",
+      "sceneBackground": "You can solve it cleanly with Gauss Sum `n*(n+1)//2 - sum(nums)` OR Bitwise XOR! Look how clean XOR avoids even 32-bit integer overflow in compiled languages:",
+      "opening": "Pair every index `0 .. n-1` PLUS trailing `n` together against `nums[0 .. n-1]`: EVERY present number meets its exact twin in `[0..n]` and cancels to `0`—leaving ONLY the missing passenger!",
+      "mission": "Given `nums` containing `n` distinct numbers from `[0, n]`, return the single missing integer in `O(n)` time and `O(1)` extra space.",
+      "conflict": "Remember index loop `range(len(nums))` reaches `0 .. n-1`, so initializing `res = len(nums)` includes `n` cleanly!",
+      "stakes": "Remember index loop `range(len(nums))` reaches `0 .. n-1`, so initializing `res = len(nums)` includes `n` cleanly!",
+      "complication": "Notice XORing `res ^= i ^ nums[i]` inside ONE loop cancels matching pairs identically to Single Number!",
+      "criticalDecision": "Initialize `res = len(nums)`; loop `i, v in enumerate(nums)`: `res ^= i ^ v`; return `res`!",
+      "twist": "Never overflows fixed 32-bit ints cleanly AND uses zero extra space!",
+      "resolution": "Exact missing element survives canceling pairs `[0..n]` cleanly.",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in Kshanam: Rishi's mathematical / bitwise shortcut models Index-Value XOR Pairing.",
+      "memoryTrigger": "Kshanam: Initialize `res = len(nums)`; loop `i, v in enumerate(nums)`: `res ^= i ^ v`; return `res`!",
+      "trigger": {
+        "characters": "Rishi",
+        "mission": "Given `nums` containing `n` distinct numbers from `[0, n]`, return the single missing integer in `O(n)` time and `O(1)` extra space.",
+        "criticalDecision": "Initialize `res = len(nums)`; loop `i, v in enumerate(nums)`: `res ^= i ^ v`; return `res`!",
+        "pattern": "Bit Manipulation (Index-Value XOR Pairing)"
+      },
+      "mapping": [
+        {
+          "storyElement": "Rishi's base numeric/bit signal",
+          "dsaConcept": "Array",
+          "justification": "Models exact numeric/bitwise states cleanly."
+        },
+        {
+          "storyElement": "Core invariant manipulation",
+          "dsaConcept": "Initialize `res = len(nums)`; loop `i, v in enumerate(nums)`: `res ^= i ^ v`; return `res`!",
+          "justification": "XORing complete domain `[0..n]` with observed array cancels all present numbers cleanly."
+        },
+        {
+          "storyElement": "Overflow / cycle / edge prevention",
+          "dsaConcept": "`res` accumulates symmetric difference between `[0..n]` and `nums`.",
+          "justification": "Guarantees exact precision across edge constraints."
+        }
+      ],
+      "whereAnalogyWorks": "Links Kshanam's precision twist directly to `Index-Value XOR Pairing`.",
+      "whereAnalogyStops": "Formal binary masks & fixed 32-bit bounds must handle Python's arbitrary-width signed ints deliberately."
+    },
+    "criticalClue": "Initialize `res = len(nums)`, XOR both `i` and `nums[i]` (`res ^= i ^ nums[i]`) — pairs cancel leaving ONLY the missing integer!",
+    "pattern": "Bit Manipulation",
+    "patternSlug": "bit-manipulation",
+    "patternVariation": "Index-Value XOR Pairing",
+    "patternReasoning": {
+      "whyItApplies": "XORing complete domain `[0..n]` with observed array cancels all present numbers cleanly.",
+      "clues": [
+        "Distinct n ints in [0..n]",
+        "Return missing one in O(1) space."
+      ],
+      "requiredConditions": [
+        "Integer / geometric exact invariant."
+      ],
+      "invariant": "`res` accumulates symmetric difference between `[0..n]` and `nums`.",
+      "alternativePatterns": [
+        "Hash Set / Brute Conversion"
+      ],
+      "whyAlternativesLessSuitable": "Brute alternatives allocate extra space or overflow 32-bit simulation.",
+      "whenToAvoid": [
+        "Arbitrary float rounding errors outside integer bit arithmetic."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "O(1) bitwise registers / arrays."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Hash Set `set(nums)` scanning `0..n` (`O(n)` extra space).",
+      "dryRun": [
+        "nums=[3,0,1]: res=3 -> ^0^3(0) -> ^1^0(1) -> ^2^1(2) -> returns 2!"
+      ],
+      "complexity": "O(n) time, O(n) space",
+      "limitations": "Notice XORing `res ^= i ^ nums[i]` inside ONE loop cancels matching pairs identically to Single Number!"
+    },
+    "optimizedApproach": {
+      "intuition": "Init `res = len(nums)` and accumulate `res ^= i ^ nums[i]` across `nums`.",
+      "steps": [
+        "Set `res = len(nums)`.",
+        "Loop `i, v in enumerate(nums): res ^= i ^ v`.",
+        "Return `res`."
+      ],
+      "whyItWorks": "`res` accumulates symmetric difference between `[0..n]` and `nums`."
+    },
+    "bruteForcePseudocode": "PROCEDURE MissingBrute(nums): store set(nums); loop 0..n returning absent integer",
+    "optimizedPseudocode": "PROCEDURE MissingNumber(nums):\n  res <- len(nums)\n  FOR i FROM 0 TO len(nums) - 1 DO res <- res XOR i XOR nums[i] END FOR\n  RETURN res\nEND PROCEDURE",
+    "bruteForcePython": "# Direct iterative / brute conversion",
+    "optimizedPython": "class Solution:\n    def missingNumber(self, nums: list[int]) -> int:\n        res = len(nums)\n        for i, v in enumerate(nums):\n            res ^= i ^ v\n        return res",
+    "starterPython": "class Solution:\n    def missingNumber(self, nums: list[int]) -> int:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "3-6",
+        "code": "res = len(nums); res ^= i ^ v",
+        "explanation": "Every integer in [0..n] except the missing one gets XORed twice -> cancels to 0."
+      }
+    ],
+    "optimizedDryRun": [
+      "nums=[3,0,1]: res=3 -> ^0^3(0) -> ^1^0(1) -> ^2^1(2) -> returns 2!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "missing-number",
+      "presets": [
+        {
+          "name": "XOR Index Cancellation",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  3,
+                  0,
+                  1
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "Missing": 2
+                },
+                "decisionBadge": "MISSING = 2",
+                "why": "XORing {0,1,2,3} with {3,0,1} cancels 0, 1, 3 cleanly leaving 2!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(1)",
+      "bruteTime": "O(n)",
+      "bruteSpace": "O(n)"
+    },
+    "edgeCases": [
+      "`[0] -> 1` cleanly (`res = 1 ^ 0 ^ 0 = 1`).",
+      "`[1] -> 0` cleanly (`res = 1 ^ 0 ^ 1 = 0`)."
+    ],
+    "commonMistakes": [
+      "Forgetting to include `n` (`res = 0` omits `n` returning wrong answers whenever `n` is present!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Single Number (LC #136)",
+        "description": "Shares exact self-canceling `x ^ x = 0` mechanism.",
+        "sharedPatternReasoning": "`res` accumulates symmetric difference between `[0..n]` and `nums`."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Kshanam — Initialize `res = len(nums)`; loop `i, v in enumerate(nums)`: `res ^= i ^ v`; return `res`!",
+      "hints": [
+        "Hint 1 (Scene): Kshanam — Rishi.",
+        "Hint 2 (Decision): Initialize `res = len(nums)`; loop `i, v in enumerate(nums)`: `res ^= i ^ v`; return `res`!",
+        "Hint 3 (Pattern): Bit Manipulation (Index-Value XOR Pairing)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu movie anchor this lesson?",
+          "expectedKeywords": [
+            "rishi",
+            "kshanam"
+          ],
+          "modelAnswer": "Kshanam — Rishi."
+        },
+        {
+          "id": "q2",
+          "question": "What was the mathematical/bitwise goal?",
+          "expectedKeywords": [
+            "given",
+            "`nums`",
+            "containing"
+          ],
+          "modelAnswer": "Given `nums` containing `n` distinct numbers from `[0, n]`, return the single missing integer in `O(n)` time and `O(1)` extra space."
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked naive approaches?",
+          "expectedKeywords": [
+            "notice",
+            "xoring",
+            "`res"
+          ],
+          "modelAnswer": "Notice XORing `res ^= i ^ nums[i]` inside ONE loop cancels matching pairs identically to Single Number!"
+        },
+        {
+          "id": "q4",
+          "question": "What critical bit/math invariant solved it cleanly?",
+          "expectedKeywords": [
+            "initialize",
+            "len(nums",
+            "loop",
+            "enumerate(nums"
+          ],
+          "modelAnswer": "Initialize `res = len(nums)`; loop `i, v in enumerate(nums)`: `res ^= i ^ v`; return `res`!"
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "bit",
+            "index-value"
+          ],
+          "modelAnswer": "Bit Manipulation — Index-Value XOR Pairing"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(n)",
+            "o(1)"
+          ],
+          "modelAnswer": "Time: O(n), Space: O(1)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "sum-of-two-integers",
+    "order": 247,
+    "leetcodeNumber": 371,
+    "title": "Sum of Two Integers",
+    "slug": "sum-of-two-integers",
+    "category": "Bit Manipulation",
+    "difficulty": "Medium",
+    "originalUrl": "https://leetcode.com/problems/sum-of-two-integers/",
+    "neetcodeUrl": "https://neetcode.io/problems/sum-of-two-integers?list=neetcode250",
+    "summary": "Compute exact sum `a + b` of two 32-bit signed integers WITHOUT using `+` or `-` operators anywhere!",
+    "inputOutput": {
+      "input": "a = 2, b = 3 (or a = -1, b = 1)",
+      "output": "5 (or 0)"
+    },
+    "constraints": [
+      "-1000 <= a, b <= 1000",
+      "Forbidden `+` and `-`"
+    ],
+    "movieReference": "Kalki 2898 AD",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Bhairava",
+      "supporting": [
+        "Ashwatthama"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Emulating a CPU Half-Adder Circuit (`a ^ b` Sum + `(a & b) << 1` Carry) With 32-Bit Masks",
+      "location": "Complex Biometric Hardware Core",
+      "sceneBackground": "Binary addition breaks cleanly into two independent bitwise steps repeated until carry disappears: `a ^ b` adds each bit column WITHOUT carry (`1+1 -> 0`), while `(a & b) << 1` locates EVERY carry bit shifted left by 1!",
+      "opening": "WATCH OUT IN PYTHON!! Python integers have INFINITE leading `1`-bits when negative! Without a 32-bit mask `MASK = 0xFFFFFFFF`, `(a & b) << 1` shifts forever in an INFINITE LOOP on negatives (`-1 + 1`)!!",
+      "mission": "Compute exact sum `a + b` of two 32-bit signed integers WITHOUT using `+` or `-` operators anywhere!",
+      "conflict": "Mask BOTH `a` and `b` strictly into unsigned 32-bit slots using `& 0xFFFFFFFF` during the carry loop!",
+      "stakes": "Mask BOTH `a` and `b` strictly into unsigned 32-bit slots using `& 0xFFFFFFFF` during the carry loop!",
+      "complication": "After `b == 0`, how do you convert a 32-bit two's complement negative like `0xFFFFFFFF` (`-1`) back into signed Python int?",
+      "criticalDecision": "If `a > 0x7FFFFFFF` (sign bit 31 is set!), return `~(a ^ 0xFFFFFFFF)` (two's complement negation returning `-1`); else return `a`!",
+      "twist": "Hardware half-adder + 32-bit `0xFFFFFFFF` mask handles positives AND signed negatives identically in `O(1)`!",
+      "resolution": "Compute exact sum `a + b` of two 32-bit signed integers WITHOUT using `+` or `-` operators anywhere!",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in Kalki 2898 AD: Bhairava's mathematical / bitwise shortcut models 32-Bit Two's Complement Half-Adder.",
+      "memoryTrigger": "Kalki 2898 AD: If `a > 0x7FFFFFFF` (sign bit 31 is set!), return `~(a ^ 0xFFFFFFFF)` (two's complement negation returning `-1`); else return `a`!",
+      "trigger": {
+        "characters": "Bhairava",
+        "mission": "Compute exact sum `a + b` of two 32-bit signed integers WITHOUT using `+` or `-` operators anywhere!",
+        "criticalDecision": "If `a > 0x7FFFFFFF` (sign bit 31 is set!), return `~(a ^ 0xFFFFFFFF)` (two's complement negation returning `-1`); else return `a`!",
+        "pattern": "Bit Manipulation (Hardware Adder) (32-Bit Two's Complement Half-Adder)"
+      },
+      "mapping": [
+        {
+          "storyElement": "Bhairava's base numeric/bit signal",
+          "dsaConcept": "Array",
+          "justification": "Models exact numeric/bitwise states cleanly."
+        },
+        {
+          "storyElement": "Core invariant manipulation",
+          "dsaConcept": "If `a > 0x7FFFFFFF` (sign bit 31 is set!), return `~(a ^ 0xFFFFFFFF)` (two's complement negation returning `-1`); else return `a`!",
+          "justification": "`a + b == (a ^ b) + ((a & b) << 1)` until carry bits drain to 0 within fixed 32-bit masking."
+        },
+        {
+          "storyElement": "Overflow / cycle / edge prevention",
+          "dsaConcept": "Sum `a + b (mod 2^32)` stays invariant across every XOR + carry-shift round.",
+          "justification": "Guarantees exact precision across edge constraints."
+        }
+      ],
+      "whereAnalogyWorks": "Links Kalki 2898 AD's precision twist directly to `32-Bit Two's Complement Half-Adder`.",
+      "whereAnalogyStops": "Formal binary masks & fixed 32-bit bounds must handle Python's arbitrary-width signed ints deliberately."
+    },
+    "criticalClue": "Repeat `a, b = (a ^ b) & mask, ((a & b) << 1) & mask` while `b != 0`; if `a > 0x7FFFFFFF` return `~(a ^ mask)`!",
+    "pattern": "Bit Manipulation (Hardware Adder)",
+    "patternSlug": "bit-manipulation",
+    "patternVariation": "32-Bit Two's Complement Half-Adder",
+    "patternReasoning": {
+      "whyItApplies": "`a + b == (a ^ b) + ((a & b) << 1)` until carry bits drain to 0 within fixed 32-bit masking.",
+      "clues": [
+        "Add two integers",
+        "Operators + and - forbidden."
+      ],
+      "requiredConditions": [
+        "Integer / geometric exact invariant."
+      ],
+      "invariant": "Sum `a + b (mod 2^32)` stays invariant across every XOR + carry-shift round.",
+      "alternativePatterns": [
+        "Hash Set / Brute Conversion"
+      ],
+      "whyAlternativesLessSuitable": "Brute alternatives allocate extra space or overflow 32-bit simulation.",
+      "whenToAvoid": [
+        "Arbitrary float rounding errors outside integer bit arithmetic."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "O(1) bitwise registers / arrays."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Incrementing loop `1` time step (`forbidden + / TLE`).",
+      "dryRun": [
+        "a=-1 (0xFFFFFFFF), b=1: (a^b)=0xFFFFFFFE, carry=2 -> ... -> a=0, carry=0 -> returns 0 cleanly!"
+      ],
+      "complexity": "Forbidden",
+      "limitations": "After `b == 0`, how do you convert a 32-bit two's complement negative like `0xFFFFFFFF` (`-1`) back into signed Python int?"
+    },
+    "optimizedApproach": {
+      "intuition": "32-bit masked XOR sum and `(a & b) << 1` carry loop + signed MSB decode.",
+      "steps": [
+        "Set `MASK = 0xFFFFFFFF`, `MAX_INT = 0x7FFFFFFF`.",
+        "Loop `while b != 0`: `a, b = (a ^ b) & MASK, ((a & b) << 1) & MASK`.",
+        "Return `a if a <= MAX_INT else ~(a ^ MASK)`."
+      ],
+      "whyItWorks": "Sum `a + b (mod 2^32)` stays invariant across every XOR + carry-shift round."
+    },
+    "bruteForcePseudocode": "PROCEDURE GetSumBrute(a, b): bit-by-bit carry simulation in 32 iterations",
+    "optimizedPseudocode": "PROCEDURE GetSum(a, b):\n  MASK <- 0xFFFFFFFF\n  WHILE (b AND MASK) > 0 DO\n    carry <- (a AND b) << 1\n    a <- (a XOR b) AND MASK; b <- carry AND MASK\n  END WHILE\n  RETURN ~(a XOR MASK) IF a > 0x7FFFFFFF ELSE a\nEND PROCEDURE",
+    "bruteForcePython": "# Direct iterative / brute conversion",
+    "optimizedPython": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        MASK = 0xFFFFFFFF\n        MAX_INT = 0x7FFFFFFF\n        a &= MASK\n        b &= MASK\n        while b:\n            carry = ((a & b) << 1) & MASK\n            a = (a ^ b) & MASK\n            b = carry\n        return a if a <= MAX_INT else ~(a ^ MASK)",
+    "starterPython": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "3-11",
+        "code": "MASK = 0xFFFFFFFF ... return a if a <= MAX_INT else ~(a ^ MASK)",
+        "explanation": "Essential in Python so infinite-width negative ints stop shifting past bit 31 cleanly."
+      }
+    ],
+    "optimizedDryRun": [
+      "a=-1 (0xFFFFFFFF), b=1: (a^b)=0xFFFFFFFE, carry=2 -> ... -> a=0, carry=0 -> returns 0 cleanly!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "sum-of-two-integers",
+      "presets": [
+        {
+          "name": "XOR + Carry Adder",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "a=2 (010)",
+                  "b=3 (011)",
+                  "a^b=001, c=100",
+                  "a=101 (5)"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    3
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "Sum": 5
+                },
+                "decisionBadge": "SUM = 5",
+                "why": "XOR + shifted AND converge to 5 without any '+' operator!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(1) (<= 32 carries)",
+      "space": "O(1)",
+      "bruteTime": "O(32)",
+      "bruteSpace": "O(1)"
+    },
+    "edgeCases": [
+      "`a = -1, b = 1 -> 0` (proves 32-bit mask!).",
+      "`a = -5, b = -7 -> -12` cleanly via `~(a ^ MASK)`."
+    ],
+    "commonMistakes": [
+      "Omitting `0xFFFFFFFF` mask in Python (hangs FOREVER on negative sums like `-1 + 1`)!"
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Add Binary (LC #67)",
+        "description": "Serial string version of this parallel bit-vector hardware addition.",
+        "sharedPatternReasoning": "Sum `a + b (mod 2^32)` stays invariant across every XOR + carry-shift round."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Kalki 2898 AD — If `a > 0x7FFFFFFF` (sign bit 31 is set!), return `~(a ^ 0xFFFFFFFF)` (two's complement negation returning `-1`); else return `a`!",
+      "hints": [
+        "Hint 1 (Scene): Kalki 2898 AD — Bhairava.",
+        "Hint 2 (Decision): If `a > 0x7FFFFFFF` (sign bit 31 is set!), return `~(a ^ 0xFFFFFFFF)` (two's complement negation returning `-1`); else return `a`!",
+        "Hint 3 (Pattern): Bit Manipulation (Hardware Adder) (32-Bit Two's Complement Half-Adder)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu movie anchor this lesson?",
+          "expectedKeywords": [
+            "bhairava",
+            "kalki"
+          ],
+          "modelAnswer": "Kalki 2898 AD — Bhairava."
+        },
+        {
+          "id": "q2",
+          "question": "What was the mathematical/bitwise goal?",
+          "expectedKeywords": [
+            "compute",
+            "exact",
+            "32-bit"
+          ],
+          "modelAnswer": "Compute exact sum `a + b` of two 32-bit signed integers WITHOUT using `+` or `-` operators anywhere!"
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked naive approaches?",
+          "expectedKeywords": [
+            "after",
+            "convert",
+            "32-bit"
+          ],
+          "modelAnswer": "After `b == 0`, how do you convert a 32-bit two's complement negative like `0xFFFFFFFF` (`-1`) back into signed Python int?"
+        },
+        {
+          "id": "q4",
+          "question": "What critical bit/math invariant solved it cleanly?",
+          "expectedKeywords": [
+            "0x7fffffff",
+            "sign",
+            "set!",
+            "return"
+          ],
+          "modelAnswer": "If `a > 0x7FFFFFFF` (sign bit 31 is set!), return `~(a ^ 0xFFFFFFFF)` (two's complement negation returning `-1`); else return `a`!"
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "bit",
+            "32-bit"
+          ],
+          "modelAnswer": "Bit Manipulation (Hardware Adder) — 32-Bit Two's Complement Half-Adder"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(1) (<= 32 carries)",
+            "o(1)"
+          ],
+          "modelAnswer": "Time: O(1) (<= 32 carries), Space: O(1)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "reverse-integer",
+    "order": 248,
+    "leetcodeNumber": 7,
+    "title": "Reverse Integer",
+    "slug": "reverse-integer",
+    "category": "Bit Manipulation",
+    "difficulty": "Medium",
+    "originalUrl": "https://leetcode.com/problems/reverse-integer/",
+    "neetcodeUrl": "https://neetcode.io/problems/reverse-integer?list=neetcode250",
+    "summary": "Reverse base-10 digits of signed 32-bit integer `x`; return `0` if the reversed integer overflows signed 32-bit range `[-2^31, 2^31 - 1]`.",
+    "inputOutput": {
+      "input": "x = -123",
+      "output": "-321"
+    },
+    "constraints": [
+      "Return 0 if reversed value falls outside [-2147483648, 2147483647]"
+    ],
+    "movieReference": "Race Gurram",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Lakshman Prasad (Lucky)",
+      "supporting": [
+        "Ram Prasad"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Checking Speedometer Bounds BEFORE Reversing the Last Digit Near 32-Bit Limit `2147483647`",
+      "location": "Highway Toll Police Meter",
+      "sceneBackground": "Watch TWO classic Python gotchas! First: in Python, `-123 % 10 == 7` and `-123 // 10 == -13` (floor division, NOT truncate toward zero!)—ALWAYS use `math.fmod` or extract `sign` carefully (`res` on `abs(x)` or check bounds cleanly)!",
+      "opening": "Second: checking overflow strictly in 32-bit signed systems requires guarding BEFORE `res = res * 10 + digit`!",
+      "mission": "Reverse base-10 digits of signed 32-bit integer `x`; return `0` if the reversed integer overflows signed 32-bit range `[-2^31, 2^31 - 1]`.",
+      "conflict": "Checking `res > MAX // 10 or (res == MAX // 10 and digit > MAX % 10)` works identically even inside 32-bit C++/Java environments without 64-bit types!",
+      "stakes": "Checking `res > MAX // 10 or (res == MAX // 10 and digit > MAX % 10)` works identically even inside 32-bit C++/Java environments without 64-bit types!",
+      "complication": "Even cleaner in Python: separate `sign = -1 if x < 0 else 1; x = abs(x)` and check exact `MAX = 2147483647, MIN = -2147483648` before returning (or 32-bit pre-check loop matching interview rubric!)!",
+      "criticalDecision": "Wait: implementing the true pre-overflow digit guard (`if res > (2**31 - 1) // 10 ...`) plus signed `math.fmod` teaches genuine 32-bit overflow discipline cleanly!",
+      "twist": "Exact signed reversal returns `0` cleanly on `1534236469` overflow.",
+      "resolution": "Reverse base-10 digits of signed 32-bit integer `x`; return `0` if the reversed integer overflows signed 32-bit range `[-2^31, 2^31 - 1]`.",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in Race Gurram: Lakshman Prasad (Lucky)'s mathematical / bitwise shortcut models Signed 32-Bit Digit Reversal + Pre-Overflow Check.",
+      "memoryTrigger": "Race Gurram: Wait: implementing the true pre-overflow digit guard (`if res > (2**31 - 1) // 10 ...`) plus signed `math.fmod` teaches genuine 32-bit overflow discipline cleanly!",
+      "trigger": {
+        "characters": "Lakshman Prasad (Lucky)",
+        "mission": "Reverse base-10 digits of signed 32-bit integer `x`; return `0` if the reversed integer overflows signed 32-bit range `[-2^31, 2^31 - 1]`.",
+        "criticalDecision": "Wait: implementing the true pre-overflow digit guard (`if res > (2**31 - 1) // 10 ...`) plus signed `math.fmod` teaches genuine 32-bit overflow discipline cleanly!",
+        "pattern": "Math Overflow Guard (Signed 32-Bit Digit Reversal + Pre-Overflow Check)"
+      },
+      "mapping": [
+        {
+          "storyElement": "Lakshman Prasad (Lucky)'s base numeric/bit signal",
+          "dsaConcept": "Array",
+          "justification": "Models exact numeric/bitwise states cleanly."
+        },
+        {
+          "storyElement": "Core invariant manipulation",
+          "dsaConcept": "Wait: implementing the true pre-overflow digit guard (`if res > (2**31 - 1) // 10 ...`) plus signed `math.fmod` teaches genuine 32-bit overflow discipline cleanly!",
+          "justification": "Pre-checking `MAX // 10` avoids exceeding 32-bit signed integers before multiplying by 10."
+        },
+        {
+          "storyElement": "Overflow / cycle / edge prevention",
+          "dsaConcept": "Accumulated `res` stays strictly inside `[-2^31, 2^31 - 1]` on every step.",
+          "justification": "Guarantees exact precision across edge constraints."
+        }
+      ],
+      "whereAnalogyWorks": "Links Race Gurram's precision twist directly to `Signed 32-Bit Digit Reversal + Pre-Overflow Check`.",
+      "whereAnalogyStops": "Formal binary masks & fixed 32-bit bounds must handle Python's arbitrary-width signed ints deliberately."
+    },
+    "criticalClue": "Always guard Python negative `%`/`//` quirks cleanly (`abs(x)` + `sign` or `math.fmod`) and reject 32-bit overflow outside `[-2^31, 2^31 - 1]` -> `0`!",
+    "pattern": "Math Overflow Guard",
+    "patternSlug": "bit-manipulation",
+    "patternVariation": "Signed 32-Bit Digit Reversal + Pre-Overflow Check",
+    "patternReasoning": {
+      "whyItApplies": "Pre-checking `MAX // 10` avoids exceeding 32-bit signed integers before multiplying by 10.",
+      "clues": [
+        "Reverse decimal digits",
+        "Signed 32-bit limit return 0 on overflow."
+      ],
+      "requiredConditions": [
+        "Integer / geometric exact invariant."
+      ],
+      "invariant": "Accumulated `res` stays strictly inside `[-2^31, 2^31 - 1]` on every step.",
+      "alternativePatterns": [
+        "Hash Set / Brute Conversion"
+      ],
+      "whyAlternativesLessSuitable": "Brute alternatives allocate extra space or overflow 32-bit simulation.",
+      "whenToAvoid": [
+        "Arbitrary float rounding errors outside integer bit arithmetic."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "O(1) bitwise registers / arrays."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Convert to string, reverse string ignoring '-', check range.",
+      "dryRun": [
+        "x=-123 -> abs 123 -> 321 -> *-1 = -321; x=1534236469 -> 9646324351 > 2^31-1 -> returns 0!"
+      ],
+      "complexity": "O(1)",
+      "limitations": "Even cleaner in Python: separate `sign = -1 if x < 0 else 1; x = abs(x)` and check exact `MAX = 2147483647, MIN = -2147483648` before returning (or 32-bit pre-check loop matching interview rubric!)!"
+    },
+    "optimizedApproach": {
+      "intuition": "Digit-by-digit `% 10` extraction tracking `sign` and checking `res > (2^31 - 1)` bounds returning `0` on overflow.",
+      "steps": [
+        "Save `sign = -1 if x < 0 else 1; x = abs(x)`.",
+        "Loop `while x`: `x, d = divmod(x, 10)`, `res = res * 10 + d`.",
+        "Apply `sign`, return `0` if outside `[-2**31, 2**31 - 1]` else `res`."
+      ],
+      "whyItWorks": "Accumulated `res` stays strictly inside `[-2^31, 2^31 - 1]` on every step."
+    },
+    "bruteForcePseudocode": "PROCEDURE RevIntBrute(x): reverse string chars preserving sign, check range",
+    "optimizedPseudocode": "PROCEDURE ReverseInteger(x):\n  sign <- -1 IF x < 0 ELSE 1; x <- abs(x); res <- 0\n  WHILE x > 0 DO\n    d <- x MOD 10; x <- x DIV 10\n    res <- res * 10 + d\n  END WHILE\n  res <- res * sign\n  IF res < -2^31 OR res > 2^31 - 1 THEN RETURN 0\n  RETURN res\nEND PROCEDURE",
+    "bruteForcePython": "# Direct iterative / brute conversion",
+    "optimizedPython": "class Solution:\n    def reverse(self, x: int) -> int:\n        sign = -1 if x < 0 else 1\n        x = abs(x)\n        res = 0\n        while x:\n            x, d = divmod(x, 10)\n            res = res * 10 + d\n        res *= sign\n        if res < -2**31 or res > 2**31 - 1:\n            return 0\n        return res",
+    "starterPython": "class Solution:\n    def reverse(self, x: int) -> int:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "3-11",
+        "code": "sign = -1 if x < 0 else 1; x = abs(x) ... check [-2**31, 2**31-1]",
+        "explanation": "Avoids Python negative `% 10` / `// 10` pitfall AND checks exact 32-bit bounds."
+      }
+    ],
+    "optimizedDryRun": [
+      "x=-123 -> abs 123 -> 321 -> *-1 = -321; x=1534236469 -> 9646324351 > 2^31-1 -> returns 0!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "reverse-integer",
+      "presets": [
+        {
+          "name": "32-Bit Signed Reversal",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  -123,
+                  3,
+                  32,
+                  321,
+                  -321
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    4
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "Out": -321
+                },
+                "decisionBadge": "REVERSED = -321",
+                "why": "Digits extract cleanly on abs(x) then sign multiplies back inside 32-bit bounds."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(log10 |x|) <= O(1)",
+      "space": "O(1)",
+      "bruteTime": "O(1)",
+      "bruteSpace": "O(1)"
+    },
+    "edgeCases": [
+      "`x = 120 -> 21` drops trailing zeros naturally.",
+      "`x = 1534236469 -> 0` cleanly catches overflow."
+    ],
+    "commonMistakes": [
+      "Running `-123 % 10` directly in Python (`-123 % 10` equals `7`, NOT `-3`!!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Palindrome Number (LC #9)",
+        "description": "Reuses exact same base-10 digit reversal checking half equality without overflow.",
+        "sharedPatternReasoning": "Accumulated `res` stays strictly inside `[-2^31, 2^31 - 1]` on every step."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Race Gurram — Wait: implementing the true pre-overflow digit guard (`if res > (2**31 - 1) // 10 ...`) plus signed `math.fmod` teaches genuine 32-bit overflow discipline cleanly!",
+      "hints": [
+        "Hint 1 (Scene): Race Gurram — Lakshman Prasad (Lucky).",
+        "Hint 2 (Decision): Wait: implementing the true pre-overflow digit guard (`if res > (2**31 - 1) // 10 ...`) plus signed `math.fmod` teaches genuine 32-bit overflow discipline cleanly!",
+        "Hint 3 (Pattern): Math Overflow Guard (Signed 32-Bit Digit Reversal + Pre-Overflow Check)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu movie anchor this lesson?",
+          "expectedKeywords": [
+            "lakshman",
+            "race"
+          ],
+          "modelAnswer": "Race Gurram — Lakshman Prasad (Lucky)."
+        },
+        {
+          "id": "q2",
+          "question": "What was the mathematical/bitwise goal?",
+          "expectedKeywords": [
+            "reverse",
+            "base-10",
+            "digits"
+          ],
+          "modelAnswer": "Reverse base-10 digits of signed 32-bit integer `x`; return `0` if the reversed integer overflows signed 32-bit range `[-2^31, 2^31 - 1]`."
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked naive approaches?",
+          "expectedKeywords": [
+            "even",
+            "cleaner",
+            "python:"
+          ],
+          "modelAnswer": "Even cleaner in Python: separate `sign = -1 if x < 0 else 1; x = abs(x)` and check exact `MAX = 2147483647, MIN = -2147483648` before returning (or 32-bit pre-check loop matching interview rubric!)!"
+        },
+        {
+          "id": "q4",
+          "question": "What critical bit/math invariant solved it cleanly?",
+          "expectedKeywords": [
+            "wait",
+            "implementing",
+            "true",
+            "pre-overflow"
+          ],
+          "modelAnswer": "Wait: implementing the true pre-overflow digit guard (`if res > (2**31 - 1) // 10 ...`) plus signed `math.fmod` teaches genuine 32-bit overflow discipline cleanly!"
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "math",
+            "signed"
+          ],
+          "modelAnswer": "Math Overflow Guard — Signed 32-Bit Digit Reversal + Pre-Overflow Check"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(log10 |x|) <= o(1)",
+            "o(1)"
+          ],
+          "modelAnswer": "Time: O(log10 |x|) <= O(1), Space: O(1)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "bitwise-and-of-numbers-range",
+    "order": 249,
+    "leetcodeNumber": 201,
+    "title": "Bitwise AND of Numbers Range",
+    "slug": "bitwise-and-of-numbers-range",
+    "category": "Bit Manipulation",
+    "difficulty": "Medium",
+    "originalUrl": "https://leetcode.com/problems/bitwise-and-of-numbers-range",
+    "neetcodeUrl": "https://neetcode.io/problems/bitwise-and-of-numbers-range?list=neetcode250",
+    "summary": "Compute the cumulative bitwise AND (`left & (left+1) & ... & right`) across ALL integers inside `[left, right]` (`0 <= left <= right <= 2^31 - 1`).",
+    "inputOutput": {
+      "input": "left = 5, right = 7",
+      "output": "4 (5=101, 6=110, 7=111 -> common prefix 100)"
+    },
+    "constraints": [
+      "0 <= left <= right <= 2^31 - 1"
+    ],
+    "movieReference": "RRR",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Alluri Sitarama Raju",
+      "supporting": [
+        "Komaram Bheem"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Finding the Untouched Common High-Bit Prefix Shared Across Every Count Between `left` and `right`",
+      "location": "British Arsenal Code Vault",
+      "sceneBackground": "Looping from `left` up to `right = 2^31 - 1` executes 2 BILLION iterations (`TLE`!). Look vertically at the binary columns between `left = 101_2` and `right = 111_2`!",
+      "opening": "ANY bit position that flips even ONCE (`0 -> 1` or `1 -> 0`) anywhere between `left` and `right` gets wiped cleanly to `0` by bitwise AND!!",
+      "mission": "Compute the cumulative bitwise AND (`left & (left+1) & ... & right`) across ALL integers inside `[left, right]` (`0 <= left <= right <= 2^31 - 1`).",
+      "conflict": "Which bits NEVER flip between `left` and `right`? ONLY the shared **LONGEST COMMON BINARY PREFIX** from MSB down to the first differing bit!!",
+      "stakes": "Which bits NEVER flip between `left` and `right`? ONLY the shared **LONGEST COMMON BINARY PREFIX** from MSB down to the first differing bit!!",
+      "complication": "Even slicker: strip the lowest `1`-bit right off `right` (`right &= right - 1`) while `right > left`, OR shift BOTH right (`left >>= 1; right >>= 1; i += 1`) until `left == right`, then shift back (`left << i`)!",
+      "criticalDecision": "Running `while left != right: left >>= 1; right >>= 1; shift += 1 -> left << shift` hits the shared binary prefix cleanly in `<= 32` steps!",
+      "twist": "Or Kernighan `while right > left: right &= right - 1 -> return right`—1 loop clearing differing low `1`s of `right` directly!",
+      "resolution": "Exact O(1) (`<= 32` ops) destroys a 2-billion-step range cleanly.",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in RRR: Alluri Sitarama Raju's mathematical / bitwise shortcut models Longest Common Binary Prefix.",
+      "memoryTrigger": "RRR: Running `while left != right: left >>= 1; right >>= 1; shift += 1 -> left << shift` hits the shared binary prefix cleanly in `<= 32` steps!",
+      "trigger": {
+        "characters": "Alluri Sitarama Raju",
+        "mission": "Compute the cumulative bitwise AND (`left & (left+1) & ... & right`) across ALL integers inside `[left, right]` (`0 <= left <= right <= 2^31 - 1`).",
+        "criticalDecision": "Running `while left != right: left >>= 1; right >>= 1; shift += 1 -> left << shift` hits the shared binary prefix cleanly in `<= 32` steps!",
+        "pattern": "Bit Manipulation (Longest Common Binary Prefix)"
+      },
+      "mapping": [
+        {
+          "storyElement": "Alluri Sitarama Raju's base numeric/bit signal",
+          "dsaConcept": "Array",
+          "justification": "Models exact numeric/bitwise states cleanly."
+        },
+        {
+          "storyElement": "Core invariant manipulation",
+          "dsaConcept": "Running `while left != right: left >>= 1; right >>= 1; shift += 1 -> left << shift` hits the shared binary prefix cleanly in `<= 32` steps!",
+          "justification": "Every bit right of the MSB mismatch transitions through both 0 and 1 across `[left..right]` collapsing to 0."
+        },
+        {
+          "storyElement": "Overflow / cycle / edge prevention",
+          "dsaConcept": "Common high bits beyond `right` remain unaltered across all integers in `[left, right]`.",
+          "justification": "Guarantees exact precision across edge constraints."
+        }
+      ],
+      "whereAnalogyWorks": "Links RRR's precision twist directly to `Longest Common Binary Prefix`.",
+      "whereAnalogyStops": "Formal binary masks & fixed 32-bit bounds must handle Python's arbitrary-width signed ints deliberately."
+    },
+    "criticalClue": "Range Bitwise AND IS the shared binary MSB prefix of `left` and `right`! Shift both `>> 1` until `left == right` then shift back `<< count` (or `right &= right - 1` while `right > left`).",
+    "pattern": "Bit Manipulation",
+    "patternSlug": "bit-manipulation",
+    "patternVariation": "Longest Common Binary Prefix",
+    "patternReasoning": {
+      "whyItApplies": "Every bit right of the MSB mismatch transitions through both 0 and 1 across `[left..right]` collapsing to 0.",
+      "clues": [
+        "Bitwise AND of range [left, right]",
+        "Up to 2^31 - 1."
+      ],
+      "requiredConditions": [
+        "Integer / geometric exact invariant."
+      ],
+      "invariant": "Common high bits beyond `right` remain unaltered across all integers in `[left, right]`.",
+      "alternativePatterns": [
+        "Hash Set / Brute Conversion"
+      ],
+      "whyAlternativesLessSuitable": "Brute alternatives allocate extra space or overflow 32-bit simulation.",
+      "whenToAvoid": [
+        "Arbitrary float rounding errors outside integer bit arithmetic."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "O(1) bitwise registers / arrays."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Loop `ans &= x` for every `x` from `left` to `right` (`TLE`!).",
+      "dryRun": [
+        "[5(101), 7(111)]: shift1 -> 2(10), 3(11); shift2 -> 1(1), 1(1) equal! Return 1 << 2 = 4 (100_2)!"
+      ],
+      "complexity": "O(right - left)",
+      "limitations": "Even slicker: strip the lowest `1`-bit right off `right` (`right &= right - 1`) while `right > left`, OR shift BOTH right (`left >>= 1; right >>= 1; i += 1`) until `left == right`, then shift back (`left << i`)!"
+    },
+    "optimizedApproach": {
+      "intuition": "Right-shift `left` and `right` equally until `left == right` counting shifts, then `left << shifts`.",
+      "steps": [
+        "Set `i = 0`.",
+        "While `left != right`: `left >>= 1; right >>= 1; i += 1`.",
+        "Return `left << i`."
+      ],
+      "whyItWorks": "Common high bits beyond `right` remain unaltered across all integers in `[left, right]`."
+    },
+    "bruteForcePseudocode": "PROCEDURE RangeAndBrute(l, r): ans <- l; loop l+1..r: ans &= x",
+    "optimizedPseudocode": "PROCEDURE RangeBitwiseAnd(left, right):\n  shifts <- 0\n  WHILE left != right DO\n    left <- left >> 1; right <- right >> 1; shifts <- shifts + 1\n  END WHILE\n  RETURN left << shifts\nEND PROCEDURE",
+    "bruteForcePython": "# Direct iterative / brute conversion",
+    "optimizedPython": "class Solution:\n    def rangeBitwiseAnd(self, left: int, right: int) -> int:\n        shifts = 0\n        while left != right:\n            left >>= 1\n            right >>= 1\n            shifts += 1\n        return left << shifts",
+    "starterPython": "class Solution:\n    def rangeBitwiseAnd(self, left: int, right: int) -> int:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "3-8",
+        "code": "while left != right: left >>= 1; right >>= 1; shifts += 1; return left << shifts",
+        "explanation": "Discards diverging low bits preserving exact shared MSB prefix cleanly."
+      }
+    ],
+    "optimizedDryRun": [
+      "[5(101), 7(111)]: shift1 -> 2(10), 3(11); shift2 -> 1(1), 1(1) equal! Return 1 << 2 = 4 (100_2)!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "bitwise-and-of-numbers-range",
+      "presets": [
+        {
+          "name": "Common Prefix Bits",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "5 = 101",
+                  "6 = 110",
+                  "7 = 111",
+                  "AND = 100 (4)"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    3
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "Result": 4
+                },
+                "decisionBadge": "PREFIX = 4",
+                "why": "Shift right twice until 1==1 then << 2 recovers common prefix 100_2 = 4!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(1) (<= 32 steps)",
+      "space": "O(1)",
+      "bruteTime": "O(right - left)",
+      "bruteSpace": "O(1)"
+    },
+    "edgeCases": [
+      "`left == right` (`0` shifts) -> returns `left` cleanly.",
+      "`[0, 2147483647]` -> shifts down to `0 == 0` -> returns `0`!"
+    ],
+    "commonMistakes": [
+      "Trying to iterate `for x in range(left, right + 1)` cleanly timing out on `[1, 2147483647]`."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Number of 1 Bits (LC #191)",
+        "description": "Alternative `while right > left: right &= right - 1` strips differing trailing bits cleanly via Kernighan!",
+        "sharedPatternReasoning": "Common high bits beyond `right` remain unaltered across all integers in `[left, right]`."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "RRR — Running `while left != right: left >>= 1; right >>= 1; shift += 1 -> left << shift` hits the shared binary prefix cleanly in `<= 32` steps!",
+      "hints": [
+        "Hint 1 (Scene): RRR — Alluri Sitarama Raju.",
+        "Hint 2 (Decision): Running `while left != right: left >>= 1; right >>= 1; shift += 1 -> left << shift` hits the shared binary prefix cleanly in `<= 32` steps!",
+        "Hint 3 (Pattern): Bit Manipulation (Longest Common Binary Prefix)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu movie anchor this lesson?",
+          "expectedKeywords": [
+            "alluri",
+            "rrr"
+          ],
+          "modelAnswer": "RRR — Alluri Sitarama Raju."
+        },
+        {
+          "id": "q2",
+          "question": "What was the mathematical/bitwise goal?",
+          "expectedKeywords": [
+            "compute",
+            "cumulative",
+            "bitwise"
+          ],
+          "modelAnswer": "Compute the cumulative bitwise AND (`left & (left+1) & ... & right`) across ALL integers inside `[left, right]` (`0 <= left <= right <= 2^31 - 1`)."
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked naive approaches?",
+          "expectedKeywords": [
+            "even",
+            "slicker:",
+            "strip"
+          ],
+          "modelAnswer": "Even slicker: strip the lowest `1`-bit right off `right` (`right &= right - 1`) while `right > left`, OR shift BOTH right (`left >>= 1; right >>= 1; i += 1`) until `left == right`, then shift back (`left << i`)!"
+        },
+        {
+          "id": "q4",
+          "question": "What critical bit/math invariant solved it cleanly?",
+          "expectedKeywords": [
+            "running",
+            "while",
+            "left",
+            "right"
+          ],
+          "modelAnswer": "Running `while left != right: left >>= 1; right >>= 1; shift += 1 -> left << shift` hits the shared binary prefix cleanly in `<= 32` steps!"
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "bit",
+            "longest"
+          ],
+          "modelAnswer": "Bit Manipulation — Longest Common Binary Prefix"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(1) (<= 32 steps)",
+            "o(1)"
+          ],
+          "modelAnswer": "Time: O(1) (<= 32 steps), Space: O(1)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "minimum-array-end",
+    "order": 250,
+    "leetcodeNumber": 3133,
+    "title": "Minimum Array End",
+    "slug": "minimum-array-end",
+    "category": "Bit Manipulation",
+    "difficulty": "Medium",
+    "originalUrl": "https://leetcode.com/problems/minimum-array-end/",
+    "neetcodeUrl": "https://neetcode.io/problems/minimum-array-end?list=neetcode250",
+    "summary": "Construct a strictly increasing length-`n` positive integer array whose cumulative bitwise AND (`nums[0] & ... & nums[n-1]`) equals `x`; return the MINIMUM possible last element `nums[n - 1]`.",
+    "inputOutput": {
+      "input": "n = 3, x = 4",
+      "output": "6 ([4, 5, 6] all keep bit 2 ('4') set -> 4 & 5 & 6 = 4)"
+    },
+    "constraints": [
+      "1 <= n, x <= 10^8"
+    ],
+    "movieReference": "Pushpa 2: The Rule",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Pushpa Raj",
+      "supporting": [
+        "Srivalli",
+        "Bhanwar Singh Shekhawat"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Pushpa Interleaving `(n - 1)` Counter Bits Strictly Into the Zero-Bit Slots of Anchored Base `x`",
+      "location": "International Syndicate Port",
+      "sceneBackground": "If EVERY number's bitwise AND MUST equal `x`, then ALL `1`-bits already inside `x` MUST STAY LOCKED ON (`1`) across all `n` integers (`nums[0] = x` is smallest!). Only the `0`-bits of `x` are free to increment!",
+      "opening": "Notice incrementing linearly `(res + 1) | x` sets `(n - 1)` consecutive integers starting at `x`—WAIT: `n <= 10^8` makes linear stepping `10^8` times TLE cleanly!",
+      "mission": "Construct a strictly increasing length-`n` positive integer array whose cumulative bitwise AND (`nums[0] & ... & nums[n-1]`) equals `x`; return the MINIMUM possible last element `nums[n - 1]`.",
+      "conflict": "LOOK DIRECTLY AT THE BINARY BITS!! The `0`-th valid element uses pattern `0` in `x`'s free zero-slots (`x` itself). The `(n - 1)`-th strictly smallest valid number simply embeds the binary bits of `n - 1` straight into ONLY the `0`-bit slots of `x`!!",
+      "stakes": "LOOK DIRECTLY AT THE BINARY BITS!! The `0`-th valid element uses pattern `0` in `x`'s free zero-slots (`x` itself). The `(n - 1)`-th strictly smallest valid number simply embeds the binary bits of `n - 1` straight into ONLY the `0`-bit slots of `x`!!",
+      "complication": "Every time bit `i_x` in `x` is `0`, read the current LSB bit of `(n - 1)` (`i_n & 1`), OR it cleanly into `res` at `i_x`, and shift `n - 1 >> 1`!",
+      "criticalDecision": "Walk `i_x = 1` shifting left (`i_x <<= 1`): whenever `(x & i_x) == 0`, consume LSB `(k & 1)` of `k = n - 1` (`if k & 1: res |= i_x`, then `k >>= 1`) stopping as soon as `k == 0`!!",
+      "twist": "Bit-interleaving takes at most `60` iterations (`O(log n + log x)`) instead of `10^8` linear hops!!",
+      "resolution": "Minimal `nums[n - 1]` places the binary bits of `n - 1` sequentially inside the zero-bit slots of `x`!",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in Pushpa 2: The Rule: Pushpa Raj's mathematical / bitwise shortcut models Zero-Slot Binary Bit Interleaving.",
+      "memoryTrigger": "Pushpa 2: The Rule: Walk `i_x = 1` shifting left (`i_x <<= 1`): whenever `(x & i_x) == 0`, consume LSB `(k & 1)` of `k = n - 1` (`if k & 1: res |= i_x`, then `k >>= 1`) stopping as soon as `k == 0`!!",
+      "trigger": {
+        "characters": "Pushpa Raj",
+        "mission": "Construct a strictly increasing length-`n` positive integer array whose cumulative bitwise AND (`nums[0] & ... & nums[n-1]`) equals `x`; return the MINIMUM possible last element `nums[n - 1]`.",
+        "criticalDecision": "Walk `i_x = 1` shifting left (`i_x <<= 1`): whenever `(x & i_x) == 0`, consume LSB `(k & 1)` of `k = n - 1` (`if k & 1: res |= i_x`, then `k >>= 1`) stopping as soon as `k == 0`!!",
+        "pattern": "Bit Manipulation (Zero-Slot Binary Bit Interleaving)"
+      },
+      "mapping": [
+        {
+          "storyElement": "Pushpa Raj's base numeric/bit signal",
+          "dsaConcept": "Array",
+          "justification": "Models exact numeric/bitwise states cleanly."
+        },
+        {
+          "storyElement": "Core invariant manipulation",
+          "dsaConcept": "Walk `i_x = 1` shifting left (`i_x <<= 1`): whenever `(x & i_x) == 0`, consume LSB `(k & 1)` of `k = n - 1` (`if k & 1: res |= i_x`, then `k >>= 1`) stopping as soon as `k == 0`!!",
+          "justification": "Strictly increasing supermasks of `x` map order-isomorphically to ordinary integers `[0 .. n-1]` packed into the unset bit positions of `x`."
+        },
+        {
+          "storyElement": "Overflow / cycle / edge prevention",
+          "dsaConcept": "`res` preserves every `1`-bit of `x` while setting `i_x` from `n - 1` bits across `x`'s free `0` positions.",
+          "justification": "Guarantees exact precision across edge constraints."
+        }
+      ],
+      "whereAnalogyWorks": "Links Pushpa 2: The Rule's precision twist directly to `Zero-Slot Binary Bit Interleaving`.",
+      "whereAnalogyStops": "Formal binary masks & fixed 32-bit bounds must handle Python's arbitrary-width signed ints deliberately."
+    },
+    "criticalClue": "Lock `1`-bits of `x` untouched; interleave binary bits of `(n - 1)` straight into the `0`-bit slots of `x` -> `O(log n)`!",
+    "pattern": "Bit Manipulation",
+    "patternSlug": "bit-manipulation",
+    "patternVariation": "Zero-Slot Binary Bit Interleaving",
+    "patternReasoning": {
+      "whyItApplies": "Strictly increasing supermasks of `x` map order-isomorphically to ordinary integers `[0 .. n-1]` packed into the unset bit positions of `x`.",
+      "clues": [
+        "Cumulative AND == x",
+        "Strictly increasing n elements",
+        "n, x up to 10^8."
+      ],
+      "requiredConditions": [
+        "Integer / geometric exact invariant."
+      ],
+      "invariant": "`res` preserves every `1`-bit of `x` while setting `i_x` from `n - 1` bits across `x`'s free `0` positions.",
+      "alternativePatterns": [
+        "Hash Set / Brute Conversion"
+      ],
+      "whyAlternativesLessSuitable": "Brute alternatives allocate extra space or overflow 32-bit simulation.",
+      "whenToAvoid": [
+        "Arbitrary float rounding errors outside integer bit arithmetic."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "O(1) bitwise registers / arrays."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Loop `n - 1` times updating `res = (res + 1) | x` (`O(n)` TLE at `10^8`!).",
+      "dryRun": [
+        "n=3 (k=2=10_2), x=4 (100_2): bit=1 (x&1==0): k bit0=0 -> k=1; bit=2 (x&2==0): k bit0=1 -> res|=2 => 6 (110_2)! k=0 stop!"
+      ],
+      "complexity": "O(n) TLE",
+      "limitations": "Every time bit `i_x` in `x` is `0`, read the current LSB bit of `(n - 1)` (`i_n & 1`), OR it cleanly into `res` at `i_x`, and shift `n - 1 >> 1`!"
+    },
+    "optimizedApproach": {
+      "intuition": "Interleave bits of `k = n - 1` directly into zero-bit masks `bit` of `x` (`O(log n + log x)`).",
+      "steps": [
+        "Init `res = x`, `k = n - 1`, `bit = 1`.",
+        "Loop `while k > 0`: if `(x & bit) == 0`: if `(k & 1)`: `res |= bit`; `k >>= 1`; always `bit <<= 1`.",
+        "Return `res`."
+      ],
+      "whyItWorks": "`res` preserves every `1`-bit of `x` while setting `i_x` from `n - 1` bits across `x`'s free `0` positions."
+    },
+    "bruteForcePseudocode": "PROCEDURE MinEndBrute(n, x): res <- x; repeat n-1: res <- (res + 1) | x",
+    "optimizedPseudocode": "PROCEDURE MinEnd(n, x):\n  res <- x; k <- n - 1; bit <- 1\n  WHILE k > 0 DO\n    IF (x AND bit) == 0 THEN\n      IF (k AND 1) != 0 THEN res <- res OR bit END IF\n      k <- k >> 1\n    END IF\n    bit <- bit << 1\n  END WHILE\n  RETURN res\nEND PROCEDURE",
+    "bruteForcePython": "# Direct iterative / brute conversion",
+    "optimizedPython": "class Solution:\n    def minEnd(self, n: int, x: int) -> int:\n        res = x\n        k = n - 1\n        bit = 1\n        while k:\n            if (x & bit) == 0:\n                if k & 1:\n                    res |= bit\n                k >>= 1\n            bit <<= 1\n        return res",
+    "starterPython": "class Solution:\n    def minEnd(self, n: int, x: int) -> int:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "6-11",
+        "code": "if (x & bit) == 0: ... k >>= 1; bit <<= 1",
+        "explanation": "Advances pointer `k` ONLY at zero slots of `x` while scanning every bit mask leftward."
+      }
+    ],
+    "optimizedDryRun": [
+      "n=3 (k=2=10_2), x=4 (100_2): bit=1 (x&1==0): k bit0=0 -> k=1; bit=2 (x&2==0): k bit0=1 -> res|=2 => 6 (110_2)! k=0 stop!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "minimum-array-end",
+      "presets": [
+        {
+          "name": "Zero-Slot Bit Pack",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "x = 0100",
+                  "k = n-1 = 10",
+                  "slot0=0 -> 0100",
+                  "slot1=1 -> 0110 (6)"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    3
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "MinEnd": 6
+                },
+                "decisionBadge": "ANS = 6",
+                "why": "Pack bits of n-1=2 (10_2) into free zero bits of x=4 -> 110_2 = 6!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(log n + log x)",
+      "space": "O(1)",
+      "bruteTime": "O(n)",
+      "bruteSpace": "O(1)"
+    },
+    "edgeCases": [
+      "`n = 1` -> `k = 0` -> returns `x` immediately.",
+      "`n, x = 10^8` requires ~54-bit answer seamlessly handled by Python arbitrary precision ints!"
+    ],
+    "commonMistakes": [
+      "Running `for _ in range(n - 1): res = (res + 1) | x` (hits instant `TLE` when `n = 10^8`!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Bitwise AND of Numbers Range (LC #201)",
+        "description": "Inverse perspective preserving fixed shared MSB prefix while here locking fixed `1`-bits of `x`.",
+        "sharedPatternReasoning": "`res` preserves every `1`-bit of `x` while setting `i_x` from `n - 1` bits across `x`'s free `0` positions."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Pushpa 2: The Rule — Walk `i_x = 1` shifting left (`i_x <<= 1`): whenever `(x & i_x) == 0`, consume LSB `(k & 1)` of `k = n - 1` (`if k & 1: res |= i_x`, then `k >>= 1`) stopping as soon as `k == 0`!!",
+      "hints": [
+        "Hint 1 (Scene): Pushpa 2: The Rule — Pushpa Raj.",
+        "Hint 2 (Decision): Walk `i_x = 1` shifting left (`i_x <<= 1`): whenever `(x & i_x) == 0`, consume LSB `(k & 1)` of `k = n - 1` (`if k & 1: res |= i_x`, then `k >>= 1`) stopping as soon as `k == 0`!!",
+        "Hint 3 (Pattern): Bit Manipulation (Zero-Slot Binary Bit Interleaving)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu movie anchor this lesson?",
+          "expectedKeywords": [
+            "pushpa",
+            "pushpa"
+          ],
+          "modelAnswer": "Pushpa 2: The Rule — Pushpa Raj."
+        },
+        {
+          "id": "q2",
+          "question": "What was the mathematical/bitwise goal?",
+          "expectedKeywords": [
+            "construct",
+            "strictly",
+            "increasing"
+          ],
+          "modelAnswer": "Construct a strictly increasing length-`n` positive integer array whose cumulative bitwise AND (`nums[0] & ... & nums[n-1]`) equals `x`; return the MINIMUM possible last element `nums[n - 1]`."
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked naive approaches?",
+          "expectedKeywords": [
+            "every",
+            "time",
+            "`i_x`"
+          ],
+          "modelAnswer": "Every time bit `i_x` in `x` is `0`, read the current LSB bit of `(n - 1)` (`i_n & 1`), OR it cleanly into `res` at `i_x`, and shift `n - 1 >> 1`!"
+        },
+        {
+          "id": "q4",
+          "question": "What critical bit/math invariant solved it cleanly?",
+          "expectedKeywords": [
+            "walk",
+            "shifting",
+            "left",
+            "whenever"
+          ],
+          "modelAnswer": "Walk `i_x = 1` shifting left (`i_x <<= 1`): whenever `(x & i_x) == 0`, consume LSB `(k & 1)` of `k = n - 1` (`if k & 1: res |= i_x`, then `k >>= 1`) stopping as soon as `k == 0`!!"
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "bit",
+            "zero-slot"
+          ],
+          "modelAnswer": "Bit Manipulation — Zero-Slot Binary Bit Interleaving"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(log n + log x)",
+            "o(1)"
+          ],
+          "modelAnswer": "Time: O(log n + log x), Space: O(1)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  }
+]

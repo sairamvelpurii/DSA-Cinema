@@ -1,0 +1,2390 @@
+[
+  {
+    "movieId": "akhanda",
+    "order": 1,
+    "title": "Akhanda",
+    "releaseYear": 2021,
+    "genre": "Action Drama",
+    "themes": [
+      "Dual Identity",
+      "Dharma",
+      "Threshold Defense"
+    ],
+    "characters": [
+      {
+        "name": "Akhanda Rudra Sikandar Aghora",
+        "role": "Fierce Protector",
+        "traits": "Unstoppable guardian"
+      },
+      {
+        "name": "Murali Krishna",
+        "role": "Village Reformer",
+        "traits": "Compassionate twin"
+      },
+      {
+        "name": "Saranya",
+        "role": "District Collector",
+        "traits": "Moral ally"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Dual Identity Intervention",
+        "summary": "Murali Krishna and his Aghori twin Akhanda embody balanced opposites stepping in when a boundary is crossed.",
+        "charactersInvolved": [
+          "Akhanda",
+          "Murali Krishna"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "sarrainodu",
+    "order": 2,
+    "title": "Sarrainodu",
+    "releaseYear": 2016,
+    "genre": "Action",
+    "themes": [
+      "Eliminating Corruption",
+      "Direct Confrontation"
+    ],
+    "characters": [
+      {
+        "name": "Gana",
+        "role": "Ex-Military Protector",
+        "traits": "Direct action against injustice"
+      },
+      {
+        "name": "Vairam Dhanush",
+        "role": "Antagonist",
+        "traits": "Corrupt power broker"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Gana's Confrontation Protocol",
+        "summary": "Gana targets only the true culprit directly instead of wasting energy on distractions.",
+        "charactersInvolved": [
+          "Gana",
+          "Vairam Dhanush"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "race-gurram",
+    "order": 3,
+    "title": "Race Gurram",
+    "releaseYear": 2014,
+    "genre": "Action Comedy",
+    "themes": [
+      "Two Brothers",
+      "Complementary Extremes",
+      "Race Timing"
+    ],
+    "characters": [
+      {
+        "name": "Lakshman Prasad (Lucky)",
+        "role": "Carefree Brother",
+        "traits": "Unconventional street smarts"
+      },
+      {
+        "name": "Ram Prasad",
+        "role": "Strict IPS Officer",
+        "traits": "Methodical rules"
+      },
+      {
+        "name": "Maddali Siva Reddy",
+        "role": "Antagonist",
+        "traits": "Political rival"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Lucky vs Ram Coordination",
+        "summary": "Opposing temperaments (carefree speed vs strict order) eventually align against a shared threat.",
+        "charactersInvolved": [
+          "Lucky",
+          "Ram Prasad",
+          "Maddali Siva Reddy"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "temper",
+    "order": 4,
+    "title": "Temper",
+    "releaseYear": 2015,
+    "genre": "Crime Action",
+    "themes": [
+      "Transformation",
+      "Moral Inversion",
+      "Evidence Reversal"
+    ],
+    "characters": [
+      {
+        "name": "Inspector Daya",
+        "role": "Corrupt Cop Turned Redeemer",
+        "traits": "Sharp turnaround"
+      },
+      {
+        "name": "Shanvi",
+        "role": "Witness/Love Interest",
+        "traits": "Moral catalyst"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Daya's Courtroom Turnaround",
+        "summary": "Daya flips his own hidden evidence trail upside down to expose the syndicate from within.",
+        "charactersInvolved": [
+          "Inspector Daya"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "mirchi",
+    "order": 5,
+    "title": "Mirchi",
+    "releaseYear": 2013,
+    "genre": "Action Drama",
+    "themes": [
+      "Bridging Rival Factions",
+      "Conflict Resolution"
+    ],
+    "characters": [
+      {
+        "name": "Jai",
+        "role": "Peace-Seeking Heir",
+        "traits": "Calm negotiator"
+      },
+      {
+        "name": "Deva",
+        "role": "Clan Patriarch",
+        "traits": "Fierce pride"
+      },
+      {
+        "name": "Vennela",
+        "role": "Bridge Between Families",
+        "traits": "Warmth"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Uniting Two Warring Clans",
+        "summary": "Jai steps smoothly into a hostile village network and resolves feuds without escalating cycles.",
+        "charactersInvolved": [
+          "Jai",
+          "Deva"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "gabbar-singh",
+    "order": 6,
+    "title": "Gabbar Singh",
+    "releaseYear": 2012,
+    "genre": "Action Comedy",
+    "themes": [
+      "Fearless Enforcement",
+      "Antakshari Chaos Control"
+    ],
+    "characters": [
+      {
+        "name": "Venkataratnam Naidu (Gabbar Singh)",
+        "role": "Eccentric Police Inspector",
+        "traits": "Unpredictable tactics"
+      },
+      {
+        "name": "Siddhappa Naidu",
+        "role": "Antagonist",
+        "traits": "Local strongman"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Police Station Antakshari",
+        "summary": "Gabbar Singh turns rigid confrontation into rhythmic turn-taking discipline.",
+        "charactersInvolved": [
+          "Gabbar Singh"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "dookudu",
+    "order": 7,
+    "title": "Dookudu",
+    "releaseYear": 2011,
+    "genre": "Action Comedy",
+    "themes": [
+      "Staged Reality",
+      "Controlled Simulation"
+    ],
+    "characters": [
+      {
+        "name": "Ajay Kumar",
+        "role": "Undercover IPS Officer",
+        "traits": "Master of controlled deception"
+      },
+      {
+        "name": "Shankar Narayana",
+        "role": "Recovering Father",
+        "traits": "Fragile health"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "The Staged House Illusion",
+        "summary": "Ajay runs an elaborate controlled state machine around his recovering father so no jarring shock breaks his invariant.",
+        "charactersInvolved": [
+          "Ajay Kumar",
+          "Shankar Narayana"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "businessman",
+    "order": 8,
+    "title": "Businessman",
+    "releaseYear": 2012,
+    "genre": "Crime Drama",
+    "themes": [
+      "Scaling Networks",
+      "Dominance"
+    ],
+    "characters": [
+      {
+        "name": "Vijay Surya",
+        "role": "Ruthless Strategist",
+        "traits": "Hyper-ambitious planner"
+      },
+      {
+        "name": "Jaidev",
+        "role": "Corrupt Politician",
+        "traits": "Rival"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Surya's Citywide Expansion",
+        "summary": "Surya rapidly builds local nodes in Mumbai into a connected hierarchy.",
+        "charactersInvolved": [
+          "Vijay Surya"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "pokiri",
+    "order": 9,
+    "title": "Pokiri",
+    "releaseYear": 2006,
+    "genre": "Crime Thriller",
+    "themes": [
+      "Undercover Double Life",
+      "Hidden Root Truth"
+    ],
+    "characters": [
+      {
+        "name": "Pandu / Krishna Manohar IPS",
+        "role": "Undercover Police Officer",
+        "traits": "Lives inside enemy graph"
+      },
+      {
+        "name": "Ali Bhai",
+        "role": "Crime Boss",
+        "traits": "International gangster"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "The Identity Reveal",
+        "summary": "Pandu operates inside Ali Bhai's syndicate until every connection is mapped and his true IPS identity drops the trap.",
+        "charactersInvolved": [
+          "Pandu / Krishna Manohar IPS",
+          "Ali Bhai"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "tholi-prema",
+    "order": 10,
+    "title": "Tholi Prema",
+    "releaseYear": 1998,
+    "genre": "Romance",
+    "themes": [
+      "Memory",
+      "Missed Connections",
+      "Matching Paths"
+    ],
+    "characters": [
+      {
+        "name": "Balu",
+        "role": "Dreamy Young Man",
+        "traits": "Devoted"
+      },
+      {
+        "name": "Anu",
+        "role": "Graceful Student",
+        "traits": "Thoughtful"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Taj Mahal Model & Train Farewell",
+        "summary": "Balu and Anu repeatedly intersect and narrow distance across missed encounters.",
+        "charactersInvolved": [
+          "Balu",
+          "Anu"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "manmadhudu",
+    "order": 11,
+    "title": "Manmadhudu",
+    "releaseYear": 2002,
+    "genre": "Romantic Comedy",
+    "themes": [
+      "Strict Filtering",
+      "Pair Compatibility"
+    ],
+    "characters": [
+      {
+        "name": "Abhiram",
+        "role": "Advertising Executive",
+        "traits": "Skeptical perfectionist"
+      },
+      {
+        "name": "Harika",
+        "role": "Creative Colleague",
+        "traits": "Resilient and witty"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Paris Office Pairing",
+        "summary": "Abhiram initially rejects every candidate until forced collaboration in Paris reveals unexpected alignment with Harika.",
+        "charactersInvolved": [
+          "Abhiram",
+          "Harika"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "arya",
+    "order": 12,
+    "title": "Arya",
+    "releaseYear": 2004,
+    "genre": "Romantic Drama",
+    "themes": [
+      "Unconditional Persistence",
+      "Triangle Dynamics"
+    ],
+    "characters": [
+      {
+        "name": "Arya",
+        "role": "Free-Spirited Student",
+        "traits": "Fearless devotion"
+      },
+      {
+        "name": "Geetha",
+        "role": "College Student",
+        "traits": "Conflicted"
+      },
+      {
+        "name": "Ajay",
+        "role": "Possessive Rival",
+        "traits": "Controlling"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "One-Sided Triangle",
+        "summary": "Arya calmly navigates every trap Ajay sets without losing composure.",
+        "charactersInvolved": [
+          "Arya",
+          "Geetha",
+          "Ajay"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "geetha-govindam",
+    "order": 13,
+    "title": "Geetha Govindam",
+    "releaseYear": 2018,
+    "genre": "Romantic Comedy",
+    "themes": [
+      "Misunderstanding",
+      "Correcting States"
+    ],
+    "characters": [
+      {
+        "name": "Vijay Govind",
+        "role": "Sincere Lecturer",
+        "traits": "Anxious over-thinker"
+      },
+      {
+        "name": "Geetha",
+        "role": "Sharp, Principled Woman",
+        "traits": "Distrusts excuses"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Bus Journey & Kakinada Cleanup",
+        "summary": "Govind works step by step to undo a single catastrophic misunderstanding without making excuses.",
+        "charactersInvolved": [
+          "Vijay Govind",
+          "Geetha"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "arjun-reddy",
+    "order": 14,
+    "title": "Arjun Reddy",
+    "releaseYear": 2017,
+    "genre": "Drama",
+    "themes": [
+      "Volatile Extremes",
+      "Threshold Collapse"
+    ],
+    "characters": [
+      {
+        "name": "Dr. Arjun Reddy Deshmukh",
+        "role": "Brilliant Surgeon",
+        "traits": "Extreme intensity"
+      },
+      {
+        "name": "Preethi Shetty",
+        "role": "Medical Student",
+        "traits": "Calm anchor"
+      },
+      {
+        "name": "Shiva",
+        "role": "Loyal Best Friend",
+        "traits": "Stabilizing voice"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Shiva's Grounding Intervention",
+        "summary": "Whenever Arjun spirals out of bounds, Shiva acts as the steady invariant pulling him back before total collapse.",
+        "charactersInvolved": [
+          "Arjun Reddy",
+          "Shiva"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "jersey",
+    "order": 15,
+    "title": "Jersey",
+    "releaseYear": 2019,
+    "genre": "Sports Drama",
+    "themes": [
+      "Comeback Under Constraints",
+      "Window of Opportunity"
+    ],
+    "characters": [
+      {
+        "name": "Arjun",
+        "role": "36-Year-Old Cricketer",
+        "traits": "Relentless grit"
+      },
+      {
+        "name": "Sarah",
+        "role": "Wife",
+        "traits": "Practical realist"
+      },
+      {
+        "name": "Nani",
+        "role": "Young Son",
+        "traits": "Inspiration"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Railway Station Scream & Ranji Return",
+        "summary": "Arjun fights against aging stamina windows and runs single-mindedly toward one jersey goal.",
+        "charactersInvolved": [
+          "Arjun",
+          "Nani"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "hi-nanna",
+    "order": 16,
+    "title": "Hi Nanna",
+    "releaseYear": 2023,
+    "genre": "Family Drama",
+    "themes": [
+      "Hidden History",
+      "Reconstructing Lost Layers"
+    ],
+    "characters": [
+      {
+        "name": "Viraj",
+        "role": "Single Father & Photographer",
+        "traits": "Protective"
+      },
+      {
+        "name": "Mahi",
+        "role": "6-Year-Old Daughter",
+        "traits": "Curious"
+      },
+      {
+        "name": "Yashna",
+        "role": "Mysterious Woman",
+        "traits": "Key to erased memory"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Reconstructing the Forgotten Story",
+        "summary": "Mahi and Yashna piece together Viraj's erased past layer by layer until the disconnected memories link back cleanly.",
+        "charactersInvolved": [
+          "Viraj",
+          "Mahi",
+          "Yashna"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "ante-sundaraniki",
+    "order": 17,
+    "title": "Ante Sundaraniki",
+    "releaseYear": 2022,
+    "genre": "Romantic Comedy",
+    "themes": [
+      "Overlapping Lies",
+      "Constraint Satisfaction"
+    ],
+    "characters": [
+      {
+        "name": "Sundara Prasad (Sundar)",
+        "role": "IT Professional",
+        "traits": "Cautious rule-follower"
+      },
+      {
+        "name": "Leela Thomas",
+        "role": "Photographer",
+        "traits": "Bold pragmatist"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Dual-Family Constraint Juggling",
+        "summary": "Sundar and Leela balance mutually conflicting family rules like an interval/constraint scheduling puzzle.",
+        "charactersInvolved": [
+          "Sundar",
+          "Leela Thomas"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "magadheera",
+    "order": 18,
+    "title": "Magadheera",
+    "releaseYear": 2009,
+    "genre": "Epic Action",
+    "themes": [
+      "Bridge Bottleneck",
+      "100-Warrior Defense",
+      "Past-Present Match"
+    ],
+    "characters": [
+      {
+        "name": "Kala Bhairava / Harsha",
+        "role": "Master Warrior / Stuntman",
+        "traits": "Unmatched combat precision"
+      },
+      {
+        "name": "Mithravinda / Indu",
+        "role": "Princess",
+        "traits": "Royal grace"
+      },
+      {
+        "name": "Ranadev Billa / Raghuveer",
+        "role": "Antagonist",
+        "traits": "Obsessive rival"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "100 Warriors Narrow Bridge Battle",
+        "summary": "Kala Bhairava holds a narrow bridge choke-point so 100 enemies can only engage one or two at a time instead of swarming.",
+        "charactersInvolved": [
+          "Kala Bhairava",
+          "Mithravinda"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "eega",
+    "order": 19,
+    "title": "Eega",
+    "releaseYear": 2012,
+    "genre": "Fantasy Revenge",
+    "themes": [
+      "Asymmetric Scale",
+      "Precision Micro-Attacks"
+    ],
+    "characters": [
+      {
+        "name": "Nani (The Housefly)",
+        "role": "Reincarnated Protagonist",
+        "traits": "Tiny but strategic"
+      },
+      {
+        "name": "Bindu",
+        "role": "Micro-Artist",
+        "traits": "Ingenious ally"
+      },
+      {
+        "name": "Sudeep",
+        "role": "Arrogant Tycoon",
+        "traits": "Powerful foe"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Writing on Glass & Targeting Blind Spots",
+        "summary": "As a tiny housefly, Nani cannot brute-force Sudeep; he leverages exact timing and Bindu's precision.",
+        "charactersInvolved": [
+          "Nani",
+          "Bindu",
+          "Sudeep"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "baahubali-1",
+    "order": 20,
+    "title": "Baahubali: The Beginning",
+    "releaseYear": 2015,
+    "genre": "Epic War",
+    "themes": [
+      "Trishula Vyuha Formation",
+      "Waterfall Ascent"
+    ],
+    "characters": [
+      {
+        "name": "Amarendra Baahubali / Shivudu",
+        "role": "Prince of Mahishmati",
+        "traits": "Master tactician"
+      },
+      {
+        "name": "Kattappa",
+        "role": "Loyal Commander",
+        "traits": "Veteran defender"
+      },
+      {
+        "name": "Bhallaladeva",
+        "role": "Ambitious Cousin",
+        "traits": "Brute power"
+      },
+      {
+        "name": "Queen Sivagami",
+        "role": "Regent Queen",
+        "traits": "Commanding authority"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Trishula Vyuha War Council",
+        "summary": "Outnumbered 4-to-1 by 100,000 Kalakeyas, Amarendra Baahubali divides the army into a central gorge anchor and two converging flank prongs.",
+        "charactersInvolved": [
+          "Amarendra Baahubali",
+          "Kattappa",
+          "Bhallaladeva",
+          "Queen Sivagami"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "baahubali-2",
+    "order": 21,
+    "title": "Baahubali 2: The Conclusion",
+    "releaseYear": 2017,
+    "genre": "Epic War",
+    "themes": [
+      "Kunthala Dam Flood Strategy",
+      "Three-Arrow Volley"
+    ],
+    "characters": [
+      {
+        "name": "Amarendra Baahubali",
+        "role": "Crown Prince",
+        "traits": "Chivalrous strategist"
+      },
+      {
+        "name": "Devasena",
+        "role": "Warrior Princess of Kunthala",
+        "traits": "Fearless archer"
+      },
+      {
+        "name": "Kattappa",
+        "role": "Royal Guardian",
+        "traits": "Devoted warrior"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Kunthala Dam Breach & Triple Arrow Archery",
+        "summary": "Baahubali teaches Devasena to loose three arrows simultaneously and later unleashes the Kunthala dam flood barrier against the Pindari invaders.",
+        "charactersInvolved": [
+          "Amarendra Baahubali",
+          "Devasena"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "rrr",
+    "order": 22,
+    "title": "RRR",
+    "releaseYear": 2022,
+    "genre": "Epic Action",
+    "themes": [
+      "Dual-Stream Coordination",
+      "Opposite-End Convergence"
+    ],
+    "characters": [
+      {
+        "name": "Alluri Sitarama Raju",
+        "role": "Disciplined Officer / Revolutionary",
+        "traits": "Calculated marksman"
+      },
+      {
+        "name": "Komaram Bheem",
+        "role": "Gond Protector",
+        "traits": "Raw unstoppable force"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Railway Bridge Fire Rescue",
+        "summary": "Raju on horseback above and Bheem on motorcycle below converge from opposite edges of a burning bridge in silent lockstep to rescue the boy.",
+        "charactersInvolved": [
+          "Alluri Sitarama Raju",
+          "Komaram Bheem"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "hanuman",
+    "order": 23,
+    "title": "Hanuman",
+    "releaseYear": 2024,
+    "genre": "Superhero",
+    "themes": [
+      "Daylight vs Night Power Constraint",
+      "Anjanadri Defense"
+    ],
+    "characters": [
+      {
+        "name": "Hanumanthu",
+        "role": "Village Thief Turned Hero",
+        "traits": "Resourceful"
+      },
+      {
+        "name": "Michael",
+        "role": "Supervillain",
+        "traits": "Seeks artificial power"
+      },
+      {
+        "name": "Anjamma",
+        "role": "Elder Sister",
+        "traits": "Emotional anchor"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Solar-Powered Strength Window",
+        "summary": "Hanumanthu's divine Rudhiramani power activates strictly within daylight windows, forcing strategic timing against Michael.",
+        "charactersInvolved": [
+          "Hanumanthu",
+          "Michael"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "kalki-2898-ad",
+    "order": 24,
+    "title": "Kalki 2898 AD",
+    "releaseYear": 2024,
+    "genre": "Sci-Fi Mythology",
+    "themes": [
+      "Resource Scarcity",
+      "Towering Complex Barriers"
+    ],
+    "characters": [
+      {
+        "name": "Bhairava",
+        "role": "Bounty Hunter",
+        "traits": "Pragmatic survivor"
+      },
+      {
+        "name": "Ashwatthama",
+        "role": "Immortal Guardian",
+        "traits": "Ancient protector"
+      },
+      {
+        "name": "Sumathi (SUM-80)",
+        "role": "Fugitive Bearer",
+        "traits": "Key to prophecy"
+      },
+      {
+        "name": "Supreme Yaskin",
+        "role": "Tyrant of the Complex",
+        "traits": "Ruler"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Kashi vs The Complex Gateways",
+        "summary": "Bhairava and Ashwatthama clash around towering wasteland structures as Shambhala protects Sumathi.",
+        "charactersInvolved": [
+          "Bhairava",
+          "Ashwatthama",
+          "Sumathi"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "bimbisara",
+    "order": 25,
+    "title": "Bimbisara",
+    "releaseYear": 2022,
+    "genre": "Time-Travel Fantasy",
+    "themes": [
+      "Dual Eras",
+      "Mirror Transformation"
+    ],
+    "characters": [
+      {
+        "name": "King Bimbisara",
+        "role": "Tyrant Turned King",
+        "traits": "Fierce ruler"
+      },
+      {
+        "name": "Devadatta",
+        "role": "Modern Twin",
+        "traits": "Kind-hearted"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Time Mirror Portal",
+        "summary": "A mystical mirror bridges ancient Trigartala and modern Hyderabad, forcing Bimbisara to confront his own past choices.",
+        "charactersInvolved": [
+          "King Bimbisara",
+          "Devadatta"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "karthikeya-2",
+    "order": 26,
+    "title": "Karthikeya 2",
+    "releaseYear": 2022,
+    "genre": "Adventure Mystery",
+    "themes": [
+      "Graph of Clues",
+      "Traversing Ancient Trails"
+    ],
+    "characters": [
+      {
+        "name": "Dr. Karthikeya Kumar",
+        "role": "Rational Doctor & Sleuth",
+        "traits": "Connects clues logically"
+      },
+      {
+        "name": "Mugdha",
+        "role": "Archaeology Researcher",
+        "traits": "Scholar"
+      },
+      {
+        "name": "Sadananda",
+        "role": "Guide",
+        "traits": "Loyal helper"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Tracing Krishna's Bracelet Across Cities",
+        "summary": "Karthikeya traverses connected clues from Dwarka to Himachal, unlocking locked nodes step by step.",
+        "charactersInvolved": [
+          "Dr. Karthikeya Kumar",
+          "Mugdha"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "yamadonga",
+    "order": 27,
+    "title": "Yamadonga",
+    "releaseYear": 2007,
+    "genre": "Fantasy Comedy",
+    "themes": [
+      "Judgment Ledger",
+      "Rule Loopholes"
+    ],
+    "characters": [
+      {
+        "name": "Raja Ramakrishna",
+        "role": "Clever Thief",
+        "traits": "Sharp memory"
+      },
+      {
+        "name": "Yama Dharma Raja",
+        "role": "Lord of Death",
+        "traits": "Stickler for rulebooks"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Yamalokam Book of Rules",
+        "summary": "Raja outsmarts Yama by spotting exact edge-case clauses inside the strict cosmic rule ledger.",
+        "charactersInvolved": [
+          "Raja Ramakrishna",
+          "Yama Dharma Raja"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "kshanam",
+    "order": 28,
+    "title": "Kshanam",
+    "releaseYear": 2016,
+    "genre": "Mystery Thriller",
+    "themes": [
+      "Missing Node Search",
+      "False Trail Pruning"
+    ],
+    "characters": [
+      {
+        "name": "Rishi",
+        "role": "Investigator",
+        "traits": "Calm deduction"
+      },
+      {
+        "name": "Shweta",
+        "role": "Distressed Mother",
+        "traits": "Desperate"
+      },
+      {
+        "name": "Jaya Bharadwaj",
+        "role": "Police Officer",
+        "traits": "Skeptical"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Tracing Riya's Disappearance",
+        "summary": "Rishi reconstructs hidden timeline edges while everyone insists the target node never existed.",
+        "charactersInvolved": [
+          "Rishi",
+          "Shweta"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "agent-sai-srinivasa-athreya",
+    "order": 29,
+    "title": "Agent Sai Srinivasa Athreya",
+    "releaseYear": 2019,
+    "genre": "Detective Thriller",
+    "themes": [
+      "Noise Filtering",
+      "Pattern Across Dead Bodies"
+    ],
+    "characters": [
+      {
+        "name": "Agent Sai Srinivasa Athreya",
+        "role": "Nellore Detective",
+        "traits": "Sharp deduction"
+      },
+      {
+        "name": "Sneha",
+        "role": "FBI Assistant",
+        "traits": "Spot-on reality checks"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Railway Track Autopsy & Goods Train Deduction",
+        "summary": "Athreya and Sneha strip away noisy passenger-train assumptions from both ends of the trail to prove bodies travel by goods trains.",
+        "charactersInvolved": [
+          "Agent Sai Srinivasa Athreya",
+          "Sneha"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "hit-first-case",
+    "order": 30,
+    "title": "HIT: The First Case",
+    "releaseYear": 2020,
+    "genre": "Crime Thriller",
+    "themes": [
+      "PTSD Filtering",
+      "State Tracking"
+    ],
+    "characters": [
+      {
+        "name": "Vikram Rudraraju",
+        "role": "HIT Officer",
+        "traits": "Hyper-observant"
+      },
+      {
+        "name": "Rohit",
+        "role": "Colleague",
+        "traits": "Steady backup"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Highway Evidence Reconstruction",
+        "summary": "Vikram filters through forensic leads in a missing-person timeline while battling panic triggers.",
+        "charactersInvolved": [
+          "Vikram Rudraraju",
+          "Rohit"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "hit-second-case",
+    "order": 31,
+    "title": "HIT: The Second Case",
+    "releaseYear": 2022,
+    "genre": "Crime Thriller",
+    "themes": [
+      "Pattern Matching Across Disconnected Clues"
+    ],
+    "characters": [
+      {
+        "name": "Krishna Dev (KD)",
+        "role": "Cool-Headed HIT Officer",
+        "traits": "Calm under pressure"
+      },
+      {
+        "name": "Aarya",
+        "role": "Partner",
+        "traits": "Supportive"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Connecting Disparate Case Files",
+        "summary": "KD links seemingly unrelated crime fragments into one unified dependency graph.",
+        "charactersInvolved": [
+          "Krishna Dev (KD)"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "evaru",
+    "order": 32,
+    "title": "Evaru",
+    "releaseYear": 2019,
+    "genre": "Crime Mystery",
+    "themes": [
+      "Layered Truths",
+      "Reversing Narratives"
+    ],
+    "characters": [
+      {
+        "name": "Vikram Vasudev",
+        "role": "Corrupt-Acting Investigator",
+        "traits": "Turns lies against liars"
+      },
+      {
+        "name": "Sameera",
+        "role": "Suspect",
+        "traits": "Hides layers"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Hill-Station Interrogation Flip",
+        "summary": "Vikram and Sameera trade layered versions of the same events until inverted clues expose the truth.",
+        "charactersInvolved": [
+          "Vikram Vasudev",
+          "Sameera"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "1-nenokkadine",
+    "order": 33,
+    "title": "1: Nenokkadine",
+    "releaseYear": 2014,
+    "genre": "Psychological Thriller",
+    "themes": [
+      "Encrypted Sequences",
+      "Memory Verification"
+    ],
+    "characters": [
+      {
+        "name": "Gautham",
+        "role": "Rockstar with Memory Loss",
+        "traits": "Analytic seeker"
+      },
+      {
+        "name": "Sameera",
+        "role": "Journalist",
+        "traits": "Reality anchor"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "London Nursery Rhyme Number Sequence",
+        "summary": "Gautham decodes his childhood rhyme as an exact directional number sequence leading to his parents' house.",
+        "charactersInvolved": [
+          "Gautham",
+          "Sameera"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "virupaksha",
+    "order": 34,
+    "title": "Virupaksha",
+    "releaseYear": 2023,
+    "genre": "Mystery Horror",
+    "themes": [
+      "Cycle Breaking",
+      "Connected Village Graph"
+    ],
+    "characters": [
+      {
+        "name": "Surya",
+        "role": "Outsider Investigator",
+        "traits": "Analytical"
+      },
+      {
+        "name": "Nandini",
+        "role": "Villager",
+        "traits": "Central node"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Eight-Day Village Curse Graph",
+        "summary": "Surya traces how village fatalities form a deterministic sequence and searches for the root cause breaking the cycle.",
+        "charactersInvolved": [
+          "Surya",
+          "Nandini"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "mathu-vadalara",
+    "order": 35,
+    "title": "Mathu Vadalara",
+    "releaseYear": 2019,
+    "genre": "Crime Comedy",
+    "themes": [
+      "Escalating Stack of Mistakes"
+    ],
+    "characters": [
+      {
+        "name": "Babu Mohan",
+        "role": "Delivery Agent",
+        "traits": "Panics cleanly"
+      },
+      {
+        "name": "Yesu Das",
+        "role": "Roommate",
+        "traits": "Chaotic friend"
+      },
+      {
+        "name": "Abhi",
+        "role": "Partner",
+        "traits": "Street smart"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "The Delivery Apartment Chaos",
+        "summary": "One hidden package pushes Babu into a nested stack of hasty covers he must unwind in reverse order.",
+        "charactersInvolved": [
+          "Babu Mohan",
+          "Yesu Das"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "drushyam",
+    "order": 36,
+    "title": "Drushyam",
+    "releaseYear": 2014,
+    "genre": "Crime Drama",
+    "themes": [
+      "Alibi Construction",
+      "Hash-Consistent Timeline"
+    ],
+    "characters": [
+      {
+        "name": "Rambabu",
+        "role": "Cable Operator",
+        "traits": "Meticulous timeline planner"
+      },
+      {
+        "name": "Jyothi",
+        "role": "Wife",
+        "traits": "Protects family"
+      },
+      {
+        "name": "Geetha Prabhakar",
+        "role": "IG Police",
+        "traits": "Relentless interrogator"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "October 2nd & 3rd Alibi Alignment",
+        "summary": "Rambabu constructs a synchronized timeline of bus tickets, restaurant bills, and movie stubs so every check resolves consistently.",
+        "charactersInvolved": [
+          "Rambabu",
+          "Geetha Prabhakar"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "rakshasudu",
+    "order": 37,
+    "title": "Rakshasudu",
+    "releaseYear": 2019,
+    "genre": "Crime Thriller",
+    "themes": [
+      "Binary Elimination",
+      "Clue Sorting"
+    ],
+    "characters": [
+      {
+        "name": "Arun Kumar",
+        "role": "Sub-Inspector",
+        "traits": "Pattern-obsessed"
+      },
+      {
+        "name": "Krishnaveni",
+        "role": "Schoolteacher",
+        "traits": "Ally"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Narrowing the Suspect Pool",
+        "summary": "Arun eliminates half the search space repeatedly using piano/gift box patterns.",
+        "charactersInvolved": [
+          "Arun Kumar"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "rangasthalam",
+    "order": 38,
+    "title": "Rangasthalam",
+    "releaseYear": 2018,
+    "genre": "Period Drama",
+    "themes": [
+      "Canal Water Pump",
+      "Community Rebellion"
+    ],
+    "characters": [
+      {
+        "name": "Chitti Babu",
+        "role": "Hearing-Impaired Sound/Pump Engineer",
+        "traits": "Sharp eyes & heart"
+      },
+      {
+        "name": "Kumar Babu",
+        "role": "Educated Brother",
+        "traits": "Moral leader"
+      },
+      {
+        "name": "Phanindra Bhupathi",
+        "role": "President",
+        "traits": "Tyrant"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Godavari Water Canal Motor & Society Ledger",
+        "summary": "Chitti Babu runs canal irrigation motors across village fields and challenges President Bhupathi's rigged cooperative ledger.",
+        "charactersInvolved": [
+          "Chitti Babu",
+          "Kumar Babu",
+          "Phanindra Bhupathi"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "mahanati",
+    "order": 39,
+    "title": "Mahanati",
+    "releaseYear": 2018,
+    "genre": "Biopic Drama",
+    "themes": [
+      "Archive Reconstruction",
+      "Layered Timeline"
+    ],
+    "characters": [
+      {
+        "name": "Savitri",
+        "role": "Legendary Actress",
+        "traits": "Generous icon"
+      },
+      {
+        "name": "Madhuravani",
+        "role": "Journalist",
+        "traits": "Reconstructs biography"
+      },
+      {
+        "name": "Vijay Anthony",
+        "role": "Photographer",
+        "traits": "Sidekick"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Assembling Savitri's Milestones",
+        "summary": "Madhuravani collects scattered film reels and memories to assemble a coherent chronology.",
+        "charactersInvolved": [
+          "Savitri",
+          "Madhuravani"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "pushpa-1",
+    "order": 40,
+    "title": "Pushpa: The Rise",
+    "releaseYear": 2021,
+    "genre": "Action Drama",
+    "themes": [
+      "Smuggling Routes",
+      "Greedy Optimization"
+    ],
+    "characters": [
+      {
+        "name": "Pushpa Raj",
+        "role": "Coolie Turned Syndicate Leader",
+        "traits": "Fearless innovator"
+      },
+      {
+        "name": "Keshava",
+        "role": "Loyal Friend",
+        "traits": "Right-hand"
+      },
+      {
+        "name": "Bhanwar Singh Shekhawat",
+        "role": "IPS Officer",
+        "traits": "Egoistic rival"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Red Sanders River & Milk-Tanker Routing",
+        "summary": "Pushpa bypasses forest checkpoints by disguising red sanders flow paths through unexpected transport channels.",
+        "charactersInvolved": [
+          "Pushpa Raj",
+          "Keshava"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "pushpa-2",
+    "order": 41,
+    "title": "Pushpa 2: The Rule",
+    "releaseYear": 2024,
+    "genre": "Action Drama",
+    "themes": [
+      "Global Supply Network",
+      "High-Stakes Negotiation"
+    ],
+    "characters": [
+      {
+        "name": "Pushpa Raj",
+        "role": "Syndicate Boss",
+        "traits": "Unstoppable dominance"
+      },
+      {
+        "name": "Srivalli",
+        "role": "Wife",
+        "traits": "Emotional strength"
+      },
+      {
+        "name": "Shekhawat",
+        "role": "IPS Rival",
+        "traits": "Relentless"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Syndicate Container Ledger",
+        "summary": "Pushpa scales his distribution across international ports while counter-checking Shekhawat's traps.",
+        "charactersInvolved": [
+          "Pushpa Raj",
+          "Shekhawat"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "sarileru-neekevvaru",
+    "order": 42,
+    "title": "Sarileru Neekevvaru",
+    "releaseYear": 2020,
+    "genre": "Action Comedy",
+    "themes": [
+      "Train Journey",
+      "Disciplined Intervention"
+    ],
+    "characters": [
+      {
+        "name": "Major Ajay Krishna",
+        "role": "Army Major",
+        "traits": "Composed precision"
+      },
+      {
+        "name": "Prof. Bharathi",
+        "role": "Professor",
+        "traits": "Integrity"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Train Compartment & Kurnool Stand",
+        "summary": "Major Ajay tracks every move in tight enclosed quarters with surgical calmness.",
+        "charactersInvolved": [
+          "Major Ajay Krishna",
+          "Prof. Bharathi"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "ala-vaikunthapurramuloo",
+    "order": 43,
+    "title": "Ala Vaikunthapurramuloo",
+    "releaseYear": 2020,
+    "genre": "Family Drama",
+    "themes": [
+      "Swapped Indices",
+      "Restoring True Position"
+    ],
+    "characters": [
+      {
+        "name": "Bantu",
+        "role": "Sharp, Capable Youth",
+        "traits": "Clever under pressure"
+      },
+      {
+        "name": "Valmiki",
+        "role": "Father",
+        "traits": "Envious"
+      },
+      {
+        "name": "Ramachandra",
+        "role": "Industrialist",
+        "traits": "Kind patriarch"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Boardroom & Hospital Swap Truth",
+        "summary": "Bantu discovers two lives were swapped at index zero and steadily restores order inside Vaikunthapurramuloo.",
+        "charactersInvolved": [
+          "Bantu",
+          "Ramachandra"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "salaar",
+    "order": 44,
+    "title": "Salaar",
+    "releaseYear": 2023,
+    "genre": "Action Epic",
+    "themes": [
+      "Tribal Graph",
+      "Khansaar Hierarchy"
+    ],
+    "characters": [
+      {
+        "name": "Deva (Devaratha Raisaar)",
+        "role": "Loyal Protector",
+        "traits": "Boundless power"
+      },
+      {
+        "name": "Vardharaja Mannaar",
+        "role": "Heir of Khansaar",
+        "traits": "Strategic"
+      },
+      {
+        "name": "Radha Rama",
+        "role": "Politician",
+        "traits": "Calculated"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Khansaar Voting & Ceasefire Pact",
+        "summary": "Khansaar's clans operate like a directed power graph where breaking one edge flips the entire ceasefire treaty.",
+        "charactersInvolved": [
+          "Deva",
+          "Vardharaja Mannaar"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "devara",
+    "order": 45,
+    "title": "Devara",
+    "releaseYear": 2024,
+    "genre": "Action Drama",
+    "themes": [
+      "Coastal Barriers",
+      "Sea Patrol"
+    ],
+    "characters": [
+      {
+        "name": "Devara",
+        "role": "Fearless Sea Guardian",
+        "traits": "Strict protector"
+      },
+      {
+        "name": "Vara",
+        "role": "Gentle Son",
+        "traits": "Hidden skill"
+      },
+      {
+        "name": "Bhaira",
+        "role": "Rival Chieftain",
+        "traits": "Treacherous"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Red Sea Coastal Watch",
+        "summary": "Devara guards coastal sea channels and enforces strict boundaries across treacherous waters.",
+        "charactersInvolved": [
+          "Devara",
+          "Vara",
+          "Bhaira"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "lucky-baskhar",
+    "order": 46,
+    "title": "Lucky Baskhar",
+    "releaseYear": 2024,
+    "genre": "Crime Drama",
+    "themes": [
+      "Bank Ledger Reconciliation",
+      "Backward Buffer Writing"
+    ],
+    "characters": [
+      {
+        "name": "Baskhar Kumar",
+        "role": "Magadha Bank Cashier",
+        "traits": "Brilliant financial mind"
+      },
+      {
+        "name": "Sumathi",
+        "role": "Wife",
+        "traits": "Grounded partner"
+      },
+      {
+        "name": "Anthony",
+        "role": "Dealer",
+        "traits": "High-stakes ally"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Magadha Bank Ledger & Reserve Reconciliation",
+        "summary": "Baskhar reconciles ledgers and Bank Receipts without overwriting uncleared active balances by exploiting trailing vault buffers.",
+        "charactersInvolved": [
+          "Baskhar Kumar",
+          "Sumathi",
+          "Anthony"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "dasara",
+    "order": 47,
+    "title": "Dasara",
+    "releaseYear": 2023,
+    "genre": "Action Drama",
+    "themes": [
+      "Coal-Mine Survival",
+      "Bridge Tension"
+    ],
+    "characters": [
+      {
+        "name": "Dharani",
+        "role": "Coal Miner",
+        "traits": "Fierce loyalty"
+      },
+      {
+        "name": "Suri",
+        "role": "Best Friend",
+        "traits": "Aspiring"
+      },
+      {
+        "name": "Vennela",
+        "role": "Childhood Friend",
+        "traits": "Resilient"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Veerlapally Coal Yard",
+        "summary": "Dharani navigates harsh coal-mine bottlenecks to protect Suri and Vennela.",
+        "charactersInvolved": [
+          "Dharani",
+          "Suri"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "dj-tillu",
+    "order": 48,
+    "title": "DJ Tillu",
+    "releaseYear": 2022,
+    "genre": "Crime Comedy",
+    "themes": [
+      "Escalating Trouble",
+      "Unwinding Mistakes"
+    ],
+    "characters": [
+      {
+        "name": "Tillu (Radha Krishna)",
+        "role": "Local DJ",
+        "traits": "Talkative improvisor"
+      },
+      {
+        "name": "Radhika",
+        "role": "Enigmatic Client",
+        "traits": "Sharp"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Midnight Party Aftermath",
+        "summary": "Tillu gets tangled in consecutive layers of trouble and scrambles backward to clear each constraint.",
+        "charactersInvolved": [
+          "DJ Tillu",
+          "Radhika"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "tillu-square",
+    "order": 49,
+    "title": "Tillu Square",
+    "releaseYear": 2024,
+    "genre": "Crime Comedy",
+    "themes": [
+      "Repeated Trap Pattern",
+      "Double-Cross"
+    ],
+    "characters": [
+      {
+        "name": "Tillu",
+        "role": "Event DJ",
+        "traits": "Never learns until forced"
+      },
+      {
+        "name": "Lilly",
+        "role": "Undercover Agent",
+        "traits": "Master strategist"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Lilly's Layered Setup",
+        "summary": "Tillu walks into a near-identical pattern again until spotting the repeated clue.",
+        "charactersInvolved": [
+          "Tillu",
+          "Lilly"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "saripodhaa-sanivaaram",
+    "order": 50,
+    "title": "Saripodhaa Sanivaaram",
+    "releaseYear": 2024,
+    "genre": "Action Thriller",
+    "themes": [
+      "Saturday-Only Constraint",
+      "Deferred Queue"
+    ],
+    "characters": [
+      {
+        "name": "Surya",
+        "role": "LIC Agent with Saturday Rule",
+        "traits": "Stores anger in a ledger all week"
+      },
+      {
+        "name": "CI Dayanand",
+        "role": "Brutal Inspector",
+        "traits": "Target"
+      },
+      {
+        "name": "Charulatha",
+        "role": "Constable",
+        "traits": "Moral witness"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "The Saturday Ledger Rule",
+        "summary": "Surya queues every provocation across Sun–Fri and only pops/acts when Saturday's strict condition triggers!",
+        "charactersInvolved": [
+          "Surya",
+          "CI Dayanand",
+          "Charulatha"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "game-changer",
+    "order": 51,
+    "title": "Game Changer",
+    "releaseYear": 2025,
+    "genre": "Political Action",
+    "themes": [
+      "Election Rules",
+      "Systemic Accountability"
+    ],
+    "characters": [
+      {
+        "name": "Ram Nandan",
+        "role": "IAS / Election Officer",
+        "traits": "Uncompromising rule enforcer"
+      },
+      {
+        "name": "Appanna",
+        "role": "Visionary Father",
+        "traits": "Selfless"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Clean Election Audit",
+        "summary": "Ram Nandan audits voting tallies and invalid entries in strict linear time.",
+        "charactersInvolved": [
+          "Ram Nandan"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "khaleja",
+    "order": 52,
+    "title": "Khaleja",
+    "releaseYear": 2010,
+    "genre": "Action Comedy",
+    "themes": [
+      "Unexpected Savior",
+      "Desert Graph"
+    ],
+    "characters": [
+      {
+        "name": "Alluri Seetharama Raju",
+        "role": "Cab Driver",
+        "traits": "Sarcastic yet heroic"
+      },
+      {
+        "name": "Subhashini",
+        "role": "Traveler",
+        "traits": "Comedic foil"
+      },
+      {
+        "name": "GK",
+        "role": "Corporate Villain",
+        "traits": "Exploits Pali"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Pali Desert Rescue",
+        "summary": "Cab driver Raju enters isolated Pali village and dismantles GK's poison supply chain step by step.",
+        "charactersInvolved": [
+          "Raju",
+          "Subhashini"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "jathi-ratnalu",
+    "order": 53,
+    "title": "Jathi Ratnalu",
+    "releaseYear": 2021,
+    "genre": "Comedy",
+    "themes": [
+      "Trial & Error",
+      "Comedic Deduction"
+    ],
+    "characters": [
+      {
+        "name": "Jogipet Srikanth",
+        "role": "Dreamer",
+        "traits": "Sincere"
+      },
+      {
+        "name": "Shekhar",
+        "role": "Friend",
+        "traits": "Goofy"
+      },
+      {
+        "name": "Ravi",
+        "role": "Friend",
+        "traits": "Loyal"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Hyderabad Courtroom Confusion",
+        "summary": "Srikanth, Shekhar, and Ravi stumble into a missing phone clue while defending themselves.",
+        "charactersInvolved": [
+          "Srikanth",
+          "Shekhar",
+          "Ravi"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "venky",
+    "order": 54,
+    "title": "Venky",
+    "releaseYear": 2004,
+    "genre": "Comedy Thriller",
+    "themes": [
+      "Train Compartment Mystery",
+      "Linear Scan"
+    ],
+    "characters": [
+      {
+        "name": "Venkateswara Rao (Venky)",
+        "role": "Police Recruit",
+        "traits": "Quick wit"
+      },
+      {
+        "name": "Sravani",
+        "role": "Passenger",
+        "traits": "Witness"
+      },
+      {
+        "name": "Gajala",
+        "role": "Co-passenger",
+        "traits": "Comedy relief"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Overnight Train Coach Search",
+        "summary": "During the train journey, Venky and his friends scan compartment indices to uncover the killer before arrival.",
+        "charactersInvolved": [
+          "Venky",
+          "Sravani"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "mad-square",
+    "order": 55,
+    "title": "MAD Square",
+    "releaseYear": 2025,
+    "genre": "Comedy",
+    "themes": [
+      "Group Coordination",
+      "Escalation"
+    ],
+    "characters": [
+      {
+        "name": "Manoj",
+        "role": "Friend",
+        "traits": "Planner"
+      },
+      {
+        "name": "Ashok",
+        "role": "Friend",
+        "traits": "Calm"
+      },
+      {
+        "name": "Damodhar (DD)",
+        "role": "Friend",
+        "traits": "Wildcard"
+      },
+      {
+        "name": "Laddu",
+        "role": "Friend",
+        "traits": "Comic target"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Goa Wedding Misadventure",
+        "summary": "Manoj, Ashok, DD, and Laddu coordinate chaotic group splits during a wedding trip.",
+        "charactersInvolved": [
+          "Manoj",
+          "Ashok",
+          "DD",
+          "Laddu"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "mad",
+    "order": 56,
+    "title": "MAD",
+    "releaseYear": 2023,
+    "genre": "College Comedy",
+    "themes": [
+      "Hostel Network",
+      "Matching Pairs"
+    ],
+    "characters": [
+      {
+        "name": "Manoj",
+        "role": "Engineering Student",
+        "traits": "Clever"
+      },
+      {
+        "name": "Ashok",
+        "role": "Student",
+        "traits": "Composed"
+      },
+      {
+        "name": "Damodhar (DD)",
+        "role": "Student",
+        "traits": "Dramatic"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Hostel Wing & Exam Coordination",
+        "summary": "The trio coordinates across hostel wings while avoiding the warden's sweeps.",
+        "charactersInvolved": [
+          "Manoj",
+          "Ashok",
+          "DD"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "maryada-ramanna",
+    "order": 57,
+    "title": "Maryada Ramanna",
+    "releaseYear": 2010,
+    "genre": "Action Comedy",
+    "themes": [
+      "House Boundary Invariant",
+      "Guest Rule"
+    ],
+    "characters": [
+      {
+        "name": "Ramu",
+        "role": "Unwitting Guest",
+        "traits": "Resourceful"
+      },
+      {
+        "name": "Aparna",
+        "role": "Host Family Daughter",
+        "traits": "Kind"
+      },
+      {
+        "name": "Ramineedu",
+        "role": "Patriarch",
+        "traits": "Bound by hospitality oath"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "The Hospitality Threshold Invariant",
+        "summary": "Inside the house walls Ramu is 100% safe by Ramineedu's sacred oath—step 1 inch outside the gate and the invariant breaks!",
+        "charactersInvolved": [
+          "Ramu",
+          "Ramineedu",
+          "Aparna"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "care-of-kancharapalem",
+    "order": 58,
+    "title": "C/o Kancharapalem",
+    "releaseYear": 2018,
+    "genre": "Anthology Drama",
+    "themes": [
+      "Four Parallel Timelines",
+      "Converging Finale"
+    ],
+    "characters": [
+      {
+        "name": "Raju",
+        "role": "Attender",
+        "traits": "Gentle"
+      },
+      {
+        "name": "Sundaram",
+        "role": "Schoolboy",
+        "traits": "Innocent"
+      },
+      {
+        "name": "Bhargavi",
+        "role": "Young Woman",
+        "traits": "Brave"
+      },
+      {
+        "name": "Saleema",
+        "role": "Dancer",
+        "traits": "Dignified"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Interlocking Lives in Kancharapalem",
+        "summary": "Four seemingly separate timelines in Kancharapalem turn out to belong to one unified life graph.",
+        "charactersInvolved": [
+          "Raju",
+          "Sundaram",
+          "Bhargavi",
+          "Saleema"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "brochevarevarura",
+    "order": 59,
+    "title": "Brochevarevarura",
+    "releaseYear": 2019,
+    "genre": "Crime Comedy",
+    "themes": [
+      "Parallel Threads Merging",
+      "Backtracking Chaos"
+    ],
+    "characters": [
+      {
+        "name": "Rahul",
+        "role": "Student",
+        "traits": "Nervous"
+      },
+      {
+        "name": "Rakesh (Rocky)",
+        "role": "Student",
+        "traits": "Inventive"
+      },
+      {
+        "name": "Rambabu",
+        "role": "Student",
+        "traits": "Easygoing"
+      },
+      {
+        "name": "Mithra",
+        "role": "Classmate",
+        "traits": "Bold"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "R3 Batch & Police Inspector Twist",
+        "summary": "Separate comedy and kidnapping threads converge at a single unexpected node.",
+        "charactersInvolved": [
+          "Rahul",
+          "Rakesh",
+          "Rambabu",
+          "Mithra"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "ee-nagaraniki-emaindi",
+    "order": 60,
+    "title": "Ee Nagaraniki Emaindi",
+    "releaseYear": 2018,
+    "genre": "Buddy Comedy",
+    "themes": [
+      "Reassembling Team",
+      "Goa Film Pitch"
+    ],
+    "characters": [
+      {
+        "name": "Vivek",
+        "role": "Editor",
+        "traits": "Stubborn"
+      },
+      {
+        "name": "Karthik",
+        "role": "Event Manager",
+        "traits": "Practical"
+      },
+      {
+        "name": "Kaushik",
+        "role": "Aspiring Actor",
+        "traits": "Dramatic"
+      },
+      {
+        "name": "Uppi",
+        "role": "Sound Engineer",
+        "traits": "Quiet"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Goa Short-Film Deadline",
+        "summary": "Four estranged friends synchronize editing, sound, and acting streams against a festival timer.",
+        "charactersInvolved": [
+          "Vivek",
+          "Karthik",
+          "Kaushik",
+          "Uppi"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "attarintiki-daredi",
+    "order": 61,
+    "title": "Attarintiki Daredi",
+    "releaseYear": 2013,
+    "genre": "Family Drama",
+    "themes": [
+      "Incognito Traversal",
+      "Reconciliation"
+    ],
+    "characters": [
+      {
+        "name": "Gautham Nanda (Siddhu)",
+        "role": "Heir Working as Driver",
+        "traits": "Tactful"
+      },
+      {
+        "name": "Sunanda",
+        "role": "Estranged Aunt",
+        "traits": "Proud"
+      },
+      {
+        "name": "Raghunandan",
+        "role": "Grandfather",
+        "traits": "Regretful"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "Reaching Sunanda's Mansion",
+        "summary": "Gautham traverses hidden steps inside his aunt's household rather than forcing a direct confrontation.",
+        "charactersInvolved": [
+          "Gautham Nanda",
+          "Sunanda"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "julayi",
+    "order": 62,
+    "title": "Julayi",
+    "releaseYear": 2012,
+    "genre": "Action Comedy",
+    "themes": [
+      "Bank Heist Logic",
+      "Counter-Strategy"
+    ],
+    "characters": [
+      {
+        "name": "Ravindra Narayan",
+        "role": "Mathematically Sharp Youth",
+        "traits": "Spots probabilities instantly"
+      },
+      {
+        "name": "Bittu",
+        "role": "Heist Mastermind",
+        "traits": "Ruthless planner"
+      },
+      {
+        "name": "ACP Sitaram",
+        "role": "Police Officer",
+        "traits": "Partner"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "1,500 Crore Bank Robbery & Traffic Clue",
+        "summary": "Ravindra spots Bittu's exact getaway pattern on the street and out-calculates every subsequent move.",
+        "charactersInvolved": [
+          "Ravindra Narayan",
+          "Bittu",
+          "ACP Sitaram"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  },
+  {
+    "movieId": "manam",
+    "order": 63,
+    "title": "Manam",
+    "releaseYear": 2014,
+    "genre": "Family Fantasy",
+    "themes": [
+      "Generational Cycles",
+      "Reconnecting Nodes"
+    ],
+    "characters": [
+      {
+        "name": "Chaitanya / Radha",
+        "role": "Grandson",
+        "traits": "Destined match"
+      },
+      {
+        "name": "Nageshwar / Bittu",
+        "role": "Businessman",
+        "traits": "Bridge across generations"
+      },
+      {
+        "name": "Raghava",
+        "role": "Grandfather",
+        "traits": "Wise matchmaker"
+      }
+    ],
+    "verifiedScenes": [
+      {
+        "title": "1983 Bridge Crash & Clock Tower Reunion",
+        "summary": "Three generations form a cyclic graph across 1924, 1983, and 2013 until Bittu links the disconnected pairs back together.",
+        "charactersInvolved": [
+          "Nageshwar",
+          "Chaitanya",
+          "Raghava"
+        ]
+      }
+    ],
+    "fictionalScenarios": []
+  }
+]

@@ -1,0 +1,1267 @@
+[
+  {
+    "problemId": "implement-prefix-tree",
+    "order": 139,
+    "leetcodeNumber": 208,
+    "title": "Implement Trie Prefix Tree",
+    "slug": "implement-prefix-tree",
+    "category": "Tries",
+    "difficulty": "Medium",
+    "originalUrl": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+    "neetcodeUrl": "https://neetcode.io/problems/implement-prefix-tree?list=neetcode250",
+    "summary": "Implement a Trie (Prefix Tree) supporting `insert(word)`, `search(word)`, and `startsWith(prefix)` cleanly.",
+    "inputOutput": {
+      "input": "insert(\"apple\"), search(\"apple\")->True, search(\"app\")->False, startsWith(\"app\")->True",
+      "output": "Prefix Trie operations"
+    },
+    "constraints": [
+      "1 <= len(word), len(prefix) <= 2000",
+      "Lowercase English letters `'a'..'z'`",
+      "Up to 3 * 10^4 calls"
+    ],
+    "movieReference": "HIT: The First Case",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Vikram Rudraraju",
+      "supporting": [
+        "Rohit"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Vikram Building a Branching Prefix Case-Index Tree for Instant Prefix Autocomplete",
+      "location": "Telangana HIT Intelligence Archive",
+      "sceneBackground": "Instead of scanning thousands of suspect files separately for prefix `\"app\"` vs full exact match `\"apple\"`, Vikram organizes clues down shared leading-letter branches!",
+      "opening": "Starting from an empty root node `TrieNode()`, `\"apple\"` and `\"app\"` share exact nodes `a -> p -> p`, with ONLY `'e'` marking `endOfWord = True` until `'app'` is explicitly inserted!",
+      "mission": "Support `insert`, exact `search`, and `startsWith` prefix checks in strict `O(len(word))` time.",
+      "conflict": "A Hash Set checks whole words (`search`) in O(L) but CANNOT answer `startsWith` without scanning every stored word or hashing every prefix!",
+      "stakes": "Confusing `startsWith` (only needs nodes along path to exist) with `search` (MUST ALSO verify `cur.endOfWord == True` at final letter!) returns false positives like `'app'` inside `'apple'`!",
+      "complication": "How do you avoid wasting fixed `26`-element empty arrays per sparse branch cleanly in Python?",
+      "criticalDecision": "Represent each `TrieNode` with `children = {}` (char -> TrieNode) and `endOfWord = False`. `insert` walks creating missing nodes then sets `cur.endOfWord = True`; `search` walks nodes returning `cur.endOfWord`; `startsWith` walks nodes returning `True`!",
+      "twist": "Both `\"app\"` and `\"apple\"` live peacefully on ONE shared chain simply distinguished by `endOfWord` booleans!",
+      "resolution": "Every query touches only `O(L)` character nodes independent of how many 30,000 words are stored.",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in HIT: The First Case: hierarchical letter-filing cabinets distinguish prefix existence vs complete file matches.",
+      "memoryTrigger": "HIT: The First Case: `TrieNode(children={}, endOfWord=False)` — `search` checks `cur.endOfWord`, `startsWith` returns `True`!",
+      "trigger": {
+        "characters": "Vikram Rudraraju & Rohit",
+        "mission": "Implement Prefix Tree with O(L) insert/search/startsWith",
+        "criticalDecision": "Maintain character child dict + endOfWord flag on every node",
+        "pattern": "DFS / Trie Prefix Tree"
+      },
+      "mapping": [
+        {
+          "storyElement": "Shared folder hierarchy per character",
+          "dsaConcept": "cur.children[c] = TrieNode()",
+          "justification": "Shares common prefixes across thousands of words cleanly."
+        },
+        {
+          "storyElement": "Red closed-case stamp on final letter",
+          "dsaConcept": "cur.endOfWord = True",
+          "justification": "Distinguishes whole inserted word from mere prefix."
+        },
+        {
+          "storyElement": "Two distinct query rules at end",
+          "dsaConcept": "search -> cur.endOfWord vs startsWith -> True",
+          "justification": "Exact word match requires terminal stamp; prefix does not."
+        }
+      ],
+      "whereAnalogyWorks": "Core canonical blueprint for prefix trees.",
+      "whereAnalogyStops": "Remember exact `search` must verify `endOfWord` AFTER finishing the loop."
+    },
+    "criticalClue": "Distinguish `search` (`return cur.endOfWord`) from `startsWith` (`return True`) on the SAME `children[c]` character walk!",
+    "pattern": "Trie Prefix Tree",
+    "patternSlug": "dfs",
+    "patternVariation": "26-Way Prefix Tree (TrieNode)",
+    "patternReasoning": {
+      "whyItApplies": "Both whole-word and arbitrary prefix lookups share O(L) lookup independent of dictionary size N.",
+      "clues": [
+        "insert, search, startsWith.",
+        "Shared string prefixes."
+      ],
+      "requiredConditions": [
+        "Small alphabet (`a-z`)."
+      ],
+      "invariant": "Path from root to `node` spells exact prefix `w[:depth]`; `node.endOfWord` is True iff full `w[:depth]` was inserted.",
+      "alternativePatterns": [
+        "Sorted list + Binary Search (`bisect_left`)",
+        "Prefix HashSet"
+      ],
+      "whyAlternativesLessSuitable": "Prefix HashSet duplicates O(L^2) substrings; Binary search costs `O(L log N)`.",
+      "whenToAvoid": [
+        "When NO prefix queries exist (plain `set` is smaller & faster)."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "trie",
+        "name": "Trie",
+        "whyNeeded": "Stores overlapping word prefixes inside one character-edge DAG/tree."
+      },
+      {
+        "slug": "hash-map",
+        "name": "Hash Map",
+        "whyNeeded": "Sparse `children` mapping char -> child TrieNode cleanly."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Store words in a list; `search` checks `word in words`, `startsWith` checks `any(w.startswith(prefix))`.",
+      "dryRun": [
+        "scans all 10^4 strings on prefix query."
+      ],
+      "complexity": "O(N * L) startsWith",
+      "limitations": "Linear dictionary scan times out cleanly."
+    },
+    "optimizedApproach": {
+      "intuition": "`TrieNode` with `children={}` and `endOfWord=False` supporting O(L) ops.",
+      "steps": [
+        "`insert`: step or allocate child per char, mark `cur.endOfWord = True`.",
+        "`search`: fail False on missing char, return `cur.endOfWord`.",
+        "`startsWith`: fail False on missing char, return `True`."
+      ],
+      "whyItWorks": "Runtime strictly proportional to query string length L!"
+    },
+    "bruteForcePseudocode": "CLASS BruteTrie: store list of words; startsWith scans every stored word",
+    "optimizedPseudocode": "CLASS Trie:\n  root <- new TrieNode()\n  METHOD insert(word):\n    cur <- root\n    FOR ch IN word DO cur <- cur.children[ch] (create if missing) END FOR\n    cur.endOfWord <- true\n  METHOD search(word):\n    walk cur down word; IF missing RETURN false; RETURN cur.endOfWord\n  METHOD startsWith(prefix):\n    walk cur down prefix; IF missing RETURN false; RETURN true\nEND CLASS",
+    "bruteForcePython": "class BruteTrie:\n    def __init__(self): self.words = set()\n    def insert(self, w): self.words.add(w)\n    def search(self, w): return w in self.words\n    def startsWith(self, p): return any(w.startswith(p) for w in self.words)",
+    "optimizedPython": "class _TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.endOfWord = False\n\nclass Trie:\n    def __init__(self):\n        self.root = _TrieNode()\n\n    def insert(self, word: str) -> None:\n        cur = self.root\n        for ch in word:\n            if ch not in cur.children:\n                cur.children[ch] = _TrieNode()\n            cur = cur.children[ch]\n        cur.endOfWord = True\n\n    def search(self, word: str) -> bool:\n        cur = self.root\n        for ch in word:\n            if ch not in cur.children:\n                return False\n            cur = cur.children[ch]\n        return cur.endOfWord\n\n    def startsWith(self, prefix: str) -> bool:\n        cur = self.root\n        for ch in prefix:\n            if ch not in cur.children:\n                return False\n            cur = cur.children[ch]\n        return True",
+    "starterPython": "class Trie:\n    def __init__(self):\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "1-4",
+        "code": "class _TrieNode: children={}, endOfWord=False",
+        "explanation": "Single prefix state node."
+      },
+      {
+        "lines": "11-16",
+        "code": "insert: create child -> cur.endOfWord = True",
+        "explanation": "Marks word completion on terminal char."
+      },
+      {
+        "lines": "24 vs 32",
+        "code": "return cur.endOfWord vs return True",
+        "explanation": "Core distinction between full word vs prefix match."
+      }
+    ],
+    "optimizedDryRun": [
+      "insert(\"apple\")->a->p->p->l->e(end=True)",
+      "search(\"app\")->reaches p(end=False)->False",
+      "startsWith(\"app\")->reaches p->True",
+      "insert(\"app\")->marks p(end=True)!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "Trie path nodes",
+      "presets": [
+        {
+          "name": "apple vs app",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "a",
+                  "p",
+                  "p",
+                  "l",
+                  "e*"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "end": "e"
+                },
+                "decisionBadge": "INSERT 'apple'",
+                "why": "Insert nodes a->p->p->l->e; ONLY 'e' has endOfWord=True."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "a",
+                  "p",
+                  "p",
+                  "l",
+                  "e*"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [],
+                  "active": [],
+                  "conflict": [
+                    2
+                  ]
+                },
+                "metrics": {
+                  "startsWith": "True",
+                  "search": "False"
+                },
+                "decisionBadge": "SEARCH 'app' -> False",
+                "why": "Walk a->p->p; exists for startsWith! Fails search() since endOfWord=False."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "a",
+                  "p",
+                  "p*",
+                  "l",
+                  "e*"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    2,
+                    4
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "Words": "app, apple"
+                },
+                "decisionBadge": "INSERT 'app'",
+                "why": "Mark existing node 'p' endOfWord=True -> now search('app')=True!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(L) per op",
+      "space": "O(sum of chars)",
+      "bruteTime": "O(N * L) prefix",
+      "bruteSpace": "O(N * L)"
+    },
+    "edgeCases": [
+      "Inserting shorter prefix `'app'` AFTER longer `'apple'` marks existing node.",
+      "Non-existent prefix failing cleanly at index 0."
+    ],
+    "commonMistakes": [
+      "Returning `True` at end of `search` without inspecting `cur.endOfWord`.",
+      "Allocating shared mutable class dict `children = {}` on class body instead of `self.children = {}` inside `__init__`!"
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Design Add and Search Words (LC #211)",
+        "description": "Adds DFS backtracking whenever `word[i] == '.'` over `TrieNode.children.values()`.",
+        "sharedPatternReasoning": "Built directly atop this exact `TrieNode`."
+      },
+      {
+        "scenarioTitle": "Word Search II (LC #212)",
+        "description": "Shares `Trie` across an entire dictionary to prune grid DFS in O(1).",
+        "sharedPatternReasoning": "Identical node insertion + pruning."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "HIT: The First Case — TrieNode distinguishes search (endOfWord) vs startsWith (path exists).",
+      "hints": [
+        "Hint 1 (Scene): HIT: The First Case — Vikram Rudraraju.",
+        "Hint 2 (Decision): Store children dict + endOfWord flag; return cur.endOfWord in search vs True in startsWith.",
+        "Hint 3 (Pattern): Trie (Prefix Tree Design)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu film anchor this lesson?",
+          "expectedKeywords": [
+            "vikram",
+            "hit"
+          ],
+          "modelAnswer": "HIT: The First Case — Vikram Rudraraju."
+        },
+        {
+          "id": "q2",
+          "question": "What was the protagonist's algorithmic mission?",
+          "expectedKeywords": [
+            "implement",
+            "o(l",
+            "trie"
+          ],
+          "modelAnswer": "Implement O(L) Trie insert, search, startsWith."
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked brute-force exploration?",
+          "expectedKeywords": [
+            "lists",
+            "scan",
+            "o(n"
+          ],
+          "modelAnswer": "Lists scan O(N) on prefixes; confusion between prefix and whole word."
+        },
+        {
+          "id": "q4",
+          "question": "What critical branching or pruning rule unlocked the optimal approach?",
+          "expectedKeywords": [
+            "store",
+            "children",
+            "dict",
+            "endofword"
+          ],
+          "modelAnswer": "Store children dict + endOfWord flag; return cur.endOfWord in search vs True in startsWith."
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "trie",
+            "prefix"
+          ],
+          "modelAnswer": "Trie — Prefix Tree Design"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(l)",
+            "o(total chars)"
+          ],
+          "modelAnswer": "Time: O(L), Space: O(total chars)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "design-word-search-data-structure",
+    "order": 140,
+    "leetcodeNumber": 211,
+    "title": "Design Add And Search Words Data Structure",
+    "slug": "design-word-search-data-structure",
+    "category": "Tries",
+    "difficulty": "Medium",
+    "originalUrl": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+    "neetcodeUrl": "https://neetcode.io/problems/design-word-search-data-structure?list=neetcode250",
+    "summary": "Build `WordDictionary` supporting `addWord(word)` and wildcard `search(word)` where `'.'` matches ANY lowercase letter.",
+    "inputOutput": {
+      "input": "addWord(\"bad\"), addWord(\"dad\"), search(\".ad\")->True, search(\"b..\")->True",
+      "output": "Wildcard Trie search"
+    },
+    "constraints": [
+      "1 <= len(word) <= 25",
+      "At most 2 dots `'.'` inside search queries",
+      "Up to 10^4 operations"
+    ],
+    "movieReference": "Agent Sai Srinivasa Athreya",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Agent Sai Srinivasa Athreya",
+      "supporting": [
+        "Sneha"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Athreya Matching Smudged Telegram Words Containing Blank `'.'` Ink Spots Across Case Files",
+      "location": "Nellore FBI Typing Desk",
+      "sceneBackground": "Telegram evidence words arrive damaged (`'b..'` or `'.ad'`) where each dot `'.'` could represent any single missing letter `'a'..'z'` inside the dictionary.",
+      "opening": "Iterating linearly across 26 wildcards or checking 10,000 words gets sloppy—inside a Trie, exact letters step down ONE exact child while `'.'` fans recursively across ONLY active `cur.children.values()`!",
+      "mission": "Support dynamic `addWord` and wildcard `'.'` matching inside `search` cleanly.",
+      "conflict": "A plain iterative Trie loop works for literal searches (`WordDictionary` without dots), but `'.'` forces exploring MULTIPLE branches at once!",
+      "stakes": "At most 2 dots per query keep branching tightly bounded (`26^2`), YET writing clean recursion from current `(j, root)` starting at index `j` avoids repeating already-matched prefixes!",
+      "complication": "Wait: remember if `search(\".ad\")` returns True on ANY active child, stop immediately and return `True` without checking remaining siblings!",
+      "criticalDecision": "Run hybrid iterative + recursive `dfs(j, node)`: walk literal chars iteratively; whenever `word[i] == '.'`, loop `for child in cur.children.values(): if dfs(i + 1, child): return True`; after loop finishes `return cur.endOfWord`!",
+      "twist": "Combining iterative loop inside `dfs(j, root)` handles exact characters in O(1) without extra stack frames while reserving recursion strictly for `'.'` wildcards!",
+      "resolution": "Wildcard queries zip through active Trie branches without wasted letters.",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in Agent Sai Srinivasa Athreya: smudged telegram wildcard spots map directly onto Trie DFS branching on `'.'`.",
+      "memoryTrigger": "Agent Sai Srinivasa Athreya: Walk literals in Trie cleanly; on `'.'` branch DFS over ALL `cur.children.values()`!",
+      "trigger": {
+        "characters": "Athreya & Sneha",
+        "mission": "Match dictionary words containing '.' single-char wildcards",
+        "criticalDecision": "Branch DFS over cur.children.values() when char == '.'",
+        "pattern": "Trie + Wildcard DFS"
+      },
+      "mapping": [
+        {
+          "storyElement": "Intact inked character",
+          "dsaConcept": "if c not in cur.children: return False; cur = cur.children[c]",
+          "justification": "Zero overhead deterministic descent."
+        },
+        {
+          "storyElement": "Smudged blank dot '.'",
+          "dsaConcept": "if c == '.': return any(dfs(i+1, child) for child in cur.children.values())",
+          "justification": "Explores ONLY actually existing child letters."
+        },
+        {
+          "storyElement": "Confirming full smudge match",
+          "dsaConcept": "return cur.endOfWord",
+          "justification": "Rejects partial prefix hits cleanly."
+        }
+      ],
+      "whereAnalogyWorks": "Classic merge of Trie structure + DFS backtracking branching.",
+      "whereAnalogyStops": "Do NOT test all 26 letters `a-z` blindly when only 2 children exist in `cur.children`!"
+    },
+    "criticalClue": "Only branch recursively when `word[i] == '.'` over existing `cur.children.values()`; literal letters step straight down!",
+    "pattern": "Trie + DFS",
+    "patternSlug": "dfs",
+    "patternVariation": "Wildcard Trie Search",
+    "patternReasoning": {
+      "whyItApplies": "Trie merges exact literal prefixes in O(L) while DFS seamlessly fans across `'.'` wildcards.",
+      "clues": [
+        "addWord",
+        "search with '.' matching any single letter."
+      ],
+      "requiredConditions": [
+        "Fixed low wildcard count (`<= 2` dots per query)."
+      ],
+      "invariant": "`dfs(j, root)` tests exact suffix match `word[j:]` rooted inside `root`.",
+      "alternativePatterns": [
+        "Length-bucket regex/char scan"
+      ],
+      "whyAlternativesLessSuitable": "Trie prunes mismatched branches immediately at index 0.",
+      "whenToAvoid": [
+        "Multi-char wildcard `'*'` regex matching (use DP instead)."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "trie",
+        "name": "Trie",
+        "whyNeeded": "Shares word prefixes minimizing wildcard fanout."
+      },
+      {
+        "slug": "hash-map",
+        "name": "Hash Map",
+        "whyNeeded": "Iterates active children `.values()` cleanly."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Keep words grouped by length and check character-by-character against every same-length word.",
+      "dryRun": [
+        "Scans all stored words of length L per search."
+      ],
+      "complexity": "O(N * L)",
+      "limitations": "Scans unrelated dictionary entries on every query."
+    },
+    "optimizedApproach": {
+      "intuition": "Trie insertion + hybrid `dfs(j, root)` looping literal edges and branching ONLY on `'.'`.",
+      "steps": [
+        "Insert identical to LC #208 Trie.",
+        "In `dfs(j, root)`: loop `i` from `j` to `len(word)-1`; if `word[i] == '.'` try every `child` via `dfs(i+1, child)`; else step down literal `word[i]`.",
+        "Return `cur.endOfWord`."
+      ],
+      "whyItWorks": "Explores only existing dictionary paths matching literal constraints."
+    },
+    "bruteForcePseudocode": "CLASS BruteDict: bucket by word length; compare chars != '.' sequentially",
+    "optimizedPseudocode": "CLASS WordDictionary:\n  root <- new TrieNode()\n  METHOD addWord(w): standard Trie insert\n  FUNCTION dfs(j, node):\n    cur <- node\n    FOR i FROM j TO len(w) - 1 DO\n      IF w[i] == '.' THEN\n        FOR EACH child IN values(cur.children) DO\n          IF dfs(i + 1, child) THEN RETURN true\n        END FOR\n        RETURN false\n      ELSE\n        IF w[i] NOT IN cur.children THEN RETURN false\n        cur <- cur.children[w[i]]\n      END IF\n    END FOR\n    RETURN cur.endOfWord\n  END FUNCTION\n  METHOD search(w): RETURN dfs(0, root)\nEND CLASS",
+    "bruteForcePython": "class BruteDict:\n    def __init__(self): self.ws = []\n    def addWord(self, w): self.ws.append(w)\n    def search(self, p): return any(len(w)==len(p) and all(a==b or b=='.' for a,b in zip(w,p)) for w in self.ws)",
+    "optimizedPython": "class _WDNode:\n    def __init__(self):\n        self.children = {}\n        self.endOfWord = False\n\nclass WordDictionary:\n    def __init__(self):\n        self.root = _WDNode()\n\n    def addWord(self, word: str) -> None:\n        cur = self.root\n        for c in word:\n            if c not in cur.children:\n                cur.children[c] = _WDNode()\n            cur = cur.children[c]\n        cur.endOfWord = True\n\n    def search(self, word: str) -> bool:\n        def dfs(j, node):\n            cur = node\n            for i in range(j, len(word)):\n                c = word[i]\n                if c == '.':\n                    for child in cur.children.values():\n                        if dfs(i + 1, child):\n                            return True\n                    return False\n                else:\n                    if c not in cur.children:\n                        return False\n                    cur = cur.children[c]\n            return cur.endOfWord\n        return dfs(0, self.root)",
+    "starterPython": "class WordDictionary:\n    def __init__(self):\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "22-27",
+        "code": "if c == '.': for child in cur.children.values():",
+        "explanation": "Fans DFS cleanly ONLY over populated children when hitting dot."
+      },
+      {
+        "lines": "28-32",
+        "code": "else: ... return cur.endOfWord",
+        "explanation": "Exact match walks iteratively and verifies end marker."
+      }
+    ],
+    "optimizedDryRun": [
+      "Words: bad, dad; search(\".ad\") -> \".\" tries \"b\" and \"d\" children -> \"b\"->a->d(end=True) -> True immediately!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "search(\".ad\")",
+      "presets": [
+        {
+          "name": "Wildcard \".ad\"",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  ".",
+                  "a",
+                  "d"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [],
+                  "active": [
+                    0
+                  ],
+                  "conflict": []
+                },
+                "metrics": {
+                  "children": "b, d"
+                },
+                "decisionBadge": "DOT BRANCH",
+                "why": "c='.' at idx 0 branches across active root children {'b','d'}."
+              },
+              {
+                "type": "array",
+                "array": [
+                  "b",
+                  "a",
+                  "d*"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "Match": "bad"
+                },
+                "decisionBadge": "MATCH TERMINAL",
+                "why": "Branch 'b' -> 'a' -> 'd' (endOfWord=True) returns True!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(L) literal / O(26^dots * L) dotted",
+      "space": "O(sum chars)",
+      "bruteTime": "O(N * L)",
+      "bruteSpace": "O(N * L)"
+    },
+    "edgeCases": [
+      "`search(\"...\")` when only 2-letter words stored -> checks `endOfWord` returning False cleanly.",
+      "Leading dot `'.at'` vs trailing dot `'ca.'`."
+    ],
+    "commonMistakes": [
+      "Inside `if c == '.'`, forgetting `return False` after the `for child` loop (falls through checking `cur.endOfWord` on wrong parent node!!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Implement Trie (LC #208)",
+        "description": "Identical foundation without the `'.'` DFS branch.",
+        "sharedPatternReasoning": "Shared `TrieNode` structure."
+      },
+      {
+        "scenarioTitle": "Search Suggestions System (LC #1268)",
+        "description": "Combines Trie prefix navigation + sorted DFS lexicographic harvest.",
+        "sharedPatternReasoning": "Trie + DFS child traversal."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Agent Sai Srinivasa Athreya — Step literals directly and branch DFS across active children on '.'.",
+      "hints": [
+        "Hint 1 (Scene): Agent Sai Srinivasa Athreya — Agent Sai Srinivasa Athreya.",
+        "Hint 2 (Decision): Walk literals down Trie; branch DFS over cur.children.values() when hitting '.'.",
+        "Hint 3 (Pattern): Trie (Wildcard DFS Search)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu film anchor this lesson?",
+          "expectedKeywords": [
+            "agent",
+            "agent"
+          ],
+          "modelAnswer": "Agent Sai Srinivasa Athreya — Agent Sai Srinivasa Athreya."
+        },
+        {
+          "id": "q2",
+          "question": "What was the protagonist's algorithmic mission?",
+          "expectedKeywords": [
+            "support",
+            "addword",
+            "wildcard"
+          ],
+          "modelAnswer": "Support addWord and '.' wildcard search."
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked brute-force exploration?",
+          "expectedKeywords": [
+            "brute",
+            "list",
+            "scan"
+          ],
+          "modelAnswer": "Brute list scan checks unrelated words; '.' needs multi-child exploration."
+        },
+        {
+          "id": "q4",
+          "question": "What critical branching or pruning rule unlocked the optimal approach?",
+          "expectedKeywords": [
+            "walk",
+            "literals",
+            "down",
+            "trie"
+          ],
+          "modelAnswer": "Walk literals down Trie; branch DFS over cur.children.values() when hitting '.'."
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "trie",
+            "wildcard"
+          ],
+          "modelAnswer": "Trie — Wildcard DFS Search"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(26^d * l)",
+            "o(total chars)"
+          ],
+          "modelAnswer": "Time: O(26^d * L), Space: O(total chars)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "extra-characters-in-a-string",
+    "order": 141,
+    "leetcodeNumber": 2707,
+    "title": "Extra Characters in a String",
+    "slug": "extra-characters-in-a-string",
+    "category": "Tries",
+    "difficulty": "Medium",
+    "originalUrl": "https://leetcode.com/problems/extra-characters-in-a-string/",
+    "neetcodeUrl": "https://neetcode.io/problems/extra-characters-in-a-string?list=neetcode250",
+    "summary": "Break `s` into valid substrings from `dictionary`; any remaining unused characters count as extra. Minimize total leftover extra characters.",
+    "inputOutput": {
+      "input": "s = \"leetscode\", dictionary = [\"leet\",\"code\",\"leetcode\"]",
+      "output": "1 (leave out 's')"
+    },
+    "constraints": [
+      "1 <= len(s) <= 50",
+      "1 <= len(dictionary) <= 50"
+    ],
+    "movieReference": "Pokiri",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Pandu / Krishna Manohar IPS",
+      "supporting": [
+        "Ali Bhai"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Pandu Filtering Out Stray Corrupt Code Letters Between Verified Intel Intercepts",
+      "location": "Hyderabad Undercover Safehouse",
+      "sceneBackground": "Interception wiretaps insert random junk characters between valid syndicate codewords (`'leet' + 's' + 'code'`). Leaving `'s'` behind loses 1 point—matching known dictionary codewords skips over zero junk!",
+      "opening": "Instead of scanning ALL 50 dictionary words at every index `i`, Pandu packs the dictionary into a `Trie` so one left-to-right walk `j = i..n-1` terminates the instant `s[j]` falls off the Trie!",
+      "mission": "Find the minimum number of unmatched characters across `s` after greedily/optimally carving dictionary words.",
+      "conflict": "Skipping a word early might let a LONGER overlapping word later cover even more letters—making local greedy fails inevitable without DP!",
+      "stakes": "Plain slice hashing (`s[i:j+1] in wordSet`) copies substrings repeatedly inside `O(n^2)` transitions.",
+      "complication": "At each position `i`, TWO choices compete cleanly: (1) drop `s[i]` as `+1` extra (`1 + dp[i + 1]`), OR (2) walk `j >= i` down the Trie picking ANY `endOfWord` hit `(dp[j + 1])` with ZERO extra cost!",
+      "criticalDecision": "Insert `dictionary` into a `Trie`; compute bottom-up `dp[i]` (`n` down to `0`, `dp[n] = 0`): initialize `dp[i] = 1 + dp[i + 1]` (skip `s[i]`), then walk `cur = trie.root` from `j = i .. n-1`: break immediately if `s[j] not in cur.children`, and whenever `cur.endOfWord` update `dp[i] = min(dp[i], dp[j + 1])`!",
+      "twist": "Trie traversal turns inner substring matching into O(1) character pointer hops AND stops dead early whenever no dictionary word starts with `s[i..j]`!",
+      "resolution": "`dp[0]` returns exact minimal leftover character count in `O(n^2 + totalDictChars)` cleanly!",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in Pokiri: separating valid syndicate codes from wiretap noise mirrors Trie + 1D Min-Cost String DP.",
+      "memoryTrigger": "Pokiri: `dp[i] = 1 + dp[i+1]` (skip char as junk), then walk Trie from `i`: on `endOfWord` update `min(dp[i], dp[j+1])`!",
+      "trigger": {
+        "characters": "Pandu & Ali Bhai",
+        "mission": "Minimize unmatched extra letters after carving dictionary words",
+        "criticalDecision": "1D suffix DP + Trie character walk breaking early on missing prefix",
+        "pattern": "Trie + 1-D Dynamic Programming"
+      },
+      "mapping": [
+        {
+          "storyElement": "Dropping single noise character `s[i]`",
+          "dsaConcept": "dp[i] = 1 + dp[i + 1]",
+          "justification": "Baseline worst-case cost is paying 1 penalty for s[i]."
+        },
+        {
+          "storyElement": "Walking syndicate code dictionary prefix",
+          "dsaConcept": "cur = cur.children[s[j]] (break on miss)",
+          "justification": "Zero substring slice creation + instant prefix pruning."
+        },
+        {
+          "storyElement": "Completed codeword saves zero penalty",
+          "dsaConcept": "if cur.endOfWord: dp[i] = min(dp[i], dp[j+1])",
+          "justification": "Covers interval [i..j] completely with zero extra chars."
+        }
+      ],
+      "whereAnalogyWorks": "Combines Trie optimization directly onto string segmentation DP.",
+      "whereAnalogyStops": "Remember DP skips ANY leftover single char cleanly (unlike Word Break where skips are forbidden)."
+    },
+    "criticalClue": "Initialize `dp[i] = 1 + dp[i + 1]` (skip one char), then walk `j` down a `Trie` updating `dp[i] = min(dp[i], dp[j + 1])` at every word end!",
+    "pattern": "Dynamic Programming / Trie",
+    "patternSlug": "dfs",
+    "patternVariation": "Trie-Guided Suffix Segmentation DP",
+    "patternReasoning": {
+      "whyItApplies": "Overlapping word boundaries create optimal substructure; Trie eliminates substring slicing overhead.",
+      "clues": [
+        "Minimize extra leftover chars",
+        "Break s into dictionary words."
+      ],
+      "requiredConditions": [
+        "`len(s) <= 50`..`1000`."
+      ],
+      "invariant": "`dp[i]` holds exact minimum unmatched extra characters in suffix `s[i:]`.",
+      "alternativePatterns": [
+        "DP + `HashSet` substring slicing (`O(n^3)`)"
+      ],
+      "whyAlternativesLessSuitable": "Allocates `s[i:j+1]` slice hashes cleanly avoided via Trie pointer walk.",
+      "whenToAvoid": [
+        "When full sentences rather than scalar min-cost must be returned."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "trie",
+        "name": "Trie",
+        "whyNeeded": "Validates expanding prefixes `s[i..j]` without string slicing."
+      },
+      {
+        "slug": "array",
+        "name": "Array",
+        "whyNeeded": "Stores suffix DP table `dp[0..n]`."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Try skip vs slice `s[i:j+1] in dict` recursively without memo.",
+      "dryRun": [
+        "Recomputes same index i exponentially."
+      ],
+      "complexity": "O(2^n)",
+      "limitations": "Treats duplicate sub-suffixes independently."
+    },
+    "optimizedApproach": {
+      "intuition": "Build `Trie` of dictionary + backwards `dp[n..0]` updating at Trie `endOfWord`.",
+      "steps": [
+        "Insert every word into Trie.",
+        "Init `dp = [0] * (n + 1)`.",
+        "For `i` from `n - 1` down to `0`: set `dp[i] = 1 + dp[i+1]`, step Trie for `j >= i` breaking on missing char and minimizing `dp[j+1]` on `endOfWord`."
+      ],
+      "whyItWorks": "Optimal skip-or-match transitions evaluated once per start index."
+    },
+    "bruteForcePseudocode": "PROCEDURE MinExtraBrute(s, dict): recursive without memo trying skip +1 or matching prefix",
+    "optimizedPseudocode": "PROCEDURE MinExtraChar(s, dict):\n  BUILD Trie from dict; dp[n] <- 0\n  FOR i FROM n - 1 DOWN TO 0 DO\n    dp[i] <- 1 + dp[i + 1]\n    cur <- trie.root\n    FOR j FROM i TO n - 1 DO\n      IF s[j] NOT IN cur.children THEN BREAK\n      cur <- cur.children[s[j]]\n      IF cur.endOfWord THEN dp[i] <- MIN(dp[i], dp[j + 1])\n    END FOR\n  END FOR\n  RETURN dp[0]\nEND PROCEDURE",
+    "bruteForcePython": "def min_extra_brute(s, d):\n    ws = set(d)\n    def f(i):\n        if i == len(s): return 0\n        best = 1 + f(i+1)\n        for j in range(i, len(s)):\n            if s[i:j+1] in ws: best = min(best, f(j+1))\n        return best\n    return f(0)",
+    "optimizedPython": "class Solution:\n    def minExtraChar(self, s: str, dictionary: list[str]) -> int:\n        root = {}\n        for w in dictionary:\n            cur = root\n            for ch in w:\n                cur = cur.setdefault(ch, {})\n            cur['#'] = True\n        n = len(s)\n        dp = [0] * (n + 1)\n        for i in range(n - 1, -1, -1):\n            dp[i] = 1 + dp[i + 1]\n            cur = root\n            for j in range(i, n):\n                if s[j] not in cur:\n                    break\n                cur = cur[s[j]]\n                if '#' in cur:\n                    dp[i] = min(dp[i], dp[j + 1])\n        return dp[0]",
+    "starterPython": "class Solution:\n    def minExtraChar(self, s: str, dictionary: list[str]) -> int:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "3-8",
+        "code": "Compact nested dict Trie with '#' end marker",
+        "explanation": "Lightweight Python Trie avoids extra node class overhead."
+      },
+      {
+        "lines": "11-19",
+        "code": "dp[i] = 1 + dp[i+1]; walk j down Trie breaking on miss",
+        "explanation": "Checks skip vs every matching Trie word starting at i cleanly."
+      }
+    ],
+    "optimizedDryRun": [
+      "\"leetscode\", [\"leet\",\"code\"]: dp[5..8]=\"code\"->0; dp[4]=\"s\"->1+0=1; dp[0] matches \"leet\"->min(5, dp[4])=1!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "\"leetscode\"",
+      "presets": [
+        {
+          "name": "leetscode DP + Trie",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    5
+                  ],
+                  "active": [],
+                  "conflict": [
+                    4
+                  ]
+                },
+                "metrics": {
+                  "dp[4]": 1
+                },
+                "decisionBadge": "SUFFIX 'scode'",
+                "why": "'code' ends cleanly -> dp[5]=0; stray 's' costs dp[4]=1+0=1."
+              },
+              {
+                "type": "array",
+                "array": [
+                  1,
+                  2,
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    5
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "MinExtra": 1
+                },
+                "decisionBadge": "PREFIX 'leet'",
+                "why": "Index 0 walks l->e->e->t hitting '#': dp[0]=min(skip, dp[4]=1)=1!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(n^2 + totalDict)",
+      "space": "O(n + totalDict)",
+      "bruteTime": "O(2^n)",
+      "bruteSpace": "O(n)"
+    },
+    "edgeCases": [
+      "Zero words match -> returns `len(s)`.",
+      "Exact full string cover -> returns `0`."
+    ],
+    "commonMistakes": [
+      "Using greedy longest match (`[\"ab\", \"bc\"]` vs `\"abc\"`) instead of checking all splits via DP!",
+      "Not breaking early when `s[j] not in cur`."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Word Break (LC #139)",
+        "description": "Identical structure without allowing `+1` skip transitions.",
+        "sharedPatternReasoning": "Trie + 1D suffix DP."
+      },
+      {
+        "scenarioTitle": "Word Break II (LC #140)",
+        "description": "Extends matching transitions with explicit sentence outputs.",
+        "sharedPatternReasoning": "Shared prefix dictionary decomposition."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Pokiri — Walk backwards with default skip dp[i]=1+dp[i+1] and prune dead slices using Trie.",
+      "hints": [
+        "Hint 1 (Scene): Pokiri — Pandu / Krishna Manohar IPS.",
+        "Hint 2 (Decision): Walk backwards computing dp[i]=1+dp[i+1] and update via Trie walk end-of-word.",
+        "Hint 3 (Pattern): Trie + Dynamic Programming (Suffix DP With Trie)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu film anchor this lesson?",
+          "expectedKeywords": [
+            "pandu",
+            "pokiri"
+          ],
+          "modelAnswer": "Pokiri — Pandu / Krishna Manohar IPS."
+        },
+        {
+          "id": "q2",
+          "question": "What was the protagonist's algorithmic mission?",
+          "expectedKeywords": [
+            "minimize",
+            "extra",
+            "unchosen"
+          ],
+          "modelAnswer": "Minimize extra unchosen letters breaking s by dictionary."
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked brute-force exploration?",
+          "expectedKeywords": [
+            "greedy",
+            "fails",
+            "overlapping"
+          ],
+          "modelAnswer": "Greedy fails overlapping options; substring slices rehash."
+        },
+        {
+          "id": "q4",
+          "question": "What critical branching or pruning rule unlocked the optimal approach?",
+          "expectedKeywords": [
+            "walk",
+            "backwards",
+            "computing",
+            "dp[i]=1+dp[i+1"
+          ],
+          "modelAnswer": "Walk backwards computing dp[i]=1+dp[i+1] and update via Trie walk end-of-word."
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "trie",
+            "suffix"
+          ],
+          "modelAnswer": "Trie + Dynamic Programming — Suffix DP With Trie"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(n^2)",
+            "o(n + d)"
+          ],
+          "modelAnswer": "Time: O(n^2), Space: O(n + D)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  },
+  {
+    "problemId": "search-for-word-ii",
+    "order": 142,
+    "leetcodeNumber": 212,
+    "title": "Word Search II",
+    "slug": "search-for-word-ii",
+    "category": "Tries",
+    "difficulty": "Hard",
+    "originalUrl": "https://leetcode.com/problems/word-search-ii/",
+    "neetcodeUrl": "https://neetcode.io/problems/search-for-word-ii?list=neetcode250",
+    "summary": "Given an `m x n` letter `board` and list `words` (up to `3 * 10^4` words!), return all dictionary words found along 4-directional simple paths.",
+    "inputOutput": {
+      "input": "board=[[\"o\",\"a\",\"a\",\"n\"],[\"e\",\"t\",\"a\",\"e\"],[\"i\",\"h\",\"k\",\"r\"],[\"i\",\"f\",\"l\",\"v\"]], words=[\"oath\",\"pea\",\"eat\",\"rain\"]",
+      "output": "[\"eat\",\"oath\"]"
+    },
+    "constraints": [
+      "1 <= m, n <= 12",
+      "1 <= len(words) <= 3 * 10^4",
+      "Each word has unique entry"
+    ],
+    "movieReference": "Kalki 2898 AD",
+    "sceneType": "fictional_inspired",
+    "characters": {
+      "main": "Bhairava",
+      "supporting": [
+        "Ashwatthama",
+        "Sumathi (SUM-80)"
+      ]
+    },
+    "story": {
+      "sceneIdentification": "Bhairava Sweeping the Entire 30,000-Code Bounty Registry in One Simultaneous Grid Walk",
+      "location": "Complex Biometric Grid Floor",
+      "sceneBackground": "Instead of walking the `12 x 12` biometric vault `30,000` separate times (once per bounty code—guaranteed timeout!), Bhairava merges ALL 30,000 targets into ONE unified `Trie`!",
+      "opening": "Now a single walk from `(r, c)` tests EVERY word sharing prefix `'o' -> 'a'` simultaneously—and drops branches the moment no dictionary prefix follows!",
+      "mission": "Extract every dictionary word present on `board` within strict milliseconds.",
+      "conflict": "Running Word Search I 30,000 separate times triggers massive TLE—AND even WITH a plain Trie, finding common words like `'aaaa...'` thousands of times stalls unless found leaves are PRUNED out of the Trie!",
+      "stakes": "Repeatedly re-finding `'oath'` from multiple board positions inserts duplicates unless cleared or deduplicated cleanly!",
+      "complication": "How do you guarantee a Trie branch disappears completely once every word beneath it has already been discovered?",
+      "criticalDecision": "Insert all `words` into ONE `Trie` storing the full `node['#'] = word` string at leaves. On DFS `(r, c, parent)`: check `ch = board[r][c]` in `parent`, pop `node.pop('#')` cleanly when discovered, recurse 4 neighbors with `board[r][c] = '#'`, restore tile, AND **prune dead leaf node** (`if not node: parent.pop(ch)`)!",
+      "twist": "Pruning empty subtrees (`if not node: parent.pop(ch)`) progressively evaporates the Trie as words get found—making subsequent grid cells finish in `O(1)`!",
+      "resolution": "Clean single-pass Trie DFS harvests all matching dictionary words with automatic leaf pruning.",
+      "algorithmicBridgeNotice": "Fictional Telugu Movie-Inspired Scenario in Kalki 2898 AD: folding 30,000 lookups into one self-pruning Trie captures Word Search II optimization.",
+      "memoryTrigger": "Kalki 2898 AD: Pack all `words` into ONE Trie -> store word at `'#'` -> pop `'#'` on hit -> prune empty child nodes (`if not child: parent.pop(ch)`)!",
+      "trigger": {
+        "characters": "Bhairava & Ashwatthama",
+        "mission": "Find all 30k dictionary words on a 12x12 board in one unified pass",
+        "criticalDecision": "Build unified Trie storing full words; pop hits AND prune emptied Trie branches",
+        "pattern": "Trie + Grid Backtracking + Trie Pruning"
+      },
+      "mapping": [
+        {
+          "storyElement": "Merging 30,000 separate searches into one scanner",
+          "dsaConcept": "Unified Trie across entire words[]",
+          "justification": "Processes shared prefixes `\"app\"`, `\"apple\"` in single grid path."
+        },
+        {
+          "storyElement": "Checking off captured bounty",
+          "dsaConcept": "word = node.pop('#')",
+          "justification": "Prevents duplicate outputs automatically in O(1)."
+        },
+        {
+          "storyElement": "Shredding empty finished branches",
+          "dsaConcept": "if not node: parent.pop(ch)",
+          "justification": "Prevents TLE on dense grids with many shared prefixes like `'aaaa'`."
+        }
+      ],
+      "whereAnalogyWorks": "Demonstrates why dynamic Trie pruning separates Passing vs TLE Hard solutions.",
+      "whereAnalogyStops": "Do NOT skip restoring `board[r][c] = ch` when unwinding."
+    },
+    "criticalClue": "Two tricks defeat Word Search II TLE cleanly: (1) Single unified `Trie`; (2) `pop` discovered words AND delete empty child Trie branches (`if not child: parent.pop(ch)`)!",
+    "pattern": "Trie + Backtracking",
+    "patternSlug": "dfs",
+    "patternVariation": "Self-Pruning Dictionary Trie + Grid DFS",
+    "patternReasoning": {
+      "whyItApplies": "Simultaneous prefix matching merges `30,000` loops into ONE grid search; node pruning shrinks work dynamically as answers appear.",
+      "clues": [
+        "Large word list (30,000 words)",
+        "m x n character board."
+      ],
+      "requiredConditions": [
+        "Adjacent orthogonal simple paths on small `<= 12 x 12` board."
+      ],
+      "invariant": "Every word currently surviving inside the pruned Trie has NOT yet been emitted to `res`.",
+      "alternativePatterns": [
+        "Call Word Search I in loop (`O(W * m * n * 3^L)` -> TLE!)"
+      ],
+      "whyAlternativesLessSuitable": "30,000 full-grid restarts explode past time limits.",
+      "whenToAvoid": [
+        "Single target word (`W == 1` -> Word Search I skips building a Trie)."
+      ]
+    },
+    "relatedDataStructures": [
+      {
+        "slug": "trie",
+        "name": "Trie",
+        "whyNeeded": "Shares prefixes across all 30,000 target words & supports dead-branch pruning."
+      },
+      {
+        "slug": "matrix",
+        "name": "Matrix",
+        "whyNeeded": "4-directional cell walking with `'#'` cycle guard."
+      }
+    ],
+    "bruteForce": {
+      "intuition": "Loop `for w in words: run word_search_1(board, w)`.",
+      "dryRun": [
+        "30,000 independent restarts over entire board."
+      ],
+      "complexity": "O(W * m * n * 3^L)",
+      "limitations": "Severe TLE on shared-prefix dictionaries."
+    },
+    "optimizedApproach": {
+      "intuition": "Build `Trie` of all words; sweep grid once pruning found ends & empty subtrees.",
+      "steps": [
+        "Insert every `w` storing `cur['$'] = w` at terminal.",
+        "At `(r, c)` inside `dfs(r, c, parent)`: step into `node = parent[ch]`; if `'$' in node` collect & `pop('$')`.",
+        "Mark `board[r][c] = '*'`, recurse 4 neighbors while `node` non-empty, restore tile, and prune `if not node: parent.pop(ch)`!"
+      ],
+      "whyItWorks": "Finished Trie subtrees vanish in O(1), collapsing subsequent search cost cleanly."
+    },
+    "bruteForcePseudocode": "PROCEDURE FindWordsBrute(board, words): run Exist(board, w) individually for every w",
+    "optimizedPseudocode": "PROCEDURE FindWords(board, words):\n  BUILD Trie storing complete word string inside terminal node['$']\n  FUNCTION dfs(r, c, parent):\n    ch <- board[r][c]\n    IF ch NOT IN parent THEN RETURN\n    node <- parent[ch]\n    IF '$' IN node THEN APPEND node.pop('$') TO res\n    board[r][c] <- '*'\n    FOR (nr, nc) IN 4 neighbors IF valid AND node non-empty: dfs(nr, nc, node)\n    board[r][c] <- ch\n    IF node is empty THEN DELETE parent[ch]\n  END FUNCTION\n  FOR all (r, c): dfs(r, c, root)\n  RETURN res\nEND PROCEDURE",
+    "bruteForcePython": "def find_words_brute(board, words):\n    return [w for w in words if exist(board, w)]",
+    "optimizedPython": "class Solution:\n    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:\n        root = {}\n        for w in words:\n            cur = root\n            for ch in w:\n                cur = cur.setdefault(ch, {})\n            cur['$'] = w\n        R, C = len(board), len(board[0])\n        res = []\n        def dfs(r, c, parent):\n            ch = board[r][c]\n            if ch not in parent:\n                return\n            node = parent[ch]\n            if '$' in node:\n                res.append(node.pop('$'))\n            board[r][c] = '*'\n            if node:\n                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                    nr, nc = r + dr, c + dc\n                    if 0 <= nr < R and 0 <= nc < C and board[nr][nc] != '*':\n                        dfs(nr, nc, node)\n            board[r][c] = ch\n            if not node:\n                parent.pop(ch)\n        for r in range(R):\n            for c in range(C):\n                if board[r][c] in root:\n                    dfs(r, c, root)\n        return res",
+    "starterPython": "class Solution:\n    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:\n        pass",
+    "pythonLineByLine": [
+      {
+        "lines": "15-17",
+        "code": "if '$' in node: res.append(node.pop('$'))",
+        "explanation": "Records match and removes end flag so duplicate paths aren't re-added."
+      },
+      {
+        "lines": "19-26",
+        "code": "if node: recurse 4 neighbors ... if not node: parent.pop(ch)",
+        "explanation": "Critical pruning skips empty child branches dynamically!"
+      }
+    ],
+    "optimizedDryRun": [
+      "board starts at (0,0)=\"o\"->a->t->h(\"$\":\"oath\") -> pop \"$\", prune empty \"h\",\"t\",\"a\",\"o\" on unwind!"
+    ],
+    "visualizationConfig": {
+      "supported": true,
+      "engineKey": "generic-trace",
+      "visualType": "array",
+      "defaultInputLabel": "Found words",
+      "presets": [
+        {
+          "name": "Self-Pruning Trie Walk",
+          "input": {
+            "steps": [
+              {
+                "type": "array",
+                "array": [
+                  "o",
+                  "a",
+                  "t",
+                  "h"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "Found": "oath"
+                },
+                "decisionBadge": "HIT 'oath'",
+                "why": "Walk o->a->t->h, pop '$' saving 'oath', prune dead leaf 'h->t->a->o'!"
+              },
+              {
+                "type": "array",
+                "array": [
+                  "e",
+                  "a",
+                  "t"
+                ],
+                "pointers": [],
+                "highlights": {
+                  "settled": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "active": [],
+                  "conflict": []
+                },
+                "metrics": {
+                  "Res": "['oath','eat']"
+                },
+                "decisionBadge": "HIT 'eat' & DONE",
+                "why": "Walk e->a->t saving 'eat'; Trie now empty so remaining board cells skip in O(1)!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "complexity": {
+      "time": "O(m * n * 3^L)",
+      "space": "O(totalChars)",
+      "bruteTime": "O(W * m * n * 3^L)",
+      "bruteSpace": "O(m * n)"
+    },
+    "edgeCases": [
+      "`words` containing prefix & word (`[\"oa\", \"oath\"]`) — keep `if node:` check so DFS continues from `'oa'` down to `'oath'`!",
+      "Dense uniform board `[['a']*12]*12` saved purely by leaf pruning!"
+    ],
+    "commonMistakes": [
+      "Pruning `'oa'` BEFORE finishing `'oath'` (`node` still has `'t'` child so `if not node:` stays False cleanly!).",
+      "Using `res = set()` without popping Trie branches (still hits TLE!)."
+    ],
+    "interviewRecognition": [
+      {
+        "scenarioTitle": "Word Search (LC #79)",
+        "description": "Single-word specialization where building a Trie isn't needed.",
+        "sharedPatternReasoning": "Shared 4-way grid marking DFS."
+      },
+      {
+        "scenarioTitle": "Implement Trie (LC #208)",
+        "description": "Underlying prefix-tree engine powering simultaneous dictionary sweep.",
+        "sharedPatternReasoning": "Trie representation."
+      }
+    ],
+    "checkpoints": {
+      "shortScenePrompt": "Kalki 2898 AD — Pack all words into one Trie, pop matched '$' words, and prune empty branches.",
+      "hints": [
+        "Hint 1 (Scene): Kalki 2898 AD — Bhairava.",
+        "Hint 2 (Decision): Use ONE unified Trie storing full words; pop matched markers AND delete empty nodes.",
+        "Hint 3 (Pattern): Trie + Backtracking (Self-Pruning Trie Grid)"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which characters and Telugu film anchor this lesson?",
+          "expectedKeywords": [
+            "bhairava",
+            "kalki"
+          ],
+          "modelAnswer": "Kalki 2898 AD — Bhairava."
+        },
+        {
+          "id": "q2",
+          "question": "What was the protagonist's algorithmic mission?",
+          "expectedKeywords": [
+            "find",
+            "dictionary",
+            "words"
+          ],
+          "modelAnswer": "Find all dictionary words on 2D letter board."
+        },
+        {
+          "id": "q3",
+          "question": "What obstacle blocked brute-force exploration?",
+          "expectedKeywords": [
+            "running",
+            "separate",
+            "searches"
+          ],
+          "modelAnswer": "Running 30k separate searches causes TLE."
+        },
+        {
+          "id": "q4",
+          "question": "What critical branching or pruning rule unlocked the optimal approach?",
+          "expectedKeywords": [
+            "unified",
+            "trie",
+            "storing",
+            "full"
+          ],
+          "modelAnswer": "Use ONE unified Trie storing full words; pop matched markers AND delete empty nodes."
+        },
+        {
+          "id": "q5",
+          "question": "Which pattern and variation apply here?",
+          "expectedKeywords": [
+            "trie",
+            "self-pruning"
+          ],
+          "modelAnswer": "Trie + Backtracking — Self-Pruning Trie Grid"
+        },
+        {
+          "id": "q6",
+          "question": "What Time and Space complexity does it achieve?",
+          "expectedKeywords": [
+            "o(m*n*3^l)",
+            "o(total chars)"
+          ],
+          "modelAnswer": "Time: O(m*n*3^L), Space: O(total chars)."
+        }
+      ]
+    },
+    "contentReadiness": {
+      "curriculumRegistered": true,
+      "storyCompleted": true,
+      "explanationCompleted": true,
+      "pseudocodeCompleted": true,
+      "pythonCompleted": true,
+      "visualizationCompleted": true,
+      "lessonVerified": true
+    },
+    "verificationStatus": "verified"
+  }
+]

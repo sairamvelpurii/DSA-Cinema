@@ -1,0 +1,1655 @@
+[
+  {
+    "slug": "arrays-and-hashing",
+    "order": 1,
+    "title": "Arrays & Hashing",
+    "subtitle": "Frequency Maps, Prefix Sums & O(1) Complement Lookup",
+    "description": "Master constant-time lookup structures, frequency grouping, prefix/suffix products, and in-place hashing tricks across 22 official problems.",
+    "officialCount": 22,
+    "primaryPatternSlug": "arrays-and-hashing",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 9 foundational problems.",
+        "problemSlugs": [
+          "concatenation-of-array",
+          "duplicate-integer",
+          "is-anagram",
+          "two-integer-sum",
+          "longest-common-prefix",
+          "remove-element",
+          "majority-element",
+          "design-hashset",
+          "design-hashmap"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 12 medium problems.",
+        "problemSlugs": [
+          "anagram-groups",
+          "sort-an-array",
+          "sort-colors",
+          "top-k-elements-in-list",
+          "string-encode-and-decode",
+          "range-sum-query-2d-immutable",
+          "products-of-array-discluding-self",
+          "valid-sudoku",
+          "longest-consecutive-sequence",
+          "best-time-to-buy-and-sell-stock-ii",
+          "majority-element-ii",
+          "subarray-sum-equals-k"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 1 hard interview problems.",
+        "problemSlugs": [
+          "first-missing-positive"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "ah-1",
+        "title": "Subarray Divisible by K",
+        "prompt": "Given an integer array `nums` (including negatives) and integer `k`, count contiguous subarrays whose sum is divisible by `k` in O(n) time.",
+        "isCategoryPattern": true,
+        "correctApproach": "Prefix Sum Modulo + Hash Map Frequency",
+        "options": [
+          "Prefix Sum Modulo + Hash Map Frequency",
+          "Sliding Window Contraction",
+          "Two Pointers Convergence",
+          "Binary Search on Prefix Sums"
+        ],
+        "explanation": "If `prefix[j] % k == prefix[i] % k`, then the slice `(i, j]` is divisible by `k`. Because negatives break monotonicity, a Prefix Modulo Frequency Map solves it in O(n)."
+      },
+      {
+        "id": "ah-2",
+        "title": "Sorted Pair Target Sum (Constant Extra Space)",
+        "prompt": "Given a 1-indexed array ALREADY SORTED in non-decreasing order, find two numbers adding up to `target` using O(1) extra space.",
+        "isCategoryPattern": false,
+        "correctApproach": "Opposite-Direction Two Pointers (NOT Hash Map)",
+        "options": [
+          "Hash Map Complement Lookup",
+          "Opposite-Direction Two Pointers (NOT Hash Map)",
+          "Sort + Bucket Frequency",
+          "Trie Prefix Lookup"
+        ],
+        "explanation": "Decoy alert! A Hash Map costs O(n) extra space and ignores the sorted property. Converging Two Pointers satisfies O(1) extra space cleanly."
+      },
+      {
+        "id": "ah-3",
+        "title": "Longest Consecutive Run in Unsorted Stream",
+        "prompt": "Given an UNSORTED list of 100,000 integers, find the length of the longest sequence of consecutive integers (`x, x+1, x+2, ...`) in strictly O(n) time.",
+        "isCategoryPattern": true,
+        "correctApproach": "Hash Set + Sequence-Start Filtering (`x - 1 not in set`)",
+        "options": [
+          "Sorting + Linear Scan",
+          "Hash Set + Sequence-Start Filtering (`x - 1 not in set`)",
+          "Monotonic Stack",
+          "Min-Heap Extraction"
+        ],
+        "explanation": "Sorting violates O(n) time (`O(n log n)`). Dumping numbers into a Hash Set and expanding upward ONLY when `x - 1` is absent visits every number at most twice: true O(n)."
+      }
+    ]
+  },
+  {
+    "slug": "two-pointers",
+    "order": 2,
+    "title": "Two Pointers",
+    "subtitle": "Coordinated Index Reasoning & Search-Space Elimination",
+    "description": "Converging, same-direction, read/write, and multi-stream pointer reasoning across all 13 official problems.",
+    "officialCount": 13,
+    "primaryPatternSlug": "two-pointers",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 6 foundational problems.",
+        "problemSlugs": [
+          "reverse-string",
+          "is-palindrome",
+          "valid-palindrome-ii",
+          "merge-strings-alternately",
+          "merge-sorted-array",
+          "remove-duplicates-from-sorted-array"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 6 medium problems.",
+        "problemSlugs": [
+          "two-integer-sum-ii",
+          "three-integer-sum",
+          "4sum",
+          "rotate-array",
+          "max-water-container",
+          "boats-to-save-people"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 1 hard interview problems.",
+        "problemSlugs": [
+          "trapping-rain-water"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "mc-1",
+        "title": "Squares of a Sorted Array",
+        "prompt": "Given an integer array `nums` sorted in non-decreasing order (which may include negative values like `[-7, -3, 2, 3, 11]`), return a new array of the squares of each number sorted in non-decreasing order in O(n) time.",
+        "isCategoryPattern": true,
+        "correctApproach": "Opposite-Direction Two Pointers + Backward Write",
+        "options": [
+          "Opposite-Direction Two Pointers + Backward Write",
+          "Same-Direction Fast & Slow Pointers",
+          "Hash Map Complement Lookup",
+          "Monotonic Stack"
+        ],
+        "explanation": "Because negative numbers become large positive squares, the LARGEST squares always sit at the outer extremes (`left = 0` or `right = n - 1`). Place `left` and `right` at the ends and fill the result array FROM THE BACK (`n - 1` down to `0`)!"
+      },
+      {
+        "id": "mc-2",
+        "title": "Unsorted Pair Indices Sum",
+        "prompt": "Given an UNSORTED integer array `nums = [3, 2, 4]` and `target = 6`, return the ORIGINAL 0-based indices `[i, j]` of two elements adding up to `target` in O(n) time.",
+        "isCategoryPattern": false,
+        "correctApproach": "Hash Map Complement Lookup (NOT Two Pointers)",
+        "options": [
+          "Opposite-Direction Two Pointers",
+          "Hash Map Complement Lookup (NOT Two Pointers)",
+          "Same-Direction Read & Write Pointers",
+          "Two Pointers Across Two Arrays"
+        ],
+        "explanation": "Decoy alert! Sorting destroys original indices AND takes O(n log n), while unsorted opposite pointers cannot eliminate candidates monotonically. A Hash Map solves unsorted Two Sum in O(n) time."
+      },
+      {
+        "id": "mc-3",
+        "title": "Move Zeroes In-Place",
+        "prompt": "Given an integer array `nums`, move all `0`s to the end of it while maintaining the relative order of the non-zero elements. You must do this in-place without making a copy of the array.",
+        "isCategoryPattern": true,
+        "correctApproach": "In-Place Read & Write Pointers (Same Direction)",
+        "options": [
+          "In-Place Read & Write Pointers (Same Direction)",
+          "Opposite-Direction Swap Pointers",
+          "Two Pointers Across Two Arrays",
+          "Sliding Window with Hash Map"
+        ],
+        "explanation": "Opposite-direction swaps would scramble the relative order of non-zero elements! Instead, keep a `write` boundary at the front and a `read` pointer sweeping left-to-right, swapping/writing non-zeros into `write`\u2014just like Remove Duplicates From Sorted Array!"
+      },
+      {
+        "id": "mc-4",
+        "title": "Subarray Sum Equals K (With Negatives)",
+        "prompt": "Given an array of integers `nums` (which contains negative, zero, and positive integers) and an integer `k`, return the total number of contiguous subarrays whose sum equals `k`.",
+        "isCategoryPattern": false,
+        "correctApproach": "Prefix Sum + Hash Map (NOT Two Pointers)",
+        "options": [
+          "Same-Direction Two Pointers / Sliding Window",
+          "Opposite-Direction Two Pointers",
+          "Prefix Sum + Hash Map (NOT Two Pointers)",
+          "In-Place Read & Write Pointers"
+        ],
+        "explanation": "Decoy alert! Because negative integers exist, expanding right does NOT monotonically increase the sum and shrinking left does NOT monotonically decrease it. Prefix Sum + Frequency Hash Map handles negatives in O(n)."
+      },
+      {
+        "id": "mc-5",
+        "title": "Is Subsequence",
+        "prompt": "Given two strings `s` and `t`, return True if `s` is a subsequence of `t` (characters of `s` appear in `t` in relative order, not necessarily contiguously), or False otherwise.",
+        "isCategoryPattern": true,
+        "correctApproach": "Two Pointers Across Two Arrays / Strings",
+        "options": [
+          "Two Pointers Across Two Arrays / Strings",
+          "Opposite-Direction Two Pointers",
+          "Three-Reversal Rotation",
+          "Fast & Slow Cycle Detection"
+        ],
+        "explanation": "Maintain `i = 0` in `s` and `j = 0` in `t`. Always advance `j += 1`, and advance `i += 1` whenever `s[i] == t[j]`. Return `i == len(s)`."
+      },
+      {
+        "id": "mc-6",
+        "title": "Sort Colors (0s, 1s, 2s In-Place)",
+        "prompt": "Given an array `nums` containing only `0`, `1`, and `2`, sort them in-place in one pass using O(1) extra space so all `0`s come first, then `1`s, then `2`s.",
+        "isCategoryPattern": true,
+        "correctApproach": "Partitioning Pointers (Low/Mid/High Read-Write Boundaries)",
+        "options": [
+          "Partitioning Pointers (Low/Mid/High Read-Write Boundaries)",
+          "Fast & Slow Cycle Pointers",
+          "Two Pointers Across Two Arrays",
+          "Binary Search on Answer"
+        ],
+        "explanation": "Dutch National Flag extends In-Place Read/Write compaction to two boundaries (`low` for 0s, `high` for 2s) and a scanning pointer `mid`."
+      },
+      {
+        "id": "mc-7",
+        "title": "Minimum Weight Pairs Across Two Limits",
+        "prompt": "Given sorted cargo weights `w` and a crane capacity `C` where each lift carries at most 2 crates, minimize total crane lifts.",
+        "isCategoryPattern": true,
+        "correctApproach": "Opposite-Direction Greedy Pairing (Lightest + Heaviest)",
+        "options": [
+          "Opposite-Direction Greedy Pairing (Lightest + Heaviest)",
+          "Same-Direction Read & Write Pointers",
+          "Dynamic Programming Knapsack",
+          "Monotonic Stack"
+        ],
+        "explanation": "Identical core structure to Boats to Save People! Try pairing `left` (lightest) with `right` (heaviest). If `w[left] + w[right] <= C`, lift both (`left += 1, right -= 1`); else `right` lifts solo (`right -= 1`)."
+      },
+      {
+        "id": "mc-8",
+        "title": "Valid Parentheses Nesting",
+        "prompt": "Given a string containing `'('`, `')'`, `'{'`, `'}'`, `'['`, `']'`, determine if every opening bracket is closed by the same type in the correct LIFO order (e.g. `'()[]{}'` is valid!).",
+        "isCategoryPattern": false,
+        "correctApproach": "Stack (NOT Two Pointers)",
+        "options": [
+          "Opposite-Direction Two Pointers",
+          "Stack (NOT Two Pointers)",
+          "Same-Direction Read & Write Pointers",
+          "Two Pointers Across Two Arrays"
+        ],
+        "explanation": "Decoy alert! `'()[]{}'` is valid even though index 0 `'('` does NOT mirror index n-1 `'}'`! Nested LIFO matching needs a Stack, not outer converging pointers."
+      }
+    ]
+  },
+  {
+    "slug": "sliding-window",
+    "order": 3,
+    "title": "Sliding Window",
+    "subtitle": "Dynamic Window Expansion & Contraction Invariants",
+    "description": "Maintain contiguous subarray/substring invariants in linear time across 9 official problems.",
+    "officialCount": 9,
+    "primaryPatternSlug": "sliding-window",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 2 foundational problems.",
+        "problemSlugs": [
+          "contains-duplicate-ii",
+          "buy-and-sell-crypto"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 5 medium problems.",
+        "problemSlugs": [
+          "longest-substring-without-duplicates",
+          "longest-repeating-substring-with-replacement",
+          "permutation-string",
+          "minimum-size-subarray-sum",
+          "find-k-closest-elements"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 2 hard interview problems.",
+        "problemSlugs": [
+          "minimum-window-with-characters",
+          "sliding-window-maximum"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "sw-1",
+        "title": "Longest Substring with At Most K Distinct Characters",
+        "prompt": "Given string `s` and integer `k`, find the length of the longest contiguous substring containing at most `k` distinct characters in O(n) time.",
+        "isCategoryPattern": true,
+        "correctApproach": "Variable-Size Sliding Window + Character Frequency Map",
+        "options": [
+          "Variable-Size Sliding Window + Character Frequency Map",
+          "Opposite-Direction Two Pointers",
+          "Depth-First Search Backtracking",
+          "2D Edit Distance DP"
+        ],
+        "explanation": "Contiguous substring + monotonic validity under shrinkage (removing from left never creates new distinct characters) directly calls for a variable Sliding Window."
+      },
+      {
+        "id": "sw-2",
+        "title": "Contiguous Subarray Sum Equals K (Negative Values Allowed)",
+        "prompt": "Given an integer array `nums` containing BOTH negative and positive numbers, find the total number of subarrays summing to `k`.",
+        "isCategoryPattern": false,
+        "correctApproach": "Prefix Sum + Hash Map (NOT Sliding Window)",
+        "options": [
+          "Sliding Window Shrink on `sum > k`",
+          "Prefix Sum + Hash Map (NOT Sliding Window)",
+          "Kadane Maximum Subarray",
+          "Monotonic Deque Window"
+        ],
+        "explanation": "Decoy alert! With negative numbers, shrinking `left` can actually INCREASE the window sum and expanding `right` can DECREASE it, invalidating Sliding Window invariants."
+      },
+      {
+        "id": "sw-3",
+        "title": "Maximum in Every Contiguous Batch of Size K",
+        "prompt": "Given array `nums` and window width `k`, return the maximum inside every sliding window `[i .. i+k-1]` in strictly O(n) time.",
+        "isCategoryPattern": true,
+        "correctApproach": "Fixed Sliding Window + Monotonic Decreasing Deque",
+        "options": [
+          "Fixed Sliding Window + Monotonic Decreasing Deque",
+          "Heap Without Lazy Deletion Only",
+          "Sorting Each Window Slice",
+          "Binary Search on Answer"
+        ],
+        "explanation": "Heap approaches cost `O(n log k)` whereas a decreasing Monotonic Deque evicts stale out-of-window indices and dominated smaller values in amortized O(1) per element."
+      }
+    ]
+  },
+  {
+    "slug": "stack",
+    "order": 4,
+    "title": "Stack",
+    "subtitle": "LIFO Nesting, Expression Evaluation & Monotonic Barriers",
+    "description": "Nested parsing, simulation stacks, and monotonic next-greater sweeps across 15 official problems.",
+    "officialCount": 15,
+    "primaryPatternSlug": "stack",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 4 foundational problems.",
+        "problemSlugs": [
+          "baseball-game",
+          "validate-parentheses",
+          "implement-stack-using-queues",
+          "implement-queue-using-stacks"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 9 medium problems.",
+        "problemSlugs": [
+          "minimum-stack",
+          "evaluate-reverse-polish-notation",
+          "generate-parentheses",
+          "asteroid-collision",
+          "daily-temperatures",
+          "online-stock-span",
+          "car-fleet",
+          "simplify-path",
+          "decode-string"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 2 hard interview problems.",
+        "problemSlugs": [
+          "maximum-frequency-stack",
+          "largest-rectangle-in-histogram"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "st-1",
+        "title": "Next Greater Value Distance",
+        "prompt": "Given daily prices `[73, 74, 75, 71, 69, 72, 76]`, for each day compute how many days until a strictly higher price appears, in O(n) time.",
+        "isCategoryPattern": true,
+        "correctApproach": "Monotonic Decreasing Stack of Indices",
+        "options": [
+          "Monotonic Decreasing Stack of Indices",
+          "Sliding Window of Fixed Size",
+          "Two Pointers Convergence",
+          "Union-Find Disjoint Set"
+        ],
+        "explanation": "Each unresolved smaller element waits on a decreasing stack until a warmer/larger price pops and resolves all weaker elements before it in amortized O(1) each."
+      },
+      {
+        "id": "st-2",
+        "title": "Reverse Linked Nodes in Sequential Pairs",
+        "prompt": "Swap every two adjacent nodes in a singly linked list using O(1) extra space.",
+        "isCategoryPattern": false,
+        "correctApproach": "Linked List Pointer Rewiring (NOT Stack)",
+        "options": [
+          "Explicit Stack Buffer",
+          "Linked List Pointer Rewiring (NOT Stack)",
+          "Monotonic Stack",
+          "Sorting Values"
+        ],
+        "explanation": "Decoy alert! Putting nodes onto a Stack requires O(n) space, violating the O(1) constraint. Three local pointer rewirings behind a dummy node solve it in-place."
+      },
+      {
+        "id": "st-3",
+        "title": "Nested Expression Evaluation With Operators & Parentheses",
+        "prompt": "Evaluate an arithmetic string `(2 + 6 * 3 + 5 - (3 * 14 / 7 + 2))` respecting parentheses and operator precedence in one left-to-right sweep.",
+        "isCategoryPattern": true,
+        "correctApproach": "Stack Saving Outer Accumulated Frame on `'('`",
+        "options": [
+          "Stack Saving Outer Accumulated Frame on `'('`",
+          "Two Pointers Meet-in-the-Middle",
+          "Sliding Window",
+          "Dijkstra Shortest Path"
+        ],
+        "explanation": "When hitting `'('`, pushing the pending state onto a LIFO Stack suspends the outer scope cleanly until `')'` closes the inner frame."
+      }
+    ]
+  },
+  {
+    "slug": "binary-search",
+    "order": 5,
+    "title": "Binary Search",
+    "subtitle": "Monotonic Boundary Halving & Search-on-Answer",
+    "description": "Logarithmic elimination on sorted arrays, rotated intervals, and monotonic feasibility functions across 14 official problems.",
+    "officialCount": 14,
+    "primaryPatternSlug": "binary-search",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 4 foundational problems.",
+        "problemSlugs": [
+          "binary-search",
+          "search-insert-position",
+          "guess-number-higher-or-lower",
+          "sqrtx"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 7 medium problems.",
+        "problemSlugs": [
+          "search-2d-matrix",
+          "eating-bananas",
+          "capacity-to-ship-packages-within-d-days",
+          "find-minimum-in-rotated-sorted-array",
+          "find-target-in-rotated-sorted-array",
+          "search-in-rotated-sorted-array-ii",
+          "time-based-key-value-store"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 3 hard interview problems.",
+        "problemSlugs": [
+          "split-array-largest-sum",
+          "median-of-two-sorted-arrays",
+          "find-in-mountain-array"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "bs-1",
+        "title": "Minimum Shipping Capacity Within D Days",
+        "prompt": "Conveyor packages have weights `[w_0..w_{n-1}]` shipped IN ORDER. Find the minimum daily ship capacity to clear all packages within `D` days.",
+        "isCategoryPattern": true,
+        "correctApproach": "Binary Search on Answer `[max(w), sum(w)]`",
+        "options": [
+          "Binary Search on Answer `[max(w), sum(w)]`",
+          "Sliding Window Sum",
+          "Greedy Sorting of Weights",
+          "0/1 Knapsack DP"
+        ],
+        "explanation": "If capacity `C` ships within `D` days, every larger capacity `C' > C` also succeeds! That monotonic boolean feasibility curve lets Binary Search pinpoint the smallest valid `C`."
+      },
+      {
+        "id": "bs-2",
+        "title": "First Occurrence Index in an Unsorted Array",
+        "prompt": "Given an UNSORTED list of 50,000 IDs, find the index of target `x`.",
+        "isCategoryPattern": false,
+        "correctApproach": "Linear Scan / Hash Map (NOT Binary Search)",
+        "options": [
+          "Binary Search Halving",
+          "Linear Scan / Hash Map (NOT Binary Search)",
+          "Rotated Binary Search",
+          "Monotonic Stack"
+        ],
+        "explanation": "Decoy alert! Binary Search requires sorted/monotonic structure\u2014without order (or spending `O(n log n)` to sort), halving can discard the target half!"
+      },
+      {
+        "id": "bs-3",
+        "title": "Search in Shifted Sorted Checkpoint Log",
+        "prompt": "A strictly ascending checkpoint array was cyclically rotated once (e.g. `[4,5,6,7,0,1,2]`). Locate `target` in `O(log n)` time.",
+        "isCategoryPattern": true,
+        "correctApproach": "Modified Binary Search (Identify Sorted Half First)",
+        "options": [
+          "Modified Binary Search (Identify Sorted Half First)",
+          "Linear Scan",
+          "Hash Set Insertion",
+          "Insertion Sort + Index"
+        ],
+        "explanation": "At every midpoint `mid`, at least ONE side (`[left..mid]` or `[mid..right]`) remains purely sorted, allowing an exact range check to discard the wrong half in O(1)."
+      }
+    ]
+  },
+  {
+    "slug": "linked-list",
+    "order": 6,
+    "title": "Linked List",
+    "subtitle": "Pointer Rewiring, Fast/Slow Cycles & LRU/LFU Caches",
+    "description": "Dummy-head node surgery, in-place reversal, and O(1) cache structures across 14 official problems.",
+    "officialCount": 14,
+    "primaryPatternSlug": "fast-and-slow-pointers",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 3 foundational problems.",
+        "problemSlugs": [
+          "reverse-a-linked-list",
+          "merge-two-sorted-linked-lists",
+          "linked-list-cycle-detection"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 8 medium problems.",
+        "problemSlugs": [
+          "reorder-linked-list",
+          "remove-node-from-end-of-linked-list",
+          "copy-linked-list-with-random-pointer",
+          "add-two-numbers",
+          "find-duplicate-integer",
+          "reverse-linked-list-ii",
+          "design-circular-queue",
+          "lru-cache"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 3 hard interview problems.",
+        "problemSlugs": [
+          "lfu-cache",
+          "merge-k-sorted-linked-lists",
+          "reverse-nodes-in-k-group"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "ll-1",
+        "title": "O(1) Recent Eviction Cache",
+        "prompt": "Design a fixed-capacity key-value cache supporting `get(key)` and `put(key, val)` in O(1) time while evicting the least-recently-used key when full.",
+        "isCategoryPattern": true,
+        "correctApproach": "Hash Map + Doubly Linked List Recency Chain",
+        "options": [
+          "Hash Map + Doubly Linked List Recency Chain",
+          "Hash Map + Array Shift",
+          "Binary Search Tree + Stack",
+          "Singly Linked List Only"
+        ],
+        "explanation": "Singly linked list deletion takes O(n) to find `prev`. Combining a Hash Map (`key -> node`) with a Doubly Linked List gives O(1) detachment and move-to-front."
+      },
+      {
+        "id": "ll-2",
+        "title": "Random Access to K-th Element Repeatedly",
+        "prompt": "Given a static list of 1M integers queried 500,000 times by arbitrary 0-based index `idx`, choose the optimal storage structure.",
+        "isCategoryPattern": false,
+        "correctApproach": "Contiguous Array / Python List (NOT Linked List)",
+        "options": [
+          "Singly Linked List Traversal",
+          "Contiguous Array / Python List (NOT Linked List)",
+          "Doubly Linked List",
+          "Circular Linked List"
+        ],
+        "explanation": "Decoy alert! Linked lists lack contiguous indexing and take O(n) per random lookup, whereas arrays compute base + offset in O(1)."
+      },
+      {
+        "id": "ll-3",
+        "title": "Duplicate Number in Read-Only Array (O(1) Space)",
+        "prompt": "Given `n + 1` integers in range `[1, n]` WITHOUT modifying the array and using O(1) extra space, find the duplicate integer.",
+        "isCategoryPattern": true,
+        "correctApproach": "Floyd Fast & Slow Cycle Detection (Implicit Linked List)",
+        "options": [
+          "Floyd Fast & Slow Cycle Detection (Implicit Linked List)",
+          "Hash Set Seen Tracking",
+          "Sort Array In-Place",
+          "Monotonic Stack"
+        ],
+        "explanation": "Treating `i -> nums[i]` as `next` pointers creates a guaranteed cycle whose entrance is the duplicate integer, solved by Floyd's Tortoise & Hare in O(1) space!"
+      }
+    ]
+  },
+  {
+    "slug": "trees",
+    "order": 7,
+    "title": "Trees",
+    "subtitle": "Recursive Subtree Contracts, BFS Levels & BST Invariants",
+    "description": "Preorder/inorder/postorder recursion, LCA, level-order traversal, and tree construction across 23 official problems.",
+    "officialCount": 23,
+    "primaryPatternSlug": "dfs",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 9 foundational problems.",
+        "problemSlugs": [
+          "binary-tree-inorder-traversal",
+          "binary-tree-preorder-traversal",
+          "binary-tree-postorder-traversal",
+          "invert-a-binary-tree",
+          "depth-of-binary-tree",
+          "binary-tree-diameter",
+          "balanced-binary-tree",
+          "same-binary-tree",
+          "subtree-of-a-binary-tree"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 12 medium problems.",
+        "problemSlugs": [
+          "lowest-common-ancestor-in-binary-search-tree",
+          "insert-into-a-binary-search-tree",
+          "delete-node-in-a-bst",
+          "level-order-traversal-of-binary-tree",
+          "binary-tree-right-side-view",
+          "construct-quad-tree",
+          "count-good-nodes-in-binary-tree",
+          "valid-binary-search-tree",
+          "kth-smallest-integer-in-bst",
+          "binary-tree-from-preorder-and-inorder-traversal",
+          "house-robber-iii",
+          "delete-leaves-with-a-given-value"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 2 hard interview problems.",
+        "problemSlugs": [
+          "binary-tree-maximum-path-sum",
+          "serialize-and-deserialize-binary-tree"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "tr-1",
+        "title": "Diameter / Max Path Across Subtrees",
+        "prompt": "In a binary tree with arbitrary integer values, compute the maximum path sum between any two nodes without necessarily passing through the root.",
+        "isCategoryPattern": true,
+        "correctApproach": "Postorder DFS Returning Single-Branch Gain While Updating Global Max",
+        "options": [
+          "Postorder DFS Returning Single-Branch Gain While Updating Global Max",
+          "BFS Level Order Queue Only",
+          "Inorder Traversal into Array",
+          "Binary Search on Root Value"
+        ],
+        "explanation": "Each node combines `left_gain + val + right_gain` as a candidate split apex, while returning only `val + max(left_gain, right_gain)` upward to its parent!"
+      },
+      {
+        "id": "tr-2",
+        "title": "Shortest Unweighted Path in Arbitrary Cyclic Network",
+        "prompt": "Find the minimum number of hops between node `A` and node `B` in a general undirected graph containing cycles.",
+        "isCategoryPattern": false,
+        "correctApproach": "Graph BFS with `visited` Set (NOT Tree DFS Without Visited)",
+        "options": [
+          "Tree DFS Recursive Traversal Without `visited`",
+          "Graph BFS with `visited` Set (NOT Tree DFS Without Visited)",
+          "BST Left/Right Comparison",
+          "Inorder Stack Traversal"
+        ],
+        "explanation": "Decoy alert! Trees have zero cycles and unique paths; cyclic graphs require a `visited` guard and BFS queue for unweighted shortest hops."
+      },
+      {
+        "id": "tr-3",
+        "title": "Reconstruct Unique Binary Tree from Traversals",
+        "prompt": "Given `preorder` and `inorder` arrays with unique node values, rebuild the original binary tree in O(n) time.",
+        "isCategoryPattern": true,
+        "correctApproach": "Preorder Root Selection + Inorder Index Hash Map Partition",
+        "options": [
+          "Preorder Root Selection + Inorder Index Hash Map Partition",
+          "Sliding Window Scan",
+          "Min-Heapify Array",
+          "Union-Find Disjoint Sets"
+        ],
+        "explanation": "Preorder's first element names the subtree root; looking up its index in `inorder` immediately measures the left subtree size vs right subtree slice."
+      }
+    ]
+  },
+  {
+    "slug": "tries",
+    "order": 8,
+    "title": "Tries",
+    "subtitle": "Prefix Trees & Multi-Word Dictionary Search",
+    "description": "Character-branched prefix trees and wildcard DFS backtracking across 4 official problems.",
+    "officialCount": 4,
+    "primaryPatternSlug": "dfs",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 3 medium problems.",
+        "problemSlugs": [
+          "implement-prefix-tree",
+          "design-word-search-data-structure",
+          "extra-characters-in-a-string"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 1 hard interview problems.",
+        "problemSlugs": [
+          "search-for-word-ii"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "tri-1",
+        "title": "2D Grid Search Over 10,000 Candidate Dictionary Words",
+        "prompt": "Given an `m x n` letter board and a dictionary of 10,000 target words, find every dictionary word formed along adjacent cells.",
+        "isCategoryPattern": true,
+        "correctApproach": "Trie Dictionary Construction + Single Board Backtracking Pass",
+        "options": [
+          "Trie Dictionary Construction + Single Board Backtracking Pass",
+          "Run Separate Board DFS 10,000 Times",
+          "Sort Letters and Binary Search",
+          "Union-Find Grid Components"
+        ],
+        "explanation": "Sharing common word prefixes inside one Trie prunes dead board branches immediately instead of repeating 10,000 full-grid searches."
+      },
+      {
+        "id": "tri-2",
+        "title": "Exact Equality Lookup Over Static Set of Strings",
+        "prompt": "Given 50,000 exact strings with NO prefix queries, wildcards, or autocomplete, check if `query` exists in the dataset.",
+        "isCategoryPattern": false,
+        "correctApproach": "Hash Set (NOT Trie)",
+        "options": [
+          "26-Way Trie Tree",
+          "Hash Set (NOT Trie)",
+          "DFS Wildcard Backtracking",
+          "Segment Tree"
+        ],
+        "explanation": "Decoy alert! When only whole-word exact matching is needed, a Hash Set avoids pointer/object overhead per character."
+      },
+      {
+        "id": "tri-3",
+        "title": "Search Dictionary Supporting `'.'` Wildcards",
+        "prompt": "Support `addWord(word)` and `search(pattern)` where `'.'` matches any lowercase letter `a-z`.",
+        "isCategoryPattern": true,
+        "correctApproach": "Trie + Recursive DFS Branching on `'.'`",
+        "options": [
+          "Trie + Recursive DFS Branching on `'.'`",
+          "Plain Hash Set Exact Lookup",
+          "Two Pointers Convergence",
+          "Kadane's Algorithm"
+        ],
+        "explanation": "Literal characters follow one exact child edge in the Trie; `'.'` triggers DFS across all active children at that depth."
+      }
+    ]
+  },
+  {
+    "slug": "heap-priority-queue",
+    "order": 9,
+    "title": "Heap / Priority Queue",
+    "subtitle": "Streaming Top-K, Two-Heap Medians & Greedy Scheduling",
+    "description": "Logarithmic min/max heap priority maintenance across 12 official problems.",
+    "officialCount": 12,
+    "primaryPatternSlug": "heap-based-patterns",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 2 foundational problems.",
+        "problemSlugs": [
+          "kth-largest-integer-in-a-stream",
+          "last-stone-weight"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 8 medium problems.",
+        "problemSlugs": [
+          "k-closest-points-to-origin",
+          "kth-largest-element-in-an-array",
+          "task-scheduling",
+          "design-twitter-feed",
+          "single-threaded-cpu",
+          "reorganize-string",
+          "longest-happy-string",
+          "car-pooling"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 2 hard interview problems.",
+        "problemSlugs": [
+          "find-median-in-a-data-stream",
+          "ipo"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "hp-1",
+        "title": "Running Stream Median",
+        "prompt": "Integers arrive one by one in a live stream. Support `addNum(x)` and `findMedian()` in O(log n) and O(1) respectively.",
+        "isCategoryPattern": true,
+        "correctApproach": "Balanced Two-Heap Split (Max-Heap Lower + Min-Heap Upper)",
+        "options": [
+          "Balanced Two-Heap Split (Max-Heap Lower + Min-Heap Upper)",
+          "Re-sort Full List Every Query",
+          "Single Monotonic Stack",
+          "Breadth-First Search"
+        ],
+        "explanation": "Keeping a negated Max-Heap for the smaller half and Min-Heap for the upper half (size diff <= 1) keeps both middle boundaries at heap tops in O(1) read time."
+      },
+      {
+        "id": "hp-2",
+        "title": "Global Top-1 Maximum of a Static Array Once",
+        "prompt": "Find the single largest integer in a static unsorted array of 100,000 numbers once.",
+        "isCategoryPattern": false,
+        "correctApproach": "Single O(n) Linear Max Scan (NOT Heap Sort)",
+        "options": [
+          "Build Heap + Pop All Elements `O(n log n)`",
+          "Single O(n) Linear Max Scan (NOT Heap Sort)",
+          "Two Balanced Heaps",
+          "Trie Bitwise Extraction"
+        ],
+        "explanation": "Decoy alert! Only one static global extreme is needed once; sorting or full heap extraction adds unnecessary overhead."
+      },
+      {
+        "id": "hp-3",
+        "title": "Cooldown Task Scheduler Minimum Cycles",
+        "prompt": "Schedule CPU tasks with identical-task cooldown `n` to minimize total idle + execution intervals.",
+        "isCategoryPattern": true,
+        "correctApproach": "Max-Heap of Remaining Frequencies + Cooldown Queue",
+        "options": [
+          "Max-Heap of Remaining Frequencies + Cooldown Queue",
+          "FIFO Queue Without Priority",
+          "Binary Search on Time Without Frequencies",
+          "Floyd Cycle Detection"
+        ],
+        "explanation": "Always executing the currently available task with the highest remaining count maximizes future flexibility and minimizes idle gaps."
+      }
+    ]
+  },
+  {
+    "slug": "backtracking",
+    "order": 10,
+    "title": "Backtracking",
+    "subtitle": "Decision Trees, Pruning & State Undo",
+    "description": "Subsets, combinations, permutations, board search, and N-Queens pruning across 16 official problems.",
+    "officialCount": 16,
+    "primaryPatternSlug": "backtracking",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 1 foundational problems.",
+        "problemSlugs": [
+          "sum-of-all-subset-xor-totals"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 12 medium problems.",
+        "problemSlugs": [
+          "subsets",
+          "combination-target-sum",
+          "combination-target-sum-ii",
+          "combinations",
+          "permutations",
+          "subsets-ii",
+          "permutations-ii",
+          "search-for-word",
+          "palindrome-partitioning",
+          "combinations-of-a-phone-number",
+          "matchsticks-to-square",
+          "partition-to-k-equal-sum-subsets"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 3 hard interview problems.",
+        "problemSlugs": [
+          "n-queens",
+          "n-queens-ii",
+          "word-break-ii"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "bt-1",
+        "title": "Enumerate All Unique Target-Sum Combinations",
+        "prompt": "Given positive integers `candidates` (each usable multiple times) and `target`, return ALL unique combinations summing to `target`.",
+        "isCategoryPattern": true,
+        "correctApproach": "Backtracking Decision Tree (`start` Index Monotonicity + Prune > target)",
+        "options": [
+          "Backtracking Decision Tree (`start` Index Monotonicity + Prune > target)",
+          "Dynamic Programming Count Table Only",
+          "Hash Map Two Sum",
+          "Dijkstra Shortest Path"
+        ],
+        "explanation": "Counting how many ways exist uses DP, whereas listing ALL explicit valid combinations requires exploring and undoing choices via Backtracking."
+      },
+      {
+        "id": "bt-2",
+        "title": "Minimum Coins to Make Amount (Count/Min Only)",
+        "prompt": "Given coin denominations and `amount = 10000`, find ONLY the minimum number of coins required (not all coin combinations).",
+        "isCategoryPattern": false,
+        "correctApproach": "1-D Bottom-Up Dynamic Programming (NOT Exhaustive Backtracking)",
+        "options": [
+          "Exponential Backtracking Without Memo",
+          "1-D Bottom-Up Dynamic Programming (NOT Exhaustive Backtracking)",
+          "Merge Sort",
+          "Monotonic Stack"
+        ],
+        "explanation": "Decoy alert! Raw backtracking explores duplicate amounts exponentially; because only the scalar minimum is asked, 1D DP collapses overlapping subproblems in `O(amount * len(coins))`."
+      },
+      {
+        "id": "bt-3",
+        "title": "Place N Queens Without Row, Column, or Diagonal Attacks",
+        "prompt": "Generate all non-attacking board configurations of `N` Queens on an `N x N` chessboard.",
+        "isCategoryPattern": true,
+        "correctApproach": "Row-by-Row Backtracking + `cols`, `r - c`, `r + c` Conflict Sets",
+        "options": [
+          "Row-by-Row Backtracking + `cols`, `r - c`, `r + c` Conflict Sets",
+          "Topological Sort",
+          "Sliding Window 2D",
+          "Kadane Submatrix"
+        ],
+        "explanation": "Placing one queen per row reduces choices to columns, while `cols`, `posDiag (r+c)`, and `negDiag (r-c)` sets validate safety in O(1) before recursing."
+      }
+    ]
+  },
+  {
+    "slug": "graphs",
+    "order": 11,
+    "title": "Graphs",
+    "subtitle": "BFS Shortest Steps, DFS Components, Topo Sort & Union Find",
+    "description": "Grid traversal, multi-source BFS, prerequisite cycles, and DSU across 21 official problems.",
+    "officialCount": 21,
+    "primaryPatternSlug": "bfs",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 3 foundational problems.",
+        "problemSlugs": [
+          "island-perimeter",
+          "verifying-an-alien-dictionary",
+          "find-the-town-judge"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 17 medium problems.",
+        "problemSlugs": [
+          "count-number-of-islands",
+          "max-area-of-island",
+          "clone-graph",
+          "islands-and-treasure",
+          "rotting-fruit",
+          "pacific-atlantic-water-flow",
+          "surrounded-regions",
+          "open-the-lock",
+          "course-schedule",
+          "course-schedule-ii",
+          "valid-tree",
+          "course-schedule-iv",
+          "count-connected-components",
+          "redundant-connection",
+          "accounts-merge",
+          "evaluate-division",
+          "minimum-height-trees"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 1 hard interview problems.",
+        "problemSlugs": [
+          "word-ladder"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "gr-1",
+        "title": "Simultaneous Rotting Spread Timing on a Grid",
+        "prompt": "Multiple source cells start rotting at `t = 0` and spread 4-directionally each minute. Find the minimum minutes until all reachable fresh cells rot.",
+        "isCategoryPattern": true,
+        "correctApproach": "Multi-Source BFS Level-by-Level Expansion",
+        "options": [
+          "Multi-Source BFS Level-by-Level Expansion",
+          "Single-Source Recursive DFS Depth Sum",
+          "Prefix Sum Matrix",
+          "Topological Sort"
+        ],
+        "explanation": "Seeding ALL `t = 0` sources together into one BFS queue simulates simultaneous wave expansion so each queued wave tracks exact minimum elapsed minutes."
+      },
+      {
+        "id": "gr-2",
+        "title": "Weighted Road Map Minimum Cost Routing",
+        "prompt": "A directed graph has positive travel times (`w = 2, 15, 1, 90`) on edges. Find the minimum total travel time from city 0 to city K.",
+        "isCategoryPattern": false,
+        "correctApproach": "Dijkstra Priority Queue (NOT Unweighted BFS)",
+        "options": [
+          "Unweighted Hop-Count BFS Queue",
+          "Dijkstra Priority Queue (NOT Unweighted BFS)",
+          "Depth-First Search First Arrival",
+          "Two Pointers"
+        ],
+        "explanation": "Decoy alert! Standard BFS minimizes EDGE COUNT rather than total edge weight; varying positive weights require Dijkstra's Min-Heap."
+      },
+      {
+        "id": "gr-3",
+        "title": "Course Prerequisites Valid Ordering",
+        "prompt": "Given `N` courses and directed dependency pairs `[course, prereq]`, detect impossible cycles and output a valid completion order.",
+        "isCategoryPattern": true,
+        "correctApproach": "Kahn's BFS Topological Sort (In-Degree == 0 Queue)",
+        "options": [
+          "Kahn's BFS Topological Sort (In-Degree == 0 Queue)",
+          "Prim Minimum Spanning Tree",
+          "Binary Search",
+          "Dynamic Programming Subset"
+        ],
+        "explanation": "Enqueuing courses whose remaining `indegree == 0` peels valid prerequisites layer by layer; fewer than `N` outputs proves a cycle."
+      }
+    ]
+  },
+  {
+    "slug": "advanced-graphs",
+    "order": 12,
+    "title": "Advanced Graphs",
+    "subtitle": "Dijkstra, Prim/Kruskal MST, Bellman-Ford & Eulerian Paths",
+    "description": "Weighted shortest paths, minimum spanning trees, and advanced graph ordering across 10 official problems.",
+    "officialCount": 10,
+    "primaryPatternSlug": "dijkstras-algorithm",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 4 medium problems.",
+        "problemSlugs": [
+          "path-with-minimum-effort",
+          "network-delay-time",
+          "min-cost-to-connect-points",
+          "cheapest-flight-path"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 6 hard interview problems.",
+        "problemSlugs": [
+          "reconstruct-flight-path",
+          "swim-in-rising-water",
+          "foreign-dictionary",
+          "find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree",
+          "build-a-matrix-with-conditions",
+          "greatest-common-divisor-traversal"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "ag-1",
+        "title": "Connect All Campuses With Minimum Fiber Cable Cost",
+        "prompt": "Given `n` points `(x, y)` on a 2D map where edge weight is Manhattan distance, connect all points at minimum total wire length.",
+        "isCategoryPattern": true,
+        "correctApproach": "Minimum Spanning Tree (Prim / Kruskal)",
+        "options": [
+          "Minimum Spanning Tree (Prim / Kruskal)",
+          "Bellman-Ford Shortest Path",
+          "Topological Sort",
+          "Bipartite Two-Coloring"
+        ],
+        "explanation": "Connecting all vertices at lowest aggregate edge cost without cycles defines the Minimum Spanning Tree problem (Prim with heap or Kruskal with Union-Find)."
+      },
+      {
+        "id": "ag-2",
+        "title": "Cheapest Flight Within At Most K Stops",
+        "prompt": "Find the minimum airfare from `src` to `dst` using at most `k` intermediate layovers on weighted directed flights.",
+        "isCategoryPattern": true,
+        "correctApproach": "Bellman-Ford / Layered BFS Up to `k + 1` Edge Relaxations",
+        "options": [
+          "Bellman-Ford / Layered BFS Up to `k + 1` Edge Relaxations",
+          "Standard Dijkstra Stopping at First `dst` Without Stop Count",
+          "Prim MST",
+          "Kahn Topo Sort"
+        ],
+        "explanation": "Standard Dijkstra prunes strictly by cost and misses cheaper-or-feasible longer-cost paths that stay under the `k` stop limit; copying distances across `k + 1` Bellman-Ford rounds enforces the hop cap."
+      },
+      {
+        "id": "ag-3",
+        "title": "Count Connected Components in Unweighted Undirected Graph",
+        "prompt": "Given `n` vertices and unweighted undirected edges, count how many isolated components exist.",
+        "isCategoryPattern": false,
+        "correctApproach": "Simple DFS / BFS / Union-Find (No Shortest-Path Dijkstra Needed)",
+        "options": [
+          "Bellman-Ford Negative Cycle Check",
+          "Simple DFS / BFS / Union-Find (No Shortest-Path Dijkstra Needed)",
+          "Hierholzer Eulerian Tour",
+          "Floyd-Warshall All-Pairs Matrix"
+        ],
+        "explanation": "Decoy alert! Component connectivity uses unweighted BFS/DFS or Union-Find in `O(V + E)` without heavy shortest-path or MST machinery."
+      }
+    ]
+  },
+  {
+    "slug": "1-d-dynamic-programming",
+    "order": 13,
+    "title": "1-D Dynamic Programming",
+    "subtitle": "State Recurrence, Memoization & Rolling Space",
+    "description": "Linear DP transitions, coin change, LIS, and knapsack subsets across 17 official problems.",
+    "officialCount": 17,
+    "primaryPatternSlug": "dynamic-programming",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 3 foundational problems.",
+        "problemSlugs": [
+          "climbing-stairs",
+          "min-cost-climbing-stairs",
+          "n-th-tribonacci-number"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 13 medium problems.",
+        "problemSlugs": [
+          "house-robber",
+          "house-robber-ii",
+          "longest-palindromic-substring",
+          "palindromic-substrings",
+          "decode-ways",
+          "coin-change",
+          "maximum-product-subarray",
+          "word-break",
+          "longest-increasing-subsequence",
+          "partition-equal-subset-sum",
+          "combination-sum-iv",
+          "perfect-squares",
+          "integer-break"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 1 hard interview problems.",
+        "problemSlugs": [
+          "stone-game-iii"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "dp1-1",
+        "title": "Maximum Non-Adjacent Loot",
+        "prompt": "Houses along a street contain cash `nums[i]`; taking adjacent houses triggers an alarm. Maximize total cash.",
+        "isCategoryPattern": true,
+        "correctApproach": "1-D Linear DP (`dp[i] = max(dp[i-1], dp[i-2] + nums[i])`)",
+        "options": [
+          "1-D Linear DP (`dp[i] = max(dp[i-1], dp[i-2] + nums[i])`)",
+          "Always Take Odd vs Even Indices Separately",
+          "Greedy Largest First Without Skip Check",
+          "Two Pointers Convergence"
+        ],
+        "explanation": "Skipping two houses can beat odd/even parity (e.g. `[2, 1, 1, 2]` takes index `0` and `3`), making optimal substructure DP mandatory."
+      },
+      {
+        "id": "dp1-2",
+        "title": "Maximum Contiguous Subarray Sum",
+        "prompt": "Find the contiguous subarray with the largest sum (all values fit cleanly in one running prefix/Kadane sweep).",
+        "isCategoryPattern": false,
+        "correctApproach": "Greedy Kadane `O(1)` Space (`curr = max(x, curr + x)`)",
+        "options": [
+          "O(n^2) Interval DP Table",
+          "Greedy Kadane `O(1)` Space (`curr = max(x, curr + x)`)",
+          "0/1 Knapsack",
+          "Backtracking Subsets"
+        ],
+        "explanation": "Note: While Kadane relates to 1D state, allocating an `O(n^2)` DP table misses that dropping any negative running prefix is locally optimal in `O(1)` space!"
+      },
+      {
+        "id": "dp1-3",
+        "title": "Split String Into Dictionary Words",
+        "prompt": "Determine if string `s` can be segmented into space-separated words present in `wordDict`.",
+        "isCategoryPattern": true,
+        "correctApproach": "1-D Prefix Reachability DP (`dp[i]` True if `s[:i]` splits)",
+        "options": [
+          "1-D Prefix Reachability DP (`dp[i]` True if `s[:i]` splits)",
+          "Greedy Longest Prefix Match Only",
+          "Union-Find Characters",
+          "Monotonic Stack"
+        ],
+        "explanation": "Greedy longest-word matching fails when overlapping dictionary words shift boundaries (`catsandog` vs `applepenapple`). `dp[i]` records prefix feasibility in polynomial time."
+      }
+    ]
+  },
+  {
+    "slug": "2-d-dynamic-programming",
+    "order": 14,
+    "title": "2-D Dynamic Programming",
+    "subtitle": "Grid Paths, LCS, Edit Distance & Interval/Game DP",
+    "description": "Two-dimensional state tables, string alignment, and minimax game DP across 16 official problems.",
+    "officialCount": 16,
+    "primaryPatternSlug": "tabulation",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 12 medium problems.",
+        "problemSlugs": [
+          "count-paths",
+          "unique-paths-ii",
+          "minimum-path-sum",
+          "longest-common-subsequence",
+          "last-stone-weight-ii",
+          "buy-and-sell-crypto-with-cooldown",
+          "coin-change-ii",
+          "target-sum",
+          "interleaving-string",
+          "stone-game",
+          "stone-game-ii",
+          "edit-distance"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 4 hard interview problems.",
+        "problemSlugs": [
+          "longest-increasing-path-in-matrix",
+          "count-subsequences",
+          "burst-balloons",
+          "regular-expression-matching"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "dp2-1",
+        "title": "Minimum Insert/Delete/Replace Edits Between Two Strings",
+        "prompt": "Compute minimum single-character operations (insert, delete, replace) to transform `word1` into `word2`.",
+        "isCategoryPattern": true,
+        "correctApproach": "2-D Prefix Alignment DP (`dp[i][j]` for `word1[:i]` & `word2[:j]`)",
+        "options": [
+          "2-D Prefix Alignment DP (`dp[i][j]` for `word1[:i]` & `word2[:j]`)",
+          "Character Frequency Count Difference Only",
+          "Two Pointers Convergence",
+          "Stack Matching"
+        ],
+        "explanation": "Character counts ignore ordering! Tracking prefix pairs `(i, j)` chooses match/0-cost or `1 + min(insert, delete, replace)` optimally."
+      },
+      {
+        "id": "dp2-2",
+        "title": "Distinct Ways to Climb N Stairs (1 or 2 Steps)",
+        "prompt": "Count distinct step sequences to reach step `n` taking 1 or 2 steps at a time.",
+        "isCategoryPattern": false,
+        "correctApproach": "1-D Rolling Fibonacci DP (No 2D Table Needed)",
+        "options": [
+          "2-D Matrix Path DP Table `n x n`",
+          "1-D Rolling Fibonacci DP (No 2D Table Needed)",
+          "Dijkstra Shortest Path",
+          "Topological Sort"
+        ],
+        "explanation": "Decoy alert! A single state parameter (`step`) defines the problem, so 1-D rolling variables solve it in O(1) space without a 2D table."
+      },
+      {
+        "id": "dp2-3",
+        "title": "Subset Equal-Count Plus/Minus Assignment to Target",
+        "prompt": "Assign `+` or `-` before every number in `nums` and count how many expressions evaluate to `target`.",
+        "isCategoryPattern": true,
+        "correctApproach": "2-D Memo / Subset-Sum Count DP `(index, currentSum)`",
+        "options": [
+          "2-D Memo / Subset-Sum Count DP `(index, currentSum)`",
+          "Sorting + Binary Search",
+          "Greedy Largest Magnitude First",
+          "Monotonic Queue"
+        ],
+        "explanation": "State depends on both current position `i` AND running sum `s`, collapsing identical `(i, s)` branches from `2^n` into `O(n * sum)`."
+      }
+    ]
+  },
+  {
+    "slug": "greedy",
+    "order": 15,
+    "title": "Greedy",
+    "subtitle": "Local Optimal Choices & Exchange Arguments",
+    "description": "Kadane, jump reachability, circular gas tours, and parenthesis validation across 14 official problems.",
+    "officialCount": 14,
+    "primaryPatternSlug": "greedy",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 1 foundational problems.",
+        "problemSlugs": [
+          "lemonade-change"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 12 medium problems.",
+        "problemSlugs": [
+          "maximum-subarray",
+          "maximum-sum-circular-subarray",
+          "longest-turbulent-subarray",
+          "jump-game",
+          "jump-game-ii",
+          "jump-game-vii",
+          "gas-station",
+          "hand-of-straights",
+          "dota2-senate",
+          "merge-triplets-to-form-target",
+          "partition-labels",
+          "valid-parenthesis-string"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 1 hard interview problems.",
+        "problemSlugs": [
+          "candy"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "gd-1",
+        "title": "Farthest Reachable Index Jump Test",
+        "prompt": "Given `nums[i]` = max jump length from index `i`, decide if starting at index `0` can reach `n - 1` in O(n) time and O(1) space.",
+        "isCategoryPattern": true,
+        "correctApproach": "Greedy Farthest-Reach Tracking (`farthest = max(farthest, i + nums[i])`)",
+        "options": [
+          "Greedy Farthest-Reach Tracking (`farthest = max(farthest, i + nums[i])`)",
+          "Full O(n^2) DP Table Required",
+          "Sort Indices Descending",
+          "Binary Search on Jump Size"
+        ],
+        "explanation": "Because reachability is a contiguous prefix `[0 .. farthest]`, tracking only the single maximum frontier index solves it in one O(n), O(1)-space sweep."
+      },
+      {
+        "id": "gd-2",
+        "title": "0/1 Knapsack With Indivisible Item Weights",
+        "prompt": "Items cannot be split fractionally; maximize value under capacity `W` when greedy value/weight ratio fails (`[(w=6,v=60),(w=5,v=45),(w=5,v=45)], W=10`).",
+        "isCategoryPattern": false,
+        "correctApproach": "Dynamic Programming (Greedy Ratio Fails Counter-Example!)",
+        "options": [
+          "Greedy Highest Value/Weight Ratio First",
+          "Dynamic Programming (Greedy Ratio Fails Counter-Example!)",
+          "Two Pointers Left/Right",
+          "Monotonic Stack"
+        ],
+        "explanation": "Decoy alert! Indivisible 0/1 Knapsack lacks greedy exchange optimality (`60` leaves wasted capacity `4`, whereas `45 + 45 = 90`!). DP is required."
+      },
+      {
+        "id": "gd-3",
+        "title": "Circular Gas Station Start Index",
+        "prompt": "Given `gas[i]` and `cost[i]` around a circle where `sum(gas) >= sum(cost)`, find the unique starting station in O(n).",
+        "isCategoryPattern": true,
+        "correctApproach": "Greedy Tank-Reset Cut (`if tank < 0: start = i + 1, tank = 0`)",
+        "options": [
+          "Greedy Tank-Reset Cut (`if tank < 0: start = i + 1, tank = 0`)",
+          "Try Every Start in O(n^2)",
+          "Heap Priority Extraction",
+          "Trie Prefix Tree"
+        ],
+        "explanation": "If starting at `A` runs empty at `B`, NO station between `A` and `B` can survive past `B`, safely advancing `start` to `B + 1` in a single pass."
+      }
+    ]
+  },
+  {
+    "slug": "intervals",
+    "order": 16,
+    "title": "Intervals",
+    "subtitle": "Sorting by Start/End, Merging & Sweep-Line Heaps",
+    "description": "Overlap detection, interval insertion, and minimum room scheduling across 7 official problems.",
+    "officialCount": 7,
+    "primaryPatternSlug": "intervals",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 1 foundational problems.",
+        "problemSlugs": [
+          "meeting-schedule"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 4 medium problems.",
+        "problemSlugs": [
+          "insert-new-interval",
+          "merge-intervals",
+          "non-overlapping-intervals",
+          "meeting-schedule-ii"
+        ]
+      },
+      {
+        "tier": 3,
+        "name": "Act III \u2014 Climax & Optimization",
+        "description": "Tackle multi-invariant synthesis across 2 hard interview problems.",
+        "problemSlugs": [
+          "meeting-rooms-iii",
+          "minimum-interval-including-query"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "in-1",
+        "title": "Minimum Concurrent Meeting Rooms Needed",
+        "prompt": "Given `[start, end]` meeting intervals, find the minimum conference rooms required so all meetings run on schedule.",
+        "isCategoryPattern": true,
+        "correctApproach": "Sort Starts & Ends (Two Pointers) or Start-Sort + End-Time Min-Heap",
+        "options": [
+          "Sort Starts & Ends (Two Pointers) or Start-Sort + End-Time Min-Heap",
+          "Sort Only by Duration Length",
+          "Graph Topological Sort",
+          "Dynamic Programming 2D"
+        ],
+        "explanation": "Peak simultaneous overlap equals maximum active meetings at any timestamp\u2014found either via sorted `starts`/`ends` sweep or a Min-Heap of earliest endings."
+      },
+      {
+        "id": "in-2",
+        "title": "Maximum Sum Non-Overlapping Subarray Length 1..N",
+        "prompt": "Find maximum contiguous sum in an unsorted integer array `[ -2, 1, -3, 4, -1, 2, 1, -5, 4 ]`.",
+        "isCategoryPattern": false,
+        "correctApproach": "Kadane Greedy Sweep (NOT Interval Sorting)",
+        "options": [
+          "Sort Numbers Ascending & Merge Intervals",
+          "Kadane Greedy Sweep (NOT Interval Sorting)",
+          "Min-Heap Overlap Count",
+          "Sweep-Line Room Counter"
+        ],
+        "explanation": "Decoy alert! Contiguous array slices are indexed sequences that MUST NOT be reordered by sorting intervals."
+      },
+      {
+        "id": "in-3",
+        "title": "Minimum Removals to Eliminate Interval Overlaps",
+        "prompt": "Remove the fewest intervals so the remaining intervals are pairwise non-overlapping.",
+        "isCategoryPattern": true,
+        "correctApproach": "Sort by End Time & Greedily Keep Earliest-Ending Interval",
+        "options": [
+          "Sort by End Time & Greedily Keep Earliest-Ending Interval",
+          "Sort by Start Time & Always Drop Longer Ones Without End Check",
+          "DFS Backtracking All Subsets",
+          "Prefix Sum Array"
+        ],
+        "explanation": "Keeping whichever conflicting interval finishes EARLIEST leaves maximum timeline space for all subsequent intervals."
+      }
+    ]
+  },
+  {
+    "slug": "math-and-geometry",
+    "order": 17,
+    "title": "Math & Geometry",
+    "subtitle": "Matrix Rotation, Spiral Traversal, GCD & Modular Arithmetic",
+    "description": "In-place 2D transforms, simulation, fast exponentiation, and Euclidean math across 13 official problems.",
+    "officialCount": 13,
+    "primaryPatternSlug": "prefix-sum",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 6 foundational problems.",
+        "problemSlugs": [
+          "excel-sheet-column-title",
+          "greatest-common-divisor-of-strings",
+          "transpose-matrix",
+          "non-cyclical-number",
+          "plus-one",
+          "roman-to-integer"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 7 medium problems.",
+        "problemSlugs": [
+          "insert-greatest-common-divisors-in-linked-list",
+          "rotate-matrix",
+          "spiral-matrix",
+          "set-zeroes-in-matrix",
+          "pow-x-n",
+          "multiply-strings",
+          "count-squares"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "mg-1",
+        "title": "Rotate N x N Image 90 Degrees Clockwise In-Place",
+        "prompt": "Rotate an `n x n` matrix 90 degrees clockwise in-place without allocating a second matrix.",
+        "isCategoryPattern": true,
+        "correctApproach": "Transpose Across Main Diagonal + Reverse Each Row",
+        "options": [
+          "Transpose Across Main Diagonal + Reverse Each Row",
+          "Allocate Copy Matrix `B[j][n-1-i]`",
+          "BFS Layer Queue",
+          "Binary Search Rows"
+        ],
+        "explanation": "Clockwise 90 rotation decomposes cleanly into `(i, j) -> (j, i)` (transpose) followed by horizontal reflection `(j, i) -> (j, n - 1 - i)`."
+      },
+      {
+        "id": "mg-2",
+        "title": "Single Shortest Path in Unweighted Matrix Maze",
+        "prompt": "Find the shortest path from top-left `(0, 0)` to bottom-right `(r-1, c-1)` through blocked `1` walls.",
+        "isCategoryPattern": false,
+        "correctApproach": "Grid BFS Queue (NOT Spiral Geometry Simulation)",
+        "options": [
+          "Spiral Layer Boundary Simulation",
+          "Grid BFS Queue (NOT Spiral Geometry Simulation)",
+          "Transpose & Row Reverse",
+          "Fast Modular Exponentiation"
+        ],
+        "explanation": "Decoy alert! Navigating obstacles in a maze is a Graph BFS problem even though the input is a 2D matrix."
+      },
+      {
+        "id": "mg-3",
+        "title": "Fast Power x^n With Negative Exponents",
+        "prompt": "Compute `pow(x, n)` where `-2^31 <= n <= 2^31 - 1` without linear `O(n)` multiplication timeouts.",
+        "isCategoryPattern": true,
+        "correctApproach": "Binary Exponentiation (Exponentiation by Squaring in O(log |n|))",
+        "options": [
+          "Binary Exponentiation (Exponentiation by Squaring in O(log |n|))",
+          "Multiply `x` in a For Loop `|n|` Times",
+          "Sorting Exponent Bits",
+          "Monotonic Stack"
+        ],
+        "explanation": "Squaring `x` whenever halving `n` (`x^n = (x^2)^(n//2)`) handles `n = 2^31 - 1` in ~31 iterations."
+      }
+    ]
+  },
+  {
+    "slug": "bit-manipulation",
+    "order": 18,
+    "title": "Bit Manipulation",
+    "subtitle": "XOR Cancellation, Bitmasks & Two's Complement Arithmetic",
+    "description": "Constant-space bit logic, bit counting, and bit-by-bit construction across 10 official problems.",
+    "officialCount": 10,
+    "primaryPatternSlug": "bit-manipulation",
+    "progressionTiers": [
+      {
+        "tier": 1,
+        "name": "Act I \u2014 Core Foundations",
+        "description": "Build clean pattern intuition across 6 foundational problems.",
+        "problemSlugs": [
+          "single-number",
+          "number-of-one-bits",
+          "counting-bits",
+          "add-binary",
+          "reverse-bits",
+          "missing-number"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Act II \u2014 Interview Mechanics",
+        "description": "Master invariant edge cases and complexity constraints across 4 medium problems.",
+        "problemSlugs": [
+          "sum-of-two-integers",
+          "reverse-integer",
+          "bitwise-and-of-numbers-range",
+          "minimum-array-end"
+        ]
+      }
+    ],
+    "masteryChallenges": [
+      {
+        "id": "bm-1",
+        "title": "Every Number Appears Twice Except One (O(1) Space)",
+        "prompt": "Given `nums` where every element appears twice except one unique element, find the unique one in O(n) time and O(1) space.",
+        "isCategoryPattern": true,
+        "correctApproach": "Bitwise XOR Accumulation (`a ^ a = 0`, `a ^ 0 = a`)",
+        "options": [
+          "Bitwise XOR Accumulation (`a ^ a = 0`, `a ^ 0 = a`)",
+          "Hash Map Frequency Count",
+          "Sort Array `O(n log n)`",
+          "Prefix Sum"
+        ],
+        "explanation": "XOR is commutative and self-canceling: paired values zero out leaving only the single unpaired element in 1 variable."
+      },
+      {
+        "id": "bm-2",
+        "title": "Find ALL Subarray Pairs Summing to Target",
+        "prompt": "Find indices `[i, j]` in an unsorted array whose arithmetic sum equals `target`.",
+        "isCategoryPattern": false,
+        "correctApproach": "Hash Map Complement Lookup (NOT Bitwise XOR)",
+        "options": [
+          "Bitwise XOR All Elements",
+          "Hash Map Complement Lookup (NOT Bitwise XOR)",
+          "Brian Kernighan Bit Counting",
+          "Left Shift Masking"
+        ],
+        "explanation": "Decoy alert! Arithmetic addition carries across bits and searches pairs rather than canceling duplicates, so XOR cannot replace Hash Map Lookup."
+      },
+      {
+        "id": "bm-3",
+        "title": "Sum of Two Integers Without `+` or `-` Operators",
+        "prompt": "Add two 32-bit signed integers `a` and `b` using only bitwise operations.",
+        "isCategoryPattern": true,
+        "correctApproach": "XOR Sum-Without-Carry + Masked `(a & b) << 1` Carry Loop",
+        "options": [
+          "XOR Sum-Without-Carry + Masked `(a & b) << 1` Carry Loop",
+          "Python `range` Increment Loop `b` Times",
+          "Trie Bitwise Matching",
+          "Dynamic Programming Table"
+        ],
+        "explanation": "`a ^ b` adds bits modulo 2 while `(a & b) << 1` isolates carries, converging once carry becomes 0 (with 32-bit `0xFFFFFFFF` mask in Python)."
+      }
+    ]
+  }
+]
