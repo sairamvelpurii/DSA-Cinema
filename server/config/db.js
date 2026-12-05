@@ -1,7 +1,9 @@
 import mongoose from 'mongoose';
+import { ensureLocalMongoRunning } from './ensureMongo.js';
 
 export async function connectDB(uri) {
   const mongoUri = uri || process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/dsa_cinema';
+  await ensureLocalMongoRunning(mongoUri);
   mongoose.set('strictQuery', true);
   await mongoose.connect(mongoUri, {
     serverSelectionTimeoutMS: 5000,

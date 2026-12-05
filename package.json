@@ -5,6 +5,7 @@
   "type": "module",
   "description": "DSA Cinema — Cinematic DSA Learning & Pattern Recognition System",
   "scripts": {
+    "start": "node scripts/devStart.js",
     "dev": "vite",
     "server": "node server/index.js",
     "dev:full": "concurrently \"npm run server\" \"npm run dev\"",

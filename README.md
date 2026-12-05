@@ -32,47 +32,41 @@ DSA Cinema is a full-stack learning and pattern-recognition platform built aroun
 
 ---
 
-## Local Setup Instructions
+## Quick Start (One Command in VS Code)
 
-### 1. Prerequisites
-- **Node.js** (v18+ recommended)
-- **MongoDB Community Server** (`mongod`) running locally on port `27017`
-- *(Optional)* **MongoDB Compass** for inspecting the database (`mongodb://127.0.0.1:27017/dsa_cinema`)
+After cloning and installing dependencies once:
 
-### 2. Start MongoDB
-- **Windows Service (Admin terminal):**
-  ```powershell
-  Start-Service MongoDB
-  ```
-- **Or run a standalone user daemon (no admin required):**
-  ```powershell
-  $dbDir = "$env:LOCALAPPDATA\DSA-Cinema\mongodb"
-  New-Item -ItemType Directory -Path $dbDir -Force | Out-Null
-  & "C:\Program Files\MongoDB\Server\8.3\bin\mongod.exe" --dbpath $dbDir --port 27017
-  ```
-
-### 3. Install Dependencies & Configure Environment
 ```bash
 npm install
-cp .env.example .env
+npm start
 ```
-Default `.env` values:
+
+**`npm start`** handles everything automatically in one terminal:
+1. Checks `127.0.0.1:27017` — if your Windows `MongoDB` service is `Stopped` or `Manual`, it automatically starts a local user-mode `mongod` daemon using `%LOCALAPPDATA%\DSA-Cinema\mongodb` (no Admin terminal required!).
+2. Seeds all **250 problems, 63 Telugu films, 18 categories, and Academies** automatically if the database is empty.
+3. Launches both **Express API** (`http://localhost:5000`) and **Vite Frontend** (`http://localhost:5173`).
+
+---
+
+## Individual Commands & Troubleshooting
+
+- **Frontend:** `http://localhost:5173` (if an older process holds 5173, close that terminal or open the URL printed by Vite)
+- **Express REST API:** `http://localhost:5000/api/health`
+- **MongoDB Compass URI:** `mongodb://127.0.0.1:27017/dsa_cinema`
+
+```bash
+# Seed or reset curriculum collections (auto-starts local MongoDB if stopped)
+npm run seed
+
+# Start Express API + Vite frontend together (auto-starts local MongoDB if stopped)
+npm run dev:full
+```
+
+If `.env` does not exist yet, copy `.env.example` to `.env`:
 ```env
 PORT=5000
 MONGODB_URI=mongodb://127.0.0.1:27017/dsa_cinema
 CLIENT_ORIGIN=http://localhost:5173
 ```
 
-### 4. Seed All Content into MongoDB
-```bash
-npm run seed
-```
-This seeds all 12 Mongoose models (`problems`, `categories`, `moviereferences`, `datastructures`, `sortingalgorithms`, `algorithmpatterns`, and default `usersettings`).
-
-### 5. Run Frontend + Backend Locally
-```bash
-npm run dev:full
-```
-- **Frontend:** http://localhost:5173
-- **Express REST API:** http://localhost:5000/api/health
-- **MongoDB Compass URI:** `mongodb://127.0.0.1:27017/dsa_cinema`
+> **Note:** Both `npm run seed` and `npm run dev:full` also auto-detect and launch `mongod.exe` (via `server/config/ensureMongo.js`) whenever `127.0.0.1:27017` is not listening. If MongoDB is installed in a non-default folder, set `MONGOD_PATH` in `.env` or add `mongod` to your system `PATH`.
