@@ -41,7 +41,7 @@ app.use((err, req, res, next) => {
 async function start() {
   try {
     await connectDB();
-    console.log('Connected to MongoDB:', process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/dsa_cinema');
+    console.log('Connected to MongoDB');
     app.listen(PORT, () => {
       console.log(`DSA Cinema Express API listening on http://localhost:${PORT}`);
     });
